@@ -336,6 +336,35 @@ namespace AGRemapCore {
             return true;
         }
 
+        // ---- 32-BIT BGRA UNDER A DX10 HEADER, read by hand ----
+        //
+        // CMP_LoadTexture refuses the file outright for these two formats (RGBA loads), so open() said "no image". WuWa stores
+        // its shade ramps so. Only the top level is read, and alpha as the file has it
+        bool readBGRA8(const std::string& src, std::vector<std::uint8_t>& pixels, int& width, int& height, bool& srgb) {
+            const std::optional<TextureFile::DDSHeader> found = TextureFile::readDDSHeader(src);
+            const std::optional<DX10Format> format = dx10Format(src);
+            if (!found.has_value() || !format.has_value() || format->format != CMP_FORMAT_BGRA_8888 || found->width == 0 || found->height == 0) {
+                return false;
+            }
+
+            std::ifstream file(FileService::strToPath(src), std::ios::binary);
+            file.seekg(static_cast<std::streamoff>(LegacyHeaderSize + 20));
+            std::vector<std::uint8_t> read(static_cast<std::size_t>(found->width) * found->height * 4);
+            file.read(reinterpret_cast<char*>(read.data()), static_cast<std::streamsize>(read.size()));
+            if (file.gcount() != static_cast<std::streamsize>(read.size())) {
+                return false;
+            }
+            for (std::size_t i = 0; i < read.size(); i += 4) {
+                std::swap(read[i], read[i + 2]);
+            }
+
+            pixels = std::move(read);
+            width = static_cast<int>(found->width);
+            height = static_cast<int>(found->height);
+            srgb = format->srgb;
+            return true;
+        }
+
         // ===== DECODING BC7 OURSELVES =====
         //
         // CMP_ConvertMipTexture is the library's whole-texture decode, and on a 4096x4096 BC7
@@ -795,6 +824,18 @@ namespace AGRemapCore {
         if (readSingleChannel8(src_, pixels_, width_, height_)) {
             format_ = CMP_FORMAT_R_8;
             gamma_.reset();
+            hasImage_ = true;
+            if (cache_ != nullptr && sourceHash.has_value()) {
+                cache_->rememberDecoded(*sourceHash, TexCache::Decoded{pixels_, width_, height_, format_, gamma_});
+            }
+            return;
+        }
+
+        if (bool srgb = false; readBGRA8(src_, pixels_, width_, height_, srgb)) {
+            format_ = CMP_FORMAT_BGRA_8888;
+            if (srgb) {
+                gamma_ = SrgbGamma;         // see the sRGB pre-correction below
+            }
             hasImage_ = true;
             if (cache_ != nullptr && sourceHash.has_value()) {
                 cache_->rememberDecoded(*sourceHash, TexCache::Decoded{pixels_, width_, height_, format_, gamma_});

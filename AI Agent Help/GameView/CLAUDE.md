@@ -509,6 +509,9 @@ driving it:
   number keys for CharlotteHurlock4) and the master PERSISTS the variable: press it until you are back
   where you started. A parked master's persisted value is dropped from `d3dx_user.ini` at the next
   save (the reload says so in a NOTICE) -- restoring the folder brings the mod back, not the variant.
+  **Putting the file back takes TWO reloads (2026-12-24):** F10 first saves the values 3DMigoto holds in memory over the file, so a
+  backup copied in before a single F10 is lost, and with it every toggle of the parked mods. Load the folders, F10, copy the backup
+  in, F10 again, then compare the file with the backup.
 
 ### Five more things the shop and the character screen do (2026-10-07)
 
@@ -652,8 +655,13 @@ This is the maintainer's real account, and the tool presses real keys.
   between your rounds (one interrupted a Lynae epoch to collect an echo). Before driving the game
   after a pause, ask. If a screenshot shows a scene your script did not put there, stop and ask. Never
   fight them for focus.
-- **"Application Hang Detected": click nothing, and ask.** It is Unreal's watchdog. Either button can
-  end the session and lose state that only the maintainer can judge.
+- **"Application Hang Detected" on WuWa: press OK, then look (the maintainer, 2026-12-23).** It is Unreal's
+  watchdog, and it comes up while a mod reload stalls the game. It used to be "click nothing, and ask"; the maintainer
+  found the game carried on each time they pressed OK. It is a window of its own, so a capture of the game may not show
+  it: `main.py windows` lists it, and `--window "Application Hang Detected"` captures and clicks it. Look at the dialog
+  first and press only its OK, then take one screenshot of the game before any other input. **If the game crashed or
+  closed, stop and tell the maintainer.** This covers that one dialog: one that looks different or has no OK, and any
+  other dialog you did not expect, is still "click nothing, and ask".
 - **Stopping a script does not stop what it started.** `TaskStop` on a wrapper leaves its child
   `compare` / `shot` / `main.py` processes running, and they keep moving mods and pressing keys. Kill them by
   command line, then check `Mods` and the persisted `.ini` lines before the next run.
@@ -702,6 +710,7 @@ Each fact below was measured on the GIMI log on 2026-09-23, and each one broke a
 | `could not bring ... to the foreground` | a UAC prompt or another elevated window is on top, or the game is minimised. `screenshot --screen` shows the desktop |
 | `no frame dump started` | hunting off (`status`), a menu of the OS on top, or F8 pressed during a reload. The tool waits the reload out and re-presses twice, so the first two are the usual cause |
 | `no frame dump started` on every try, hunting toggled both ways, `--vk` too, while `c` / `esc` work | **the game is running WITHOUT 3DMigoto** (2026-10-04: WuWa started outside XXMI). The tell: a loaded mod of the on-screen character does not apply (Chisa wore a game outfit with her sweater mod in `Mods`, and wore the mod after a relaunch). `close`, then `launch WWMI`; the account was still logged in, so it went straight to "Tap to land" |
+| clicks in ONE corner do nothing while the rest of the page answers | **another program's invisible window lies over the game there** (2026-12-23: an antivirus notification, see-through, over the bottom right 448 x 408 pixels: WuWa's Outfits and Wear Outfit buttons). No screenshot shows it. Ask Windows which window is at the point (`WindowFromPoint`, then `GetAncestor`) BEFORE clicking there again, since each click lands in that program. Click a part of the button outside it, or ask the maintainer to dismiss it; never click it away yourself |
 | `reload` warns the log never said `Reloading d3dx.ini` | the key did not arrive (focus), or the importer logs nothing. On the maintainer's WWMI the log is OFF (`status`: `log: 0.0 MB`), so the warning appears on every reload, including ones that worked (2026-12-17): judge the reload from the picture, never from the warning alone |
 | `compare`'s "original (F9)" half shows the mod too | F9 needs hunting **1**, and WWMI ships `2` (soft-off; step 3 of the start-up checks). The two halves then differ only by the idle animation, which reads as "the remap matches the original". `toggle` first, and `toggle` back when done |
 | a `crop` cuts the wrong part of a shot | `crop`'s X Y W H are in `view` space by default (the down-scaled view image, `1 view px = 1.633 full px` on a 2560-wide client). For pixel coordinates of the full capture, pass `--space client` |

@@ -3,6 +3,7 @@ import sys
 import tempfile
 import unittest
 
+
 from ..src.Config import Configs
 from ..src.constants.ConfigKeys import ConfigKeys
 
@@ -277,6 +278,25 @@ class PythonParityTest(unittest.TestCase):
                      "handling = skip", "$object_detected = 1"):
             self.assertIn(line, text)
 
+    def test_wwmiSections_hideLegacyMerge_putsTheGamesBoneDataBack(self):
+        z3 = FRB.Z3Context()
+        skeleton = FRB.WWMISections.Skeleton()
+        skeleton.name = lambda name: name + "XRemapFix"
+        skeleton.slotWindows = [("0", "10")]
+        bones = FRB.WWMISections.gameBones(skeleton)
+        self.assertEqual([reg for reg, _ in bones], ["vs-cb4", "vs-cb3"])
+
+        hide = FRB.WWMISections.Hide()
+        hide.name, hide.legacyMergeList, hide.gameBones = "TextureOverrideXComponent0RemapHide", FRB.WWMISections.mergeListName(skeleton, 0), bones
+        lines = [line.strip() for line in FRB.WWMISections.hideSection(z3, hide).toStr().split("\n")]
+        merge = lines.index("run = " + hide.legacyMergeList)
+        for reg, resource in bones:
+            self.assertLess(lines.index(f"{resource} = ref {reg}"), merge)
+            self.assertGreater(lines.index(f"{reg} = ref {resource}"), merge)
+
+        names = lambda parks: {section.name for section in FRB.WWMISections.skeletonSections(z3, skeleton, parks)}
+        self.assertEqual(names(True) - names(False), {resource for _, resource in bones})
+
     def test_wwmiSections_mergeListNameGoesThroughTheSkeletonsName(self):
         skeleton = FRB.WWMISections.Skeleton()
         skeleton.name = lambda name: name + "RemapFix"
@@ -361,7 +381,8 @@ class PythonParityTest(unittest.TestCase):
         ids, name = FRB.ModTypeId, FRB.ModTypeIdTools.getName
         pairs = [(ids.Sanhua, ids.SanhuaExorcist), (ids.SanhuaExorcist, ids.Sanhua), (ids.Chisa, ids.ChisaParfait),
                  (ids.ChisaParfait, ids.Chisa), (ids.Changli, ids.ChangliNymph), (ids.ChangliNymph, ids.Changli),
-                 (ids.Lynae, ids.LynaePeppermint), (ids.LynaePeppermint, ids.Lynae)]
+                 (ids.Lynae, ids.LynaePeppermint), (ids.LynaePeppermint, ids.Lynae),
+                 (ids.Mornye, ids.MornyePlush), (ids.MornyePlush, ids.Mornye)]
         for source, target in pairs:
             modType = FRB.ModTypes[name(source)].value
             self.assertIsInstance(modType.iniFixBuilder.factoryOf(name(source), name(target)), FRB.CppIniFixFactory, name(source))
@@ -371,6 +392,41 @@ class PythonParityTest(unittest.TestCase):
         # the shared list over a pair's table, without the pair's own steps, is a factory too
         self.assertIsInstance(FRB.WWMIList.fixer(FRB.SanhuaList.table()), FRB.CppIniFixFactory)
         self.assertIsInstance(FRB.WWMIList.parser(FRB.SanhuaList.table()), FRB.CppIniParseFactory)
+
+    def test_wwmiListTable_textureEdits_readAndReplaced(self):
+        table = FRB.MornyePlushList.table()
+        self.assertEqual([(role, edit.name) for role, edit in table.texEdits], [("faceMask", "FaceMaskRepack")])
+        self.assertTrue(table.shapeKeysReordered)
+
+        table.texEdits = [("faceMask", FRB.WWMIList.TexEdit("Blue", lambda run: lambda texture: None))]
+        self.assertEqual([(role, edit.name) for role, edit in table.texEdits], [("faceMask", "Blue")])
+        self.assertIsInstance(FRB.WWMIList.fixer(table), FRB.CppIniFixFactory)
+        with self.assertRaises(TypeError):
+            FRB.WWMIList.TexEdit("Blue", 5)
+
+    def test_wwmiFix_overrideOfAMissingFile_bindsNoTexture(self):
+        # the mod overrides her current glow map: its file where it is there, no texture where it is not, the game's for an old hash
+        for hash, file, bound in (("2dd3d65d", "Glow", r"(ref )?ResourceGlow\b"), ("2dd3d65d", "Gone", r"null\b"), ("75ce0c21", "Gone", r"(ref )?ResourceMornyeUpperGlow")):
+            temp = tempfile.TemporaryDirectory(prefix = "AGRemapMissingFile")
+            self.addCleanup(temp.cleanup)
+            folder = temp.name
+            with open(os.path.join(folder, "Position.buf"), "wb") as buffer:
+                buffer.write(bytes(36))
+            for name in ("Diffuse", "Glow"):
+                texture = FRB.CppTextureFile(os.path.join(folder, name + ".dds"))
+                texture.setPixels(bytes(range(64)), 4, 4)
+                texture.save(compress = False)
+            with open(os.path.join(folder, "mod.ini"), "w", encoding = "utf-8") as ini:
+                ini.write("[TextureOverrideComponent3]\nhash = 691e4f5f\nmatch_first_index = 76869\nmatch_index_count = 83982\nhandling = skip\n"
+                          "if $object_detected\n    run = CommandListTriggerResourceOverrides\n    ps-t3 = ResourceDiffuse\n    drawindexed = 3, 0, 0\nendif\n\n"
+                          "[CommandListTriggerResourceOverrides]\nCheckTextureOverride = ps-t6\n\n"
+                          "[TextureOverrideGlow]\nhash = " + hash + "\nthis = ResourceGlow\n\n"
+                          "[ResourcePositionBuffer]\ntype = Buffer\nstride = 12\nfilename = Position.buf\n\n[ResourceDiffuse]\nfilename = Diffuse.dds\n\n[ResourceGlow]\nfilename = " + file + ".dds\n")
+            service = FRB.RemapService(path = folder, downloadMode = FRB.DownloadMode.Disabled, toModTypeIds = {FRB.ModTypeId.MornyePlush})
+            service.fix()
+            self.assertEqual({k: str(v) for k, v in dict(service.stats.ini.skipped).items()}, {})
+            with open(os.path.join(folder, "mod.ini"), encoding = "utf-8") as ini:
+                self.assertRegex(ini.read(), r"ps-t6 = " + bound)
 
     def test_steps_aGraphVarApplyIsNamedAfterItsVariable_withListTakesOnlyBoundEdits(self):
         apply = FRB.GraphVarApply(["a"], lambda a: a, "b")

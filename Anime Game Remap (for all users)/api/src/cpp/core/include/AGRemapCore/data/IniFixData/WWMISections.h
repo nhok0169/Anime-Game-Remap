@@ -48,6 +48,11 @@ namespace AGRemapCore {
             using Section = IfTemplate<std::string, std::string>;
 
             /**
+             * @brief `KVPs`_, in order
+             */
+            using KVPs = std::vector<std::pair<std::string, std::string>>;
+
+            /**
              * @brief What skeletonSections writes
              */
             struct Skeleton {
@@ -83,9 +88,22 @@ namespace AGRemapCore {
                 bool currentPoseInCb3Only = false;
 
                 /**
+                 * @brief Whether `vs-cb3` takes the previous pose only on a draw that reads bones there. A see-through pass reads
+                 * its camera from `vs-cb3`, and bones bound over it move the whole draw off the screen; otherwise it is bound on
+                 * every draw
+                 */
+                bool extraPoseWhereMarked = false;
+
+                /**
                  * @brief The blend remap's bone count, for the remap
                  */
                 std::size_t blendRemapBones = 0;
+
+                /**
+                 * @brief The bone count of each table of a blend remap of several (WWMIBlend::remapTables): the remap then gathers
+                 * one skeleton per table, and a draw picks its own (skeletonTable). Empty for one table of #blendRemapBones
+                 */
+                std::vector<std::size_t> blendRemapTables;
 
                 /**
                  * @brief The resource of the blend remap's forward ids, for the remap
@@ -106,14 +124,24 @@ namespace AGRemapCore {
             static std::string mergeListName(const Skeleton& skeleton, int slot);
 
             /**
+             * @brief The lines pointing the remapped skeleton the merge lists bind at the one gathered for a table of the blend
+             * remap, for a draw to run before its slot's merge list. None where the remap has one table
+             * @param skeleton What the sections are named by
+             * @param table The table
+             */
+            static KVPs skeletonTable(const Skeleton& skeleton, std::size_t table);
+
+            /**
              * @brief The skeleton's sections: the merged skeleton and its read-write copies, the marker on the game's
              * bone-data constant buffer, the remapped skeleton with the list that remaps it and the merge a hidden slot
              * runs (for Skeleton::remapped), and one merge list per slot (mergeListName)
              * @param z3 The Z3 context the `if` lines are parsed in
              * @param skeleton What to write
+             * @param parksGameBones Whether the resources of #gameBones are declared too: for a mod from before WWMI's merged
+             * skeleton, whose hidden slots park the game's bone data
              * @return The sections, in order
              */
-            static std::vector<std::unique_ptr<Section>> skeletonSections(Z3Context& z3, const Skeleton& skeleton);
+            static std::vector<std::unique_ptr<Section>> skeletonSections(Z3Context& z3, const Skeleton& skeleton, bool parksGameBones = false);
 
             /**
              * @brief What blendRemapSections writes
@@ -148,13 +176,19 @@ namespace AGRemapCore {
                  * @brief The register the remapped blend is bound at
                  */
                 std::string blendReg;
+
+                /**
+                 * @brief How many tables the remap has (WWMIBlend::remapTables), each with a list and a remapped blend of its own
+                 */
+                std::size_t tables = 1;
             };
 
             /**
              * @brief The list blendRemapSections runs WWMI's `BlendRemapper` from
              * @param blendRemap What the sections are named by
+             * @param table The table of the remap, where it has several
              */
-            static std::string blendRemapInitList(const BlendRemap& blendRemap);
+            static std::string blendRemapInitList(const BlendRemap& blendRemap, std::size_t table = 0);
 
             /**
              * @brief The blend remap's resources and the one-time run of WWMI's `BlendRemapper` (#blendRemapInitList), guarded
@@ -164,6 +198,19 @@ namespace AGRemapCore {
              * @return The sections, in order
              */
             static std::vector<std::unique_ptr<Section>> blendRemapSections(Z3Context& z3, const BlendRemap& blendRemap);
+
+            /**
+             * @brief register -> the resource its previous binding is parked in -- see #bypasses and #gameBones
+             */
+            using Bypasses = std::vector<std::pair<std::string, std::string>>;
+
+            /**
+             * @brief The game's two bone-data buffers, each with the resource (declared by #skeletonSections) a merge list's
+             * caller parks it in -- see Hide::gameBones
+             * @param skeleton What the resources are named by
+             * @return The bypasses
+             */
+            static Bypasses gameBones(const Skeleton& skeleton);
 
             /**
              * @brief What hideSection writes
@@ -206,6 +253,12 @@ namespace AGRemapCore {
                 std::string legacyMergeList;
 
                 /**
+                 * @brief The game's bone data (#gameBones), parked before #legacyMergeList and put back after it: that list leaves
+                 * the merged skeleton bound, and another `.ini` of the mod may merge its own bones from the same draw
+                 */
+                Bypasses gameBones;
+
+                /**
                  * @brief For a target past 256 bones: the list that merges the slot's window into the fix's own skeleton, run on
                  * every draw -- or empty, which runs `CommandListMergeSkeleton` once a frame through the slot's latch
                  */
@@ -230,11 +283,6 @@ namespace AGRemapCore {
              * @return The section
              */
             static std::unique_ptr<Section> hideSection(Z3Context& z3, const Hide& hide);
-
-            /**
-             * @brief register -> the resource its previous binding is parked in -- see #bypasses
-             */
-            using Bypasses = std::vector<std::pair<std::string, std::string>>;
 
             /**
              * @brief
@@ -280,10 +328,6 @@ namespace AGRemapCore {
             static std::vector<std::unique_ptr<Section>> bypassSections(Z3Context& z3, const Bypasses& bypasses,
                                                                          const std::string& restoreList);
 
-            /**
-             * @brief `KVPs`_, in order
-             */
-            using KVPs = std::vector<std::pair<std::string, std::string>>;
 
             /**
              * @brief What shaderDrawSections writes

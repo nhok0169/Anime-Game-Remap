@@ -47,6 +47,10 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getShapeKey
         {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "shapekeys"}, "2008"},
         {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "shapekeys"}, "1360"},
         {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "shapekeys"}, "2010"},
+        // Mornye: her Metadata.json's checksum
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "shapekeys"}, "3389"},
+        // MornyePlush: her Metadata.json's checksum
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "shapekeys"}, "2161"},
     };
     return rows;
 }

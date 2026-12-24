@@ -28,7 +28,8 @@ namespace AGRemapCore {
 
      The ``GameShaders`` row ``JinhsiBlossomSheer`` at 3.8. It reads its textures at the registers her own 3.8 draw binds them
      (her ``TextureRegisters`` rows at 3.8: the game's sheer noise it dithers with at ``ps-t4``, her ramp at ``ps-t5``), and
-     discards the pixels its dither leaves out, so the skirt shows the legs through it
+     discards the pixels its dither leaves out, so the skirt shows the legs through it. It carries RabbitFX's routing and
+     glow (RabbitFX patches only the game's own shaders)
      @endrst
      */
     GameShaderCode jinhsiBlossomSheerShader38();

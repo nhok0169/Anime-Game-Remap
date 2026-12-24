@@ -185,12 +185,12 @@ def makeFixer(parser, toModName, modTypeId):
         # ---- what the blend remap reads besides the blend: the mod's own merged ids where it has them, else -- a mod from
         #      before the merged skeleton -- its components lifted into her merged skeleton (VGRemaps component -> ""); no
         #      blend remap files (Sanhua is under 256 bones)
-        FRB.GraphVarApply(["merged", "draws"], lambda merged, draws: FRB.WWMIBlend.RemapInputs(
+        FRB.GraphVarApply(["merged", ROWS], lambda merged, rows: FRB.WWMIBlend.RemapInputs(
             iniFile.resourcePath(K.WWMIPositionBuffer), iniFile.resourcePath(K.Resource + "BlendRemapVertexVGBuffer") or "", S.getVGRemap(TARGET, FROM, TO, required = True),
             FRB.WWMIBlend.RemapFiles("", "", ""),
             None if merged or not iniFile.resourcePath(K.WWMIIndexBuffer) else FRB.WWMIBlend.LegacyLift(iniFile.resourcePath(K.WWMIIndexBuffer),
-                {FRB.WWMIParser.slotWithPrefix(("", c), FRB.WWMINames.SlotPrefix): [FRB.IniParseData.drawRangeOf(v) for v in draws[("", c)]] for c in SLOTS},
-                {FRB.WWMIParser.slotWithPrefix(("", c), FRB.WWMINames.SlotPrefix): list(S.getVGRemap(SOURCE, FROM, FROM, c, "", required = True).remap.values())
+                {FRB.WWMIParser.slotWithPrefix(("", c), FRB.WWMINames.SlotPrefix): [r for row in C.rowsOf(rows, ("", c), K.DrawIndexed) for r in [FRB.IniParseData.drawRangeOf(row.value.strip())] if r is not None] for c in SLOTS},
+                {FRB.WWMIParser.slotWithPrefix(("", c), FRB.WWMINames.SlotPrefix): [to for _, to in sorted(S.getVGRemap(SOURCE, FROM, FROM, c, "", required = True).remap.items())]
                  for c in SLOTS}))
             if iniFile.resourcePath(K.WWMIBlendBuffer) and iniFile.resourcePath(K.WWMIPositionBuffer) else None, "blendInputs"),
 
@@ -200,7 +200,7 @@ def makeFixer(parser, toModName, modTypeId):
                                  {K.Run: lambda value: value.strip().lower() == FRB.WWMINames.OverrideSharedResourcesList.lower()}, {}, False)]
                                                        for obj in SOURCE_OBJS}], onlyWhen = "legacy")),
         named("skeleton", FRB.GraphCreate((0, "", "skeleton"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group:
-            None if found["merged"] else WS.skeletonSections(z3, SKELETON))),
+            None if found["merged"] else WS.skeletonSections(z3, SKELETON, not found["merged"]))),
 
         # ---- the shared list parks each buffer it rebinds before rebinding it, and the cleanup list puts them back
         FRB.GraphVarApply(["bypassed"], bool, "bypassing"),
@@ -283,7 +283,7 @@ def makeFixer(parser, toModName, modTypeId):
                   comment = "; nothing of the mod is drawn through " + TARGET + "'s " + TARGET_LABELS[slot] + " slot: the skin's own geometry is skipped and its bones still merged",
                   vb0Hash = T.hashes.get([TARGET, K.Vb0], TO), indexOffset = str(T.indices.get([TARGET, "", slot], TO)), indexCount = str(T.indexCounts.get([TARGET, "", slot], TO)),
                   vgOffset = str(T.vgOffsets.get([TARGET, "", slot], TO)), vgCount = str(T.vgCounts.get([TARGET, "", slot], TO)), slot = str(n),
-                  legacyMergeList = "" if found["merged"] else WS.mergeListName(SKELETON, n), mergeWindowList = "",
+                  legacyMergeList = "" if found["merged"] else WS.mergeListName(SKELETON, n), gameBones = WS.gameBones(SKELETON), mergeWindowList = "",
                   mergeSkeletonList = N.getRemapFixName(FRB.WWMINames.MergeSkeletonList, TARGET), stashed = []))]))
           for n, slot in enumerate(TARGET_SLOTS)],
 

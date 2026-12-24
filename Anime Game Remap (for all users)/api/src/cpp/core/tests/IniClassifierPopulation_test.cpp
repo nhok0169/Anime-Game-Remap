@@ -226,7 +226,8 @@ static void testTargetOnlyIdsHaveNoKeywords() {
     for (ModTypeId wuwa : {ModTypeId::Sanhua, ModTypeId::SanhuaExorcist, ModTypeId::Chisa, ModTypeId::ChisaParfait,
                            ModTypeId::Lynae, ModTypeId::LynaePeppermint,
                            ModTypeId::Changli, ModTypeId::ChangliNymph,
-                           ModTypeId::Jinhsi, ModTypeId::JinhsiBlossom}) {
+                           ModTypeId::Jinhsi, ModTypeId::JinhsiBlossom,
+                           ModTypeId::Mornye, ModTypeId::MornyePlush}) {
         check(ModTypeIdTools::getSectionKeywords(wuwa).empty(),
               ModTypeIdTools::getName(wuwa) + " has no keywords -- a WWMI .ini never names a section after the character");
     }
@@ -255,7 +256,8 @@ static void testWuWaTypesClassifyByVb0Hash() {
                           // JinhsiBlossom by all THREE of her mesh generations' vb0s (2.1, 2.2, 2.3 on)
                           Case{"Jinhsi", ModTypeId::Jinhsi, "243b7e59"},
                           Case{"JinhsiBlossom", ModTypeId::JinhsiBlossom, "493ff3b9"}, Case{"JinhsiBlossom", ModTypeId::JinhsiBlossom, "35f167aa"},
-                          Case{"JinhsiBlossom", ModTypeId::JinhsiBlossom, "8a382bf1"}}) {
+                          Case{"JinhsiBlossom", ModTypeId::JinhsiBlossom, "8a382bf1"},
+                          Case{"Mornye", ModTypeId::Mornye, "691e4f5f"}, Case{"MornyePlush", ModTypeId::MornyePlush, "ba8bd56f"}}) {
         std::string ini = std::string("[Constants]\nglobal $required_wwmi_version = 0.91\n\n[CommandListRegisterMod]\n$\\WWMIv1\\required_wwmi_version = $required_wwmi_version\n\n")
                           + "[TextureOverrideComponent0]\nhash = " + c.vb0 + "\nmatch_first_index = 0\n";
         AGRC::IniClassifyStats stats = classifier.classify(ini);

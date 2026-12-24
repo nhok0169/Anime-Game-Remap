@@ -38,6 +38,7 @@ namespace AGRemapCore {
      order; ``<pass>.draw`` -- ``none`` where a remapped mesh must not be drawn on that pass (the fix keeps its
      textures bound there and writes ``ib = null``);
      ``<pass>.gameShader`` -- a ``GameShaders`` row a remap draws that pass of hers with, its constant buffers bound;
+     ``<pass>.cull`` -- the faces that draw culls (``none``, ``back``, ``front``), where the target slot's differ from hers;
      ``<pass>.psTag`` -- the ``filter_index`` a fix tags the pass's pixel shader with, where two passes of one vertex
      shader need telling apart. The passes are ``main`` (``main2``, ... for a slot drawn more
      than once) and ``other`` (an outline, a second pass) :raw-html:`<br />` :raw-html:`<br />`

@@ -32,5 +32,7 @@ Creates new :class:`ModType` objects for WuWa (Wuthering Waves) mods -- the WWMI
         .def_static("changliNymph", &AGRC::WWMIBuilder::changliNymph, py::doc(R"doc(Creates the :class:`ModType` for ChangliNymph (WWMI-Assets' ChangliSkin1))doc"))
         .def_static("jinhsi", &AGRC::WWMIBuilder::jinhsi, py::doc(R"doc(Creates the :class:`ModType` for Jinhsi (WWMI-Assets' Jinshi))doc"))
         .def_static("jinhsiBlossom", &AGRC::WWMIBuilder::jinhsiBlossom, py::doc(R"doc(Creates the :class:`ModType` for JinhsiBlossom (WWMI-Assets' JinshiSkin1))doc"))
+        .def_static("mornye", &AGRC::WWMIBuilder::mornye, py::doc(R"doc(Creates the :class:`ModType` for Mornye)doc"))
+        .def_static("mornyePlush", &AGRC::WWMIBuilder::mornyePlush, py::doc(R"doc(Creates the :class:`ModType` for MornyePlush (Mornye's Plush Dream skin))doc"))
         .def_static("all",&AGRC::WWMIBuilder::all, py::doc(R"doc(Every WuWa :class:`ModType`, freshly built on each call)doc"));
 }

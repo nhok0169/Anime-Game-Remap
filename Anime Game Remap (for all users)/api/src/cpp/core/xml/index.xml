@@ -687,6 +687,7 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_blend_remap_1a7e5c0d682bc72cc757b5e5cfa38033a0" kind="variable"><name>blendStride</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_blend_remap_1a17de9f62a09fbc490d66e282aa573a2a" kind="variable"><name>influences</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_blend_remap_1a1e968e83a868db1abb442b8c478acf82" kind="variable"><name>blendReg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_blend_remap_1adcd8a36940dc8f9c0b1288cb86ee2e3a" kind="variable"><name>tables</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_remap_ini_remover_1_1_boiler_plate_heading" kind="struct"><name>AGRemapCore::RemapIniRemover::BoilerPlateHeading</name>
     <member refid="struct_a_g_remap_core_1_1_remap_ini_remover_1_1_boiler_plate_heading_1a9ccea04f6ae37337b62ae66db52a2e16" kind="variable"><name>titleSuffix</name></member>
@@ -1135,6 +1136,7 @@
     <member refid="class_a_g_remap_core_1_1_channel_map_filter_1aade91ab11f1f2a77ba29dcf8ba7078aa" kind="function"><name>codeMap</name></member>
     <member refid="class_a_g_remap_core_1_1_channel_map_filter_1a293accbeed1e218e4b584b6da2418ad7" kind="function"><name>transform</name></member>
     <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a7380f6c35e0b7641018c1b8e9b82ed1f" kind="function"><name>operator()</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a1382c9cb2be0492aef111992ebceadf1" kind="function"><name>setGuide</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_charlotte_fixer" kind="class"><name>AGRemapCore::CharlotteFixer</name>
     <member refid="class_a_g_remap_core_1_1_charlotte_fixer_1a280ad1997868f928fd32353ca2900924" kind="function"><name>CharlotteFixer</name></member>
@@ -1857,6 +1859,7 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ad42897064d74d2faac36c9af4657e2d8" kind="variable"><name>blendFile</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a47ae88cd59ddd1f936e802c9268b3b5a" kind="variable"><name>meshFolder</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1aea3f34d17d3f48f012c526dbf71d0ebb" kind="variable"><name>afterShared</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a0e756e066a64735dde36bc669ded0628" kind="variable"><name>afterSharedOf</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a4a835e317052f8d8a6905e298bf5d390" kind="variable"><name>mergeList</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ab469c357ba9cb86ade0489a96559a8ec" kind="variable"><name>move</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a78c741f57c4bf71904f47e5d509767da" kind="variable"><name>fixGraphs</name></member>
@@ -1870,6 +1873,9 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ae5840e8cab1f0769ecc5ecd28f8f6167" kind="variable"><name>ownMeshes</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a091956c0f569fbb9146ac497e849ef65" kind="variable"><name>moreRemaps</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a8cb4c5f3724a10c99a1b5656f9a52cec" kind="function"><name>found</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a2afdeb938b60601a76a3a055269fd404" kind="function"><name>afterSharedList</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ac758229ac72b3688faf71ceaafc2dcbc" kind="function"><name>texcoordStride</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1afb07eab955ed0793f6f2f78ed1af87cb" kind="function"><name>texcoordFile</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ab33692f2c6a0c0a1964b77acd78f673e" kind="function"><name>named</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1aa6afddc0b938697a5ad57e4e4b18139b" kind="function"><name>keep</name></member>
   </compound>
@@ -3156,10 +3162,10 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1ae1837ebfdd8e2b72c16554bb3607b6b8" kind="variable"><name>vgCount</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a01373cd283828a706b8d833c2a25e166" kind="variable"><name>slot</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a679634e22841ce3ffce009b86f21756f" kind="variable"><name>legacyMergeList</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a25e3ddd6bfcfb57702ab1101cdbd974a" kind="variable"><name>gameBones</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a8d3a3d6d8716404179ad1e044925bf91" kind="variable"><name>mergeWindowList</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a8e6140f513e903ac6a027f8b69d13761" kind="variable"><name>mergeSkeletonList</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1aa5499cb3b4b6d8bb055131f166230736" kind="variable"><name>stashed</name></member>
-    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1ad68228d7ea957441c204951c8f10f866" kind="variable"><name>mergeOnly</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_highlight_shadow" kind="class"><name>AGRemapCore::HighlightShadow</name>
     <member refid="class_a_g_remap_core_1_1_highlight_shadow_1a6d22ff4eb640fdf09a3081bb185cf2ff" kind="variable"><name>highlight</name></member>
@@ -5049,6 +5055,17 @@
     <member refid="class_a_g_remap_core_1_1_jean_shading_1af805d28805ee98508b9119be89fda2e6" kind="function"><name>JeanShading</name></member>
     <member refid="class_a_g_remap_core_1_1_jean_shading_1a9b8ab794d54fd9bafd58bfdca3415f85" kind="function"><name>liftLowAlpha</name></member>
   </compound>
+  <compound refid="class_a_g_remap_core_1_1_jinhsi_blossom_list" kind="class"><name>AGRemapCore::JinhsiBlossomList</name>
+    <member refid="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a94eb68fbef2c326ed99f4574d4516225" kind="function"><name>table</name></member>
+    <member refid="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a49faf6ab0109dec397924edee3f4b30c" kind="function"><name>own</name></member>
+    <member refid="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a9de72806e5f085ae0f193afc03205c57" kind="function"><name>parser</name></member>
+    <member refid="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a12af6d22b3c4915bf2acd49d3d98903e" kind="function"><name>fixer</name></member>
+  </compound>
+  <compound refid="class_a_g_remap_core_1_1_jinhsi_list" kind="class"><name>AGRemapCore::JinhsiList</name>
+    <member refid="class_a_g_remap_core_1_1_jinhsi_list_1a41c80024f327f010de42d84dc09aef51" kind="function"><name>table</name></member>
+    <member refid="class_a_g_remap_core_1_1_jinhsi_list_1a12cc5104893b7657f2a4e9fe2d5e1e92" kind="function"><name>parser</name></member>
+    <member refid="class_a_g_remap_core_1_1_jinhsi_list_1ae8ddfcc0ae7669d7747e9d275b296cae" kind="function"><name>fixer</name></member>
+  </compound>
   <compound refid="class_a_g_remap_core_1_1_kaeya_fixer" kind="class"><name>AGRemapCore::KaeyaFixer</name>
     <member refid="class_a_g_remap_core_1_1_kaeya_fixer_1ab8f60baf1082c597234aa2d68183e3b9" kind="function"><name>KaeyaFixer</name></member>
     <member refid="class_a_g_remap_core_1_1_kaeya_fixer_1a292e0d9f1233bdcf663d0c29f4a1e92d" kind="function"><name>v6_1ToKaeyaSailwind</name></member>
@@ -5719,6 +5736,18 @@
   <compound refid="class_a_g_remap_core_1_1_mona_parser" kind="class"><name>AGRemapCore::MonaParser</name>
     <member refid="class_a_g_remap_core_1_1_mona_parser_1aeee31a358817d52124142a38b87c0864" kind="function"><name>MonaParser</name></member>
     <member refid="class_a_g_remap_core_1_1_mona_parser_1ad200bf816bdf9573dbe312ad691aa5ef" kind="function"><name>v4_0</name></member>
+  </compound>
+  <compound refid="class_a_g_remap_core_1_1_mornye_list" kind="class"><name>AGRemapCore::MornyeList</name>
+    <member refid="class_a_g_remap_core_1_1_mornye_list_1a7d3db3b77805aa91b24e93ddce92a1ed" kind="function"><name>table</name></member>
+    <member refid="class_a_g_remap_core_1_1_mornye_list_1a47b6afa33f176d46cb391dfef2b2ec0d" kind="function"><name>faceMaskRepack</name></member>
+    <member refid="class_a_g_remap_core_1_1_mornye_list_1a684668ee99bf2a07ce55ec162c946b1d" kind="function"><name>parser</name></member>
+    <member refid="class_a_g_remap_core_1_1_mornye_list_1a59d9ca1bde9fee1169ddb9d86a8c76c3" kind="function"><name>fixer</name></member>
+  </compound>
+  <compound refid="class_a_g_remap_core_1_1_mornye_plush_list" kind="class"><name>AGRemapCore::MornyePlushList</name>
+    <member refid="class_a_g_remap_core_1_1_mornye_plush_list_1a4e0292a7949d3c6e28f7e76adbcde292" kind="function"><name>table</name></member>
+    <member refid="class_a_g_remap_core_1_1_mornye_plush_list_1a621b214d6ff82ef740d25795740073a0" kind="function"><name>own</name></member>
+    <member refid="class_a_g_remap_core_1_1_mornye_plush_list_1a1bf5aa95f338a31a6f0160e88e38d80a" kind="function"><name>parser</name></member>
+    <member refid="class_a_g_remap_core_1_1_mornye_plush_list_1a4692550b1fcca8e24b031a3f20633573" kind="function"><name>fixer</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_multi_mod_fixer" kind="class"><name>AGRemapCore::MultiModFixer</name>
     <member refid="class_a_g_remap_core_1_1_multi_mod_fixer_1a70ba2c896194253f2e9cfb2eee6167a6" kind="typedef"><name>Base</name></member>
@@ -7181,6 +7210,9 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_remap_inputs_1adfa7d41802eb624b27bbf9ec60624eaa" kind="variable"><name>row</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_remap_inputs_1a1ab14e20a6ed6fb036d8c378c4315fa4" kind="variable"><name>files</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_remap_inputs_1a4f22df5986d2681b809ed78126816816" kind="variable"><name>legacy</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_remap_inputs_1acceb9be568aa15c980674502fc362ec3" kind="variable"><name>tables</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_remap_inputs_1abebfad65a9f582b6eb74178fba92e18c" kind="variable"><name>indexPath</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_remap_inputs_1afa37413862e3f0b3612ccdddbc500090" kind="variable"><name>drawRanges</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_res_group_collect_1_1_remapped_graph" kind="struct"><name>AGRemapCore::ResGroupCollect::RemappedGraph</name>
     <member refid="struct_a_g_remap_core_1_1_res_group_collect_1_1_remapped_graph_1a8458d525d711608382dbe91a448599c0" kind="variable"><name>graph</name></member>
@@ -8057,7 +8089,9 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_skeleton_1a26142fb139455d64552f01ab774a65ac" kind="variable"><name>remapped</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_skeleton_1ac79552f6fb69fc78cbac1089d29f2155" kind="variable"><name>latched</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_skeleton_1aaeac74c65b9a1cabd20aa2aabbb1c126" kind="variable"><name>currentPoseInCb3Only</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_skeleton_1a9279da5fd7fd44b4900d997afd5cca98" kind="variable"><name>extraPoseWhereMarked</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_skeleton_1a5a534a61af41069ce59a378fd9bc730d" kind="variable"><name>blendRemapBones</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_skeleton_1a175f4c0d3e02f31b8376ac8c1d2617e8" kind="variable"><name>blendRemapTables</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_skeleton_1abfcfc28afb9be3ec4c2eccaa82991bb4" kind="variable"><name>blendRemapForward</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_skeleton_1a8f1aab6ab873a9a85cf2417d1a6acd45" kind="variable"><name>slotWindows</name></member>
   </compound>
@@ -8323,6 +8357,7 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a7ad96199c3030dfc7accce903d8810e0" kind="variable"><name>overlayRoles</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1ab9f544f3d33ca0de067a17bdf5702e72" kind="variable"><name>created</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1af81e704cc7f8bd826ef3bb6bf361a673" kind="variable"><name>gameOnly</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a1b20e3e8a80f8825d12165199475ad7a" kind="variable"><name>noneWhereMissing</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1ae8e1ddbbb14f80780617293cc721b2d0" kind="variable"><name>gameLeft</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1ae58f709ac5439ac4872fb8e30474fc7c" kind="variable"><name>flatLeft</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1aa12b8fe3894e5d6e5430e20c35e00f4d" kind="variable"><name>extraDownloads</name></member>
@@ -8330,7 +8365,10 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1aa53b696d94fa243bb6fe25ebac5d8c98" kind="variable"><name>influences</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a2fba3d448d01bf5956409966cd903515" kind="variable"><name>anchorChains</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a034362b560f53761b784d6a5a3324497" kind="variable"><name>currentPoseInCb3Only</name></member>
-    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1adff090f34c8bb6265ad3e0217e03539e" kind="variable"><name>vertexColours</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1af0c7dbc19aff857c879863c281219146" kind="variable"><name>extraPoseWhereMarked</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a6332f7da8c2dc93c808c344828cd6641" kind="variable"><name>texEdits</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a9d50dbddbc10d0ccdd7efd4289aa7885" kind="variable"><name>shapeKeysReordered</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1aec3ceb1955a6e7124e4c62e8e2952782" kind="variable"><name>hiddenMeshes</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a0acb1ba2eaff7501e0f7279d24044abf" kind="variable"><name>targetLabels</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table" kind="struct"><name>AGRemapCore::ZZMIList::Table</name>
@@ -8712,6 +8750,10 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a0147bbb942e2009a368ebddb31a0cb22" kind="variable"><name>srcObj</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1aec5bace9d48cb5eb3edd209d0c031864" kind="variable"><name>toReg</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a2eae53ddc506668494ea401d09047784" kind="variable"><name>check</name></member>
+  </compound>
+  <compound refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_tex_edit" kind="struct"><name>AGRemapCore::WWMIList::TexEdit</name>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_tex_edit_1a49c00cd52bc210548e729da467517590" kind="variable"><name>name</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_tex_edit_1a37d6d3e1c41f7d204afb30d46d2dc797" kind="variable"><name>filter</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_tex_editor" kind="class"><name>AGRemapCore::TexEditor</name>
     <member refid="class_a_g_remap_core_1_1_tex_editor_1a81755987b8dddf6b962bc89ede342f01" kind="typedef"><name>Filter</name></member>
@@ -9537,9 +9579,11 @@
     <member refid="class_a_g_remap_core_1_1_v_g_split_group_resource_1a379cdbb292000313b31b99161b90cbf0" kind="function"><name>_fix</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_w_w_m_i_blend" kind="class"><name>AGRemapCore::WWMIBlend</name>
+    <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a4a65f31c1df47cf128159342d3689348" kind="typedef"><name>RemapTables</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a22e8b6c4a4cdeb4a6a8c8925ee86d086" kind="variable"><name>PositionStride</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a73abce626a8af0f5b01e0767da7df8a8" kind="variable"><name>MaxByteBone</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a17baa4f0834b73f86111b035fee60fdb" kind="variable"><name>RemapSize</name></member>
+    <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a9139213838bab7b3a105a5b923b6e61d" kind="variable"><name>LocalIds</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1acca6af907578b0570564db52133e77c6" kind="function"><name>blendElements</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a7d3ae392d8bfaf4d02e9bf3c0daa417c" kind="function"><name>vertexVGElements</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1ad822a6f9eadb4f871d92af96a134bbd7" kind="function"><name>layoutOf</name></member>
@@ -9547,7 +9591,8 @@
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1ab623cf18c13b6dbb16d95a238bb8a28e" kind="function"><name>componentOfVertex</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a7b1ab951badaaff0fd2fb1034538a4e4" kind="function"><name>remapThroughVertexVG</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a0e36e88c977752221481dee813ef5bf2" kind="function"><name>liftLegacy</name></member>
-    <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1ac77e744fef34188424b873ce0c09f658" kind="function"><name>writeRemap</name></member>
+    <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1adcf425d81fe94ad09757f54af7a06e54" kind="function"><name>writeRemap</name></member>
+    <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a2ae3a914939988641fe325086e57746a" kind="function"><name>remapTables</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a178f1c924d24542c227c4aae8f91c1b5" kind="function"><name>reverseOf</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a9f43cb3d215c8555b970a5b681ce7491" kind="function"><name>componentBlend</name></member>
   </compound>
@@ -9687,10 +9732,12 @@
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a0063a5a41d392ca2302a5d110c91ade5" kind="typedef"><name>Identified</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a5020e8f09e7e59834818225236d88332" kind="typedef"><name>Bindings</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a4678f5ca7bb986928840ca1e06cf6a57" kind="typedef"><name>FlatLines</name></member>
+    <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1ab6be6a9f05ba22e7249fcf65b3d6bdaa" kind="typedef"><name>StrayLines</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a32b4e2f2b2205569101ccda549bce85c" kind="typedef"><name>PairSet</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aaf0cd9a3b107a61a6d3bcc5aeb7c3247" kind="typedef"><name>LineRegs</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a303248afed53db223566ac711742b9a1" kind="typedef"><name>ListLines</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1af1b753bb1bd6392907c6705a59f8d54b" kind="typedef"><name>Ordered</name></member>
+    <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a8cba033cb8ac5ea0f5f3189e474bfba8" kind="function"><name>existing</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a16a8f9f568c8ee3f7cf7964b21b04b2d" kind="function"><name>parser</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1abcb44eada94e26e3642b68b4fda1b663" kind="function"><name>fixer</name></member>
   </compound>
@@ -9897,12 +9944,14 @@
   </compound>
   <compound refid="class_a_g_remap_core_1_1_w_w_m_i_sections" kind="class"><name>AGRemapCore::WWMISections</name>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a84000ffad2c51c0d067987cf78c94e1c" kind="typedef"><name>Section</name></member>
-    <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a1d40b86d3773c718f2da482c1b5eb0ab" kind="typedef"><name>Bypasses</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a675ecded5d1d9f3a59dc48ae0ee1017d" kind="typedef"><name>KVPs</name></member>
+    <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a1d40b86d3773c718f2da482c1b5eb0ab" kind="typedef"><name>Bypasses</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a9d05dce73578feed425b58ecfb73a82f" kind="function"><name>mergeListName</name></member>
-    <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a902ca300858490200701b029fc708436" kind="function"><name>skeletonSections</name></member>
-    <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1aef39983921cb45eeeb5081f15584be3c" kind="function"><name>blendRemapInitList</name></member>
+    <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1ae14ca09e61a558c1c0dc56d6cb3ce0f5" kind="function"><name>skeletonTable</name></member>
+    <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1ad6a366d49d25e911f316b0b732590c6b" kind="function"><name>skeletonSections</name></member>
+    <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a017436e45ac2e1d30a9c82b7754ab350" kind="function"><name>blendRemapInitList</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a222ab79b197ea72f8bfca829330a61b3" kind="function"><name>blendRemapSections</name></member>
+    <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1afb3b51abed8a3d0c89661e5c43443991" kind="function"><name>gameBones</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a93d88ac338e299123684f8652e1e3fe1" kind="function"><name>hideSection</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a19be270374ab1430312e4d261f13bc10" kind="function"><name>bypasses</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a896d348b30ddb329f43fe1f8d2cd8fe8" kind="function"><name>restoreListName</name></member>
@@ -10239,6 +10288,14 @@
     <member refid="namespace_a_g_remap_core_1a11a7a544bb1a1d672ac5089c00cef782" kind="function"><name>changliUpperShader</name></member>
     <member refid="namespace_a_g_remap_core_1a869f87605a1a109de96925dce4ffa4f2" kind="function"><name>changliNymphShawlShader</name></member>
     <member refid="namespace_a_g_remap_core_1a473d722ac80faf1e8061ddea91be8fab" kind="function"><name>changliNymphSheerShader</name></member>
+    <member refid="namespace_a_g_remap_core_1a7c07bbfad61d2a47ed007523136d22b9" kind="function"><name>jinhsiBangs2Shader38</name></member>
+    <member refid="namespace_a_g_remap_core_1acac169ae959886361bf95aa3c3a6f28c" kind="function"><name>jinhsiBangsShader38</name></member>
+    <member refid="namespace_a_g_remap_core_1ae3ec67f77406b77430b1f07ea8ae30a8" kind="function"><name>jinhsiBodyShader38</name></member>
+    <member refid="namespace_a_g_remap_core_1aa305dbf2e195e9afe65069328012b550" kind="function"><name>jinhsiHairShader38</name></member>
+    <member refid="namespace_a_g_remap_core_1a0d2a9b263d0787a339fdf4abf9ae51e2" kind="function"><name>jinhsiSkirtShader38</name></member>
+    <member refid="namespace_a_g_remap_core_1a7b14fe4be59840a5797ad5d5a2f859c5" kind="function"><name>jinhsiBlossomBodyShader38</name></member>
+    <member refid="namespace_a_g_remap_core_1aba9b468465ffb0323afbdf8b50662efe" kind="function"><name>jinhsiBlossomDressShader38</name></member>
+    <member refid="namespace_a_g_remap_core_1a64a4cb61128286446f37e6cbae051519" kind="function"><name>jinhsiBlossomSheerShader38</name></member>
     <member refid="namespace_a_g_remap_core_1a7dab36d9ea06e034e9eea8c9bdec3a49" kind="function"><name>lynaeBangsShader</name></member>
     <member refid="namespace_a_g_remap_core_1ae68ab46a31560c6e4292c6547fbe3f01" kind="function"><name>lynaeBangsShader38</name></member>
     <member refid="namespace_a_g_remap_core_1a0dc0595b504bd3f07810037e576bd5b0" kind="function"><name>lynaeFilmShader</name></member>
@@ -10689,6 +10746,26 @@
   </compound>
   <compound refid="_jean_shading_8h" kind="file"><name>JeanShading.h</name>
   </compound>
+  <compound refid="_jinhsi_bangs2_shader38_8h" kind="file"><name>JinhsiBangs2Shader38.h</name>
+  </compound>
+  <compound refid="_jinhsi_bangs_shader38_8h" kind="file"><name>JinhsiBangsShader38.h</name>
+  </compound>
+  <compound refid="_jinhsi_body_shader38_8h" kind="file"><name>JinhsiBodyShader38.h</name>
+  </compound>
+  <compound refid="_jinhsi_hair_shader38_8h" kind="file"><name>JinhsiHairShader38.h</name>
+  </compound>
+  <compound refid="_jinhsi_list_8h" kind="file"><name>JinhsiList.h</name>
+  </compound>
+  <compound refid="_jinhsi_skirt_shader38_8h" kind="file"><name>JinhsiSkirtShader38.h</name>
+  </compound>
+  <compound refid="_jinhsi_blossom_body_shader38_8h" kind="file"><name>JinhsiBlossomBodyShader38.h</name>
+  </compound>
+  <compound refid="_jinhsi_blossom_dress_shader38_8h" kind="file"><name>JinhsiBlossomDressShader38.h</name>
+  </compound>
+  <compound refid="_jinhsi_blossom_list_8h" kind="file"><name>JinhsiBlossomList.h</name>
+  </compound>
+  <compound refid="_jinhsi_blossom_sheer_shader38_8h" kind="file"><name>JinhsiBlossomSheerShader38.h</name>
+  </compound>
   <compound refid="_kaeya_fixer_8h" kind="file"><name>KaeyaFixer.h</name>
   </compound>
   <compound refid="_kaeya_sailwind_fixer_8h" kind="file"><name>KaeyaSailwindFixer.h</name>
@@ -10752,6 +10829,10 @@
   <compound refid="_mona_fixer_8h" kind="file"><name>MonaFixer.h</name>
   </compound>
   <compound refid="_mona_c_n_fixer_8h" kind="file"><name>MonaCNFixer.h</name>
+  </compound>
+  <compound refid="_mornye_list_8h" kind="file"><name>MornyeList.h</name>
+  </compound>
+  <compound refid="_mornye_plush_list_8h" kind="file"><name>MornyePlushList.h</name>
   </compound>
   <compound refid="_neuvillette_fixer_8h" kind="file"><name>NeuvilletteFixer.h</name>
   </compound>
@@ -11341,11 +11422,15 @@
   </compound>
   <compound refid="_base_tex_filter_8h" kind="file"><name>BaseTexFilter.h</name>
   </compound>
+  <compound refid="_channel_map_filter_8h" kind="file"><name>ChannelMapFilter.h</name>
+  </compound>
   <compound refid="_colour_replace_filter_8h" kind="file"><name>ColourReplaceFilter.h</name>
   </compound>
   <compound refid="_cool_glow_filter_8h" kind="file"><name>CoolGlowFilter.h</name>
   </compound>
   <compound refid="_gamma_filter_8h" kind="file"><name>GammaFilter.h</name>
+  </compound>
+  <compound refid="_guided_scale_filter_8h" kind="file"><name>GuidedScaleFilter.h</name>
   </compound>
   <compound refid="_hue_adjust_8h" kind="file"><name>HueAdjust.h</name>
   </compound>

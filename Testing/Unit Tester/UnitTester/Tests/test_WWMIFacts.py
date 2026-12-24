@@ -200,3 +200,24 @@ class WWMIFactsTest(BaseUnitTest):
         self.assertEqual(skeleton.cb4Hash, "abcd1234")
         with self.assertRaises(AttributeError):
             FRB.WWMISections.Hide(noSuchField = 1)
+
+    # a see-through pass keeps its camera in vs-cb3: the previous pose must not be bound there when nothing marks it as bones
+    def test_sections_extraPoseWhereMarked_neverBoundOutsideTheMarkerTest(self):
+        for cb3Only in (False, True):
+            for marked in (False, True):
+                with self.subTest(cb3Only = cb3Only, marked = marked):
+                    skeleton = FRB.WWMISections.Skeleton(name = lambda name: name, remapped = True, latched = True, slotWindows = [("0", "5")],
+                                                         currentPoseInCb3Only = cb3Only, extraPoseWhereMarked = marked)
+                    z3 = FRB.Z3Context()
+                    name = FRB.WWMISections.mergeListName(skeleton, 0)
+                    section = next(s for s in FRB.WWMISections.skeletonSections(z3, skeleton) if s.name == name)
+                    depth, unmarked = [], 0
+                    for line in section.toStr().split("\n"):
+                        line = line.strip()
+                        if line.startswith("if "):
+                            depth.append(line)
+                        elif line == "endif":
+                            depth.pop()
+                        elif line.startswith("vs-cb3 = ") and not any("vs-cb3 == " + FRB.WWMINames.BoneDataFilter in test or test == "if $cb3_only == 1" for test in depth):
+                            unmarked += 1
+                    self.assertEqual(unmarked, 0 if marked else 1)

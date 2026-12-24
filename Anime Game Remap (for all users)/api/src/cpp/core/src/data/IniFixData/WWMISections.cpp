@@ -13,6 +13,11 @@ namespace AGRemapCore {
         return skeleton.name("CommandListMergeSlot" + std::to_string(slot));
     }
 
+    WWMISections::Bypasses WWMISections::gameBones(const Skeleton& skeleton) {
+        return {{IniKeywords::WWMIBoneDataCb, skeleton.name(IniKeywords::Resource + std::string("GameBoneData"))},
+                {IniKeywords::WWMIExtraBoneDataCb, skeleton.name(IniKeywords::Resource + std::string("GameExtraBoneData"))}};
+    }
+
     std::unique_ptr<WWMISections::Section> WWMISections::hideSection(Z3Context& z3, const Hide& hide) {
         SectionText text(z3, hide.name);
         text.prefix(hide.comment)
@@ -23,7 +28,14 @@ namespace AGRemapCore {
         text.open(IniKeywords::WWMIModEnabled);
 
         if (!hide.legacyMergeList.empty()) {
-            text.keys({{IniKeywords::Run, hide.legacyMergeList}, {IniKeywords::Handling, IniKeywords::Skip}});
+            for (const auto& [reg, resource] : hide.gameBones) {
+                text.key(resource, IniKeywords::Ref + " " + reg);
+            }
+            text.key(IniKeywords::Run, hide.legacyMergeList);
+            for (const auto& [reg, resource] : hide.gameBones) {
+                text.key(reg, IniKeywords::Ref + " " + resource);
+            }
+            text.key(IniKeywords::Handling, IniKeywords::Skip);
         } else {
             if (!hide.mergeWindowList.empty()) {
                 // Unconditional: these mods keep no `$state_id`, so a latch never fires and a hidden slot's window
@@ -55,14 +67,35 @@ namespace AGRemapCore {
         return text.close().build();
     }
 
-    std::string WWMISections::blendRemapInitList(const BlendRemap& blendRemap) {
-        return blendRemap.name("CommandListBlendRemap");
+    namespace {
+        // a name of one table of a blend remap: the bare name where the remap has one table
+        std::string tableName(const std::string& name, std::size_t table, std::size_t tables) {
+            return tables > 1 ? name + "Table" + std::to_string(table) : name;
+        }
+    }
+
+    std::string WWMISections::blendRemapInitList(const BlendRemap& blendRemap, std::size_t table) {
+        return blendRemap.name(tableName("CommandListBlendRemap", table, blendRemap.tables));
+    }
+
+    WWMISections::KVPs WWMISections::skeletonTable(const Skeleton& skeleton, std::size_t table) {
+        KVPs result;
+        const std::size_t tables = skeleton.blendRemapTables.size();
+        if (tables > 1) {
+            for (const char* name : {"RemappedSkeleton", "ExtraRemappedSkeleton"}) {
+                const std::string resource = IniKeywords::Resource + std::string(name);
+                result.emplace_back(skeleton.name(resource), IniKeywords::Ref + " " + skeleton.name(tableName(resource, table, tables)));
+            }
+        }
+
+        return result;
     }
 
     // What a mod from before WWMI's merged skeleton has none of: the two skeleton buffers and their read-only copies,
     // the marker on the game's bone-data constant buffer, and one merge list per target slot -- each gated on the
     // marker, so a pass with something else in that slot cannot merge junk into the skeleton.
-    std::vector<std::unique_ptr<WWMISections::Section>> WWMISections::skeletonSections(Z3Context& z3, const Skeleton& skeleton) {
+    std::vector<std::unique_ptr<WWMISections::Section>> WWMISections::skeletonSections(Z3Context& z3, const Skeleton& skeleton,
+                                                                                        bool parksGameBones) {
         std::vector<std::unique_ptr<Section>> sections;
         const std::string merged = skeleton.name(IniKeywords::WWMIMergedSkeleton);
         const std::string mergedRW = skeleton.name(IniKeywords::WWMIMergedSkeleton + "RW");
@@ -70,6 +103,11 @@ namespace AGRemapCore {
         const std::string extraRW = skeleton.name(IniKeywords::WWMIExtraMergedSkeleton + "RW");
         sections.push_back(SectionText(z3, merged).build());
         sections.push_back(SectionText(z3, extra).build());
+        if (parksGameBones) {
+            for (const auto& bypass : gameBones(skeleton)) {
+                sections.push_back(SectionText(z3, bypass.second).build());
+            }
+        }
         for (const std::string& name : {mergedRW, extraRW}) {
             sections.push_back(SectionText(z3, name)
                        .keys({{IniKeywords::Type, IniKeywords::RWBuffer},
@@ -92,9 +130,19 @@ namespace AGRemapCore {
         const std::string remapped = skeleton.name(IniKeywords::Resource + std::string("RemappedSkeleton"));
         const std::string extraRemappedRW = skeleton.name(IniKeywords::Resource + std::string("ExtraRemappedSkeletonRW"));
         const std::string extraRemapped = skeleton.name(IniKeywords::Resource + std::string("ExtraRemappedSkeleton"));
+        const std::size_t tables = skeleton.blendRemapTables.size();
+        const auto gathered = [&skeleton, tables](const std::string& name, std::size_t table) {
+            return skeleton.name(tableName(IniKeywords::Resource + name, table, tables));
+        };
         if (skeleton.remapped) {
             for (const std::string& name : {remapped, extraRemapped, remappedRW, extraRemappedRW}) {
                 sections.push_back(SectionText(z3, name).build());
+            }
+
+            for (std::size_t table = 0; tables > 1 && table < tables; ++table) {
+                for (const char* name : {"RemappedSkeleton", "ExtraRemappedSkeleton"}) {
+                    sections.push_back(SectionText(z3, gathered(name, table)).build());
+                }
             }
         }
 
@@ -130,12 +178,12 @@ namespace AGRemapCore {
             // a remap taken at any point reads a COMPLETE skeleton. That is what moving it out of
             // the per-draw path was for, and it survives a mod that keeps no frame counter.
             SectionText remap(z3, skeleton.name(WWMINames::RemapMergedSkeletonList));
-            for (const auto& cb : {std::make_tuple(mergedRW, merged, remappedRW, remapped),
-                                   std::make_tuple(extraRW, extra, extraRemappedRW, extraRemapped)}) {
+            for (const auto& cb : {std::make_tuple(mergedRW, merged, remappedRW, "RemappedSkeleton"),
+                                   std::make_tuple(extraRW, extra, extraRemappedRW, "ExtraRemappedSkeleton")}) {
                 remap.keys({{std::get<1>(cb), IniKeywords::Copy + " " + std::get<0>(cb)},
                                 {IniKeywords::WWMIRemapperForwardReg, skeleton.blendRemapForward},
                                 {IniKeywords::WWMIBlendRemapId, "0"},
-                                {IniKeywords::WWMIVgCount, std::to_string(skeleton.blendRemapBones)},
+                                {IniKeywords::WWMIVgCount, std::to_string(tables > 1 ? skeleton.blendRemapTables[0] : skeleton.blendRemapBones)},
                                 {IniKeywords::WWMIRemapperSkeletonReg, std::get<1>(cb)},
                                 // Seeded from the merged RW, which is declared with a size. An empty
                                 // resource bound to `cs-u5` has no backing buffer: the dispatch writes
@@ -144,7 +192,17 @@ namespace AGRemapCore {
                                 {std::get<2>(cb), IniKeywords::Copy + " " + std::get<0>(cb)},
                                 {IniKeywords::WWMIRemapperOutReg, std::get<2>(cb)},
                                 {IniKeywords::Run, IniKeywords::WWMISkeletonRemapper},
-                                {std::get<3>(cb), IniKeywords::Copy + " " + std::get<2>(cb)}});
+                                {gathered(std::get<3>(cb), 0), IniKeywords::Copy + " " + std::get<2>(cb)}});
+
+                // ...and each further table's, gathered through the same buffer
+                for (std::size_t table = 1; table < tables; ++table) {
+                    remap.keys({{IniKeywords::WWMIBlendRemapId, std::to_string(table)},
+                                {IniKeywords::WWMIVgCount, std::to_string(skeleton.blendRemapTables[table])},
+                                // the remapper unbinds its output after every run
+                                {IniKeywords::WWMIRemapperOutReg, std::get<2>(cb)},
+                                {IniKeywords::Run, IniKeywords::WWMISkeletonRemapper},
+                                {gathered(std::get<3>(cb), table), IniKeywords::Copy + " " + std::get<2>(cb)}});
+                }
             }
 
             sections.push_back(remap.build());
@@ -254,7 +312,12 @@ namespace AGRemapCore {
             // motion vectors; both clear the smear in game, and this one does not flatten
             // the character's motion blur to zero. On a pass that does carry the marker the
             // guarded block above has already bound the same resource, so this is a no-op.
-            if (skeleton.currentPoseInCb3Only) {
+            //
+            // NOT on a target with a see-through pass (extraPoseWhereMarked): such a pass keeps
+            // its CAMERA in cb3, unmarked, and bones over it draw nothing (Mornye's legs).
+            if (skeleton.extraPoseWhereMarked) {
+                // the guarded block above has bound it
+            } else if (skeleton.currentPoseInCb3Only) {
                 mergeList.open(Cb3Only + " == 0")
                          .key(IniKeywords::WWMIExtraBoneDataCb, skeleton.remapped ? extraRemapped : extra)
                          .close();
@@ -278,7 +341,6 @@ namespace AGRemapCore {
         const std::string noStride = blendRemap.name(IniKeywords::Resource + std::string("BlendNoStride"));
         const std::string strided = blendRemap.name(IniKeywords::Resource + std::string("BlendStrided"));
         const std::string blendRW = blendRemap.name(IniKeywords::Resource + std::string("RemappedBlendBufferRW"));
-        const std::string blendOut = blendRemap.name(IniKeywords::Resource + std::string("RemappedBlendBuffer"));
         const std::string blendPath = blendRemap.blendFile;
 
         // no stride on the three the compute shader reads: a Buffer declared with one
@@ -302,25 +364,30 @@ namespace AGRemapCore {
                           {IniKeywords::Filename, blendPath}})
                    .build());
         sections.push_back(SectionText(z3, blendRW).build());
-        sections.push_back(SectionText(z3, blendOut).build());
 
-        sections.push_back(SectionText(z3, blendRemapInitList(blendRemap))
-                   .key(IniKeywords::Local + " $blendRemapReady")
-                   .open("!$blendRemapReady")
-                   .keys({{IniKeywords::WWMICustomVertexCount, IniKeywords::WWMIMeshVertexCount},
-                          {IniKeywords::WWMIWeightsPerVertexCount, std::to_string(blendRemap.influences)},
-                          {IniKeywords::WWMIBlendRemapId, "0"},
-                          {IniKeywords::WWMIBlendRemapperReverseReg, IniKeywords::Ref + " " + reverse},
-                          {IniKeywords::WWMIBlendRemapperVertexVGReg, IniKeywords::Ref + " " + vertexVG},
-                          {blendRW, IniKeywords::Copy + " " + noStride},
-                          {IniKeywords::WWMIBlendRemapperOutReg, IniKeywords::Ref + " " + blendRW},
-                          {IniKeywords::Run, IniKeywords::WWMIBlendRemapper},
-                          {blendOut, IniKeywords::Copy + " " + blendRW},
-                          {blendOut, IniKeywords::CopyDesc + " " + strided},
-                          {"$blendRemapReady", "1"}})
-                   .close()
-                   .key(blendRemap.blendReg, blendOut)
-                   .build());
+        // each table's own blend, whose ids are local to that table's skeleton
+        for (std::size_t table = 0; table < blendRemap.tables; ++table) {
+            const std::string blendOut = blendRemap.name(tableName(IniKeywords::Resource + std::string("RemappedBlendBuffer"), table, blendRemap.tables));
+            sections.push_back(SectionText(z3, blendOut).build());
+            sections.push_back(SectionText(z3, blendRemapInitList(blendRemap, table))
+                       .key(IniKeywords::Local + " $blendRemapReady")
+                       .open("!$blendRemapReady")
+                       .keys({{IniKeywords::WWMICustomVertexCount, IniKeywords::WWMIMeshVertexCount},
+                              {IniKeywords::WWMIWeightsPerVertexCount, std::to_string(blendRemap.influences)},
+                              {IniKeywords::WWMIBlendRemapId, std::to_string(table)},
+                              {IniKeywords::WWMIBlendRemapperReverseReg, IniKeywords::Ref + " " + reverse},
+                              {IniKeywords::WWMIBlendRemapperVertexVGReg, IniKeywords::Ref + " " + vertexVG},
+                              {blendRW, IniKeywords::Copy + " " + noStride},
+                              {IniKeywords::WWMIBlendRemapperOutReg, IniKeywords::Ref + " " + blendRW},
+                              {IniKeywords::Run, IniKeywords::WWMIBlendRemapper},
+                              {blendOut, IniKeywords::Copy + " " + blendRW},
+                              {blendOut, IniKeywords::CopyDesc + " " + strided},
+                              {"$blendRemapReady", "1"}})
+                       .close()
+                       .key(blendRemap.blendReg, blendOut)
+                       .build());
+        }
+
         return sections;
     }
 

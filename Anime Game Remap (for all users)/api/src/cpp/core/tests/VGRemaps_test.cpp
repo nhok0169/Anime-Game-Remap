@@ -149,7 +149,8 @@ void testPrePopulated() {
     //    merged skeleton at 2.2 (component<N> -> "", which her 2.1 mods share), and the 2.1 cross row onto Jinhsi.
     // +13 on 2026-12-22: LynaePeppermint's 4.0 skeleton -- both directions with Lynae (her 3.6 and 3.7 ids onto it, it onto
     //    her), its numberings (4.0 onto itself, 3.7 -> 4.0) and its 8 components onto it.
-    check(Data::getVGRemapDataRows().size() == 213,
+    // +18 on 2026-12-23: Mornye <-> MornyePlush, one row each way, and each one's eight components onto her merged skeleton.
+    check(Data::getVGRemapDataRows().size() == 231,
           "213 rows -- this table's own count, 161 ahead of the Python builder's 52");
 }
 

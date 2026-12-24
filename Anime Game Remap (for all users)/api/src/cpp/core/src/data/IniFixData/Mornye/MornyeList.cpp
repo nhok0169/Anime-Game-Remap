@@ -1,0 +1,158 @@
+// ##### Credits
+
+// ===== Anime Game Remap (AG Remap) =====
+// Authors: Albert Gold#2696, NK#1321
+//
+// if you used it to remap your mods pls give credit for "Albert Gold#2696" and "Nhok0169"
+// Special Thanks:
+//   nguen#2011 (for support)
+//   SilentNightSound#7430 (for internal knowdege so wrote the blendCorrection code)
+//   HazrateGolabi#1364 (for being awesome, and improving the code)
+
+// ##### EndCredits
+
+#include "AGRemapCore/data/IniFixData/Mornye/MornyeList.h"
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdlib>
+#include <functional>
+#include <optional>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <vector>
+
+#include "AGRemapCore/model/files/TextureFile.h"
+#include "AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h"
+
+
+namespace AGRemapCore {
+    namespace {
+        using L = WWMIList;
+
+        // the top of the band both characters' body diffuses fill -- no table yet
+        constexpr int AlphaMax = 111;
+
+        std::function<void(TextureFile&)> run(ChannelMapFilter filter) {
+            return [filter](TextureFile& tex) mutable { filter.transform(tex); };
+        }
+
+        // a character's code of a material of a code map, by part ("upperDetail.material" + ".metal")
+        long long code(const ModType* mod, const std::string& component, const std::string& name, const std::optional<Version>& version) {
+            return mod->required(&ModType::getMaterialCode, "getMaterialCode", component, name, version);
+        }
+
+        // her accessories', on the skin's boots: her gold and silver are its metal, a number past her last material is kept (matte
+        // on both), whatever else is its cloth
+        std::function<void(TextureFile&)> propsCodes(const L::FixerRun& fix) {
+            const auto hers = [&fix](const std::string& part) { return code(fix.source, "component7", "propsDetail.material" + part, fix.from); };
+            const long long gold = hers(".gold"), silver = hers(".silver"), last = hers(".last");
+            const long long metal = code(fix.target, "component4", "lowerDetail.material.metal", fix.to), cloth = code(fix.target, "component4", "lowerDetail.material.cloth", fix.to);
+            std::vector<std::uint8_t> numbers;
+            for (long long material = 0; material < 16; ++material) {
+                numbers.push_back(static_cast<std::uint8_t>(material == gold || material == silver ? metal : material > last ? material : cloth));
+            }
+            return run(ChannelMapFilter::codeMap(numbers));
+        }
+
+        std::function<void(TextureFile&)> alphaClamp(const L::FixerRun&) {
+            ChannelMapFilter filter;
+            filter.channels[3].source = 3;
+            for (int v = 0; v < 256; ++v) {
+                filter.channels[3].table.push_back(static_cast<std::uint8_t>(std::min(v, AlphaMax)));
+            }
+            return run(filter);
+        }
+    }
+
+
+    std::function<void(TextureFile&)> MornyeList::faceMaskRepack(const WWMIList::FixerRun& fix) {
+        const auto colour = [](const ModType& mod, const std::string& part, const std::optional<Version>& version) {
+            const auto [r, g, b, a] = mod.required(&ModType::getMaterialColour, "getMaterialColour", "component2", "faceMask." + part, version).getTuple();
+            return std::array<int, 4>{r, g, b, a};
+        };
+        const std::array<int, 4> skin = colour(*fix.target, "skin", fix.to), cloth = colour(*fix.target, "cloth", fix.to);
+        const std::array<int, 4> ownSkin = colour(*fix.source, "skin", fix.from), ownCloth = colour(*fix.source, "cloth", fix.from);
+        // the channel the source's mask tells skin from cloth in: from nothing to full
+        int channel = 0;
+        while (std::abs(ownSkin.at(channel) - ownCloth.at(channel)) != 255) {     // none: the table row is wrong, and at() throws
+            ++channel;
+        }
+        ChannelMapFilter filter;
+        filter.data = true;
+        for (std::size_t i = 0; i < 4; ++i) {
+            filter.channels[i].source = channel;
+            for (int v = 0; v < 256; ++v) {
+                filter.channels[i].table.push_back(static_cast<std::uint8_t>(std::nearbyint(cloth[i] + (skin[i] - cloth[i]) * v / 255.0)));
+            }
+        }
+        return run(filter);
+    }
+
+
+    WWMIList::Table MornyeList::table() {
+        L::Table t;
+        t.source = ModTypeId::Mornye;
+        t.target = ModTypeId::MornyePlush;
+
+        // bangs, hair, face, body and eyes are the same parts on both; her skirt goes onto the skin's coat slot, her veil onto its
+        // stockings slot, and her accessories onto its boots and gloves: a slot that reads a code map, as hers does (her metals)
+        t.slots = {{"component0", "component0"}, {"component1", "component1"}, {"component2", "component2"}, {"component3", "component3"},
+                   {"component4", "component6"}, {"component5", "component5"}, {"component6", "component7"}, {"component7", "component4"}};
+
+        const std::string T = "MornyePlush";
+        t.main = {{"component0", {T, "component0", {"bangsMask", "bangsDiffuse", "bangsRamp", "hairShadeRamp", "bangsStrand"}}},
+                  {"component1", {T, "component1", {"hairMask", "hairDiffuse", "hairRamp", "hairShadeRamp", "hairStrand"}}},
+                  {"component2", {T, "component2", {"faceMask", "faceDiffuse", "ramp"}}},
+                  {"component3", {T, "component3", {"upperNormal", "upperMask", "upperDetail", "upperDiffuse", "matcap", "ramp"}}},
+                  {"component4", {T, "component6", {{"veilNormal", "stockingNormal"}, {"veilMask", "stockingMask"}, {"veilDiffuse", "stockingDiffuse"}, "matcap",
+                                                    {"NoSnow", "stockingSnow"}}}},
+                  {"component5", {T, "component5", {{"lowerNormal", "coatNormal"}, {"lowerMask", "coatMask"}, {"lowerDetail", "coatDetail"},
+                                                    {"lowerDiffuse", "coatDiffuse"}, "matcap", {"lowerGlow", "coatGlow"}, "ramp"}}},
+                  {"component6", {T, "component7", {"eyeIris", "eyeMask", "eyeDiffuse"}}},
+                  {"component7", {T, "component4", {{"propsNormal", "lowerNormal"}, {"propsMask", "lowerMask"}, {"propsDetail", "lowerDetail"},
+                                                    {"propsDiffuse", "lowerDiffuse"}, "matcap"}}}};     // the boots' own shade ramp stays
+        // the outline pass (other; the eyes' is their highlight), the face's shadow pass (other2); the see-through
+        // slot's velocity pass (other) and its depth and light passes (other2)
+        t.other = {{"component0", {{"other", {"bangsDiffuse"}}}},
+                   {"component1", {{"other", {"hairDiffuse"}}}},
+                   {"component2", {{"other2", {"faceShadow"}}}},
+                   {"component3", {{"other", {"upperDiffuse"}}}},
+                   {"component4", {{"other", {{"veilDiffuse", "stockingDiffuse"}}},
+                                   {"other2", {{"veilNormal", "stockingNormal"}, {"veilMask", "stockingMask"}, {"veilDiffuse", "stockingDiffuse"}, "matcap"}}}},
+                   {"component5", {{"other", {{"lowerDiffuse", "coatDiffuse"}}}}},
+                   {"component6", {{"other", {"eyeHighlight"}}}},
+                   {"component7", {{"other", {{"propsDiffuse", "lowerDiffuse"}}}}}};
+        t.created = {{"NoSnow", {16, 16, "component6", "stockingSnow.none"}}};     // her veil's UVs are not the stockings'
+        // her body and her coat are drawn by her own shaders (her DrawPasses' `main.gameShader`): the skin's reflect every material in
+        // grey, where hers reflect cloth in colour. What the skin's slot has no register for is bound at hers
+        t.overlayRoles = {{"component3", {"upperGlow", "upperLines"}}, {"component5", {"lowerFacets"}}};
+        // a mod may ship an override of her shade ramp or glow map without its file: she is drawn with neither
+        t.noneWhereMissing = {"ramp", "upperGlow", "lowerGlow"};
+        // the same textures on both characters
+        t.gameLeft = {"bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"};
+        // her accessories' diffuse's alpha glows on the skin's boots past her normal band, where her own shader glows only where her glow
+        // map says so. (Her veil's alpha means the same on both)
+        t.texEdits = {{"faceMask", {"FaceMaskRepack", faceMaskRepack}}, {"propsDetail", {"PropsCodes", propsCodes}}, {"propsDiffuse", {"AlphaClamp", alphaClamp}}};
+        t.shapeKeysReordered = true;
+        // the influences a vertex the skin's draws read (both write 8) -- no table yet
+        t.influences = 8;
+        t.currentPoseInCb3Only = true;
+        t.extraPoseWhereMarked = true;
+        t.targetLabels = {{"component0", "bangs"}, {"component1", "hair"}, {"component2", "face"}, {"component3", "upper body"}, {"component4", "boots and gloves"},
+                          {"component5", "coat"}, {"component6", "stockings"}, {"component7", "eyes"}};
+        return t;
+    }
+
+
+    IniParseBuilder::Factory MornyeList::parser() {
+        return L::parser(table());
+    }
+
+
+    IniFixBuilder::Factory MornyeList::fixer() {
+        return L::fixer(table());
+    }
+}

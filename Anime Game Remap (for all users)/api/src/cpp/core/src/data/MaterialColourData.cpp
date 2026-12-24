@@ -31,6 +31,12 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getMaterial
         {{"2.8", ModTypeIdTools::getName(ModTypeId::Chisa), "component3", "upperMask.cloth"}, MaterialColours::valueOf(Colour(0, 102, 0, 255))},
         {{"2.8", ModTypeIdTools::getName(ModTypeId::Chisa), "component4", "lowerMask.skin"}, MaterialColours::valueOf(Colour(255, 26, 0, 255))},
         {{"2.8", ModTypeIdTools::getName(ModTypeId::Chisa), "component4", "lowerMask.cloth"}, MaterialColours::valueOf(Colour(0, 102, 0, 255))},
+        // MornyePlush's snow map where nothing sparkles, and the two face masks' packings: her face marks skin by alpha, Mornye's by red
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component6", "stockingSnow.none"}, MaterialColours::valueOf(Colour(18, 18, 18, 255))},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component2", "faceMask.skin"}, MaterialColours::valueOf(Colour(255, 0, 129, 255))},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component2", "faceMask.cloth"}, MaterialColours::valueOf(Colour(255, 0, 129, 0))},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component2", "faceMask.skin"}, MaterialColours::valueOf(Colour(255, 26, 0, 255))},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component2", "faceMask.cloth"}, MaterialColours::valueOf(Colour(0, 77, 0, 255))},
     };
     return rows;
 }

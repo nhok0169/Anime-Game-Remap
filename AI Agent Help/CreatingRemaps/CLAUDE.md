@@ -1501,6 +1501,87 @@ The deleted `<Char>Skeleton.cpp` and `<Char>Thumbprints.cpp` are in git history.
 
 <br>
 
+## TWO SECTIONS ON ONE DRAW SHARE THE GAME'S BONE BUFFER: PUT IT BACK (Jinhsi, 2026-12-22)
+
+JinhsiBlossom -> Jinhsi draws two components (her dress and her sheer skirt) as two sections of ONE draw of Jinhsi's
+(`sameFile`). The first binds the merged skeleton over `vs-cb4` / `vs-cb3`, and nothing put the game's buffers back; the
+second section's merge then read the MERGED skeleton as the draw's own bones and wrote bones 0-48 (the bangs) over the skirt's
+153-201. It took five epochs to find, because it looked like many small faults: missing ribbons, a pink block at the back
+hip, navy shards, flying panels, folds. What to take from it:
+
+- **`WWMIList`'s bypass step parks and restores the bone buffers** wherever a target under 257 bones has a second section on a draw
+  (`sameFile`, or a reroute). Past 256 bones the merge only takes a buffer carrying the game's marker, so it cannot happen.
+- **The second section can be in ANOTHER `.ini` of the same mod (JinhsiBlossom6, 2026-12-23).** Its dress is in a file with a
+  merged skeleton and its sheer skirt in an older-style one, which HIDES the slots it does not use. Those hide sections merged
+  their bones and left the fix's own skeleton bound, so the dress file's next merge copied the wrong bones and the dress flew
+  apart. A hide section that runs an older-style merge list parks the game's bone data and puts it back now
+  (`WWMISections::gameBones`, every WuWa pair). Still open: a section that DRAWS on a target under 257 bones parks them only when
+  its pair has a second section on a draw (`BONE_DATA` in `WWMIList`), so two files of one mod on one slot are safe on Jinhsi and
+  not proven on the other small targets.
+- **Two files or one: test it by leaving parts out.** Three copies on one card settled it in three minutes: without the hide
+  sections (clean), without the skirt's own draw (still broken), with the bone data put back (clean). JinhsiBlossom2 has the
+  same two-file shape and never showed it, so one clean mod of a shape does not clear the shape.
+- **Prove a skeleton by comparing bone WINDOWS, not by looking at the picture**: dump the constants, and compare each slot's
+  window of the merged skeleton with that slot's own bones -- and with every OTHER slot's. A window equal to another slot's is
+  this bug. "The skeleton matches" was once reported from the first section's draw alone.
+- **A fault that moves when you change a vertex group row is not proof the row was wrong.** Three rounds of rows were
+  judged on corrupted bones. After a root cause is fixed, re-test every earlier fix made for its symptoms, old against new, on one
+  key: here the rows were still the better ones. **And test it for everything it does, not only for the symptom it was made
+  for**: the rule that keeps the sheer skirt off Jinhsi's outline pass (`remapDraw`) was removed because its navy shards were
+  gone without it, and the skirt then drew a hard edge, a coarse net and dark pleat lines on every mod. Peach Blossom draws
+  no outline on it. One key switching that single draw, A/B/A/B beside the original, settled it in a minute, and the rule is back.
+
+**The same pair: a mask code can mean another thing to the other shader.** Her brows and lashes came out lilac. Both face masks keep a
+part code in green, but Jinhsi's shader reads green as how much of the colour ramp to mix in, and the skin's code for
+brows and lashes is 128. Writing 0 there (`MaterialCodes`' `faceMask.line`) matched the original without a shader. Read what the target's
+shader DOES with each channel, and tally the codes under the faulty part, before capturing a shader.
+
+**A copied shader's `ps-cb4` belongs to one shader version.** The rows a shader reads there can move in a game update while the
+buffer's size stays the same: 3.8's constants under 4.0's face shader turned her face blue-grey.
+
+**The pair's code review epochs (step 12): what ten of them found.** Every bug was in code the A/B could not question, because the
+C++ and the Python twin had it alike:
+
+- **A mod draws from a list its section CALLS, and three steps read only the section's own `drawindexed` lines** (epochs 1 and 4).
+  The own-shader section of such a draw was run and never declared, so a body part vanished; a mod from before the merged
+  skeleton had those vertices left in the component's local bones. Read draws with `GraphCollect::rowsOf(rows, obj,
+  drawindexed)`, and keep `section == rootSection` only where the step writes into that section.
+- **An edit of a texture must reach every line that binds it**: the fix's lists, the mod's own lines (epoch 2), and the mod's
+  own lines written `ref ResourceX` (epoch 4) -- `ResRegCollect::skipsKeywords` passes over those, so strip the `ref` first. **But only a line that names a FILE**
+  (`iniFile.resourcePath(iniFile.resourceNamed(value))`; epoch 5): `ps-t0 = ref ResourceMaskBackup` puts back what the mod saved, and
+  `null` or `ref ps-t5` names no resource. Edited, the first left the register empty and the last made the fix skip the whole `.ini`.
+- **Re-measure an old step once a later one replaces what it corrected** (2026-12-23): `vertexColours` set a colour channel only the
+  skin's body and skirt shaders read, and changed nothing in the studio, overworld or team menu once those parts drew with her own
+  shaders. It is gone. The A/B needs a third state that makes the part VANISH, or a dead toggle key reads as "no difference".
+- **A ribbon cut by a stepped edge is two drapes on bones that move apart, and it can be measured offline** (2026-12-23): skin the mod
+  with each dump's merged skeleton (normalised by the pelvis bone, menu AND overworld poses), take how far the strip sits in front of
+  what it hangs over, and try every bone on it. The skin's front ribbon sat 1 unit BEHIND the dress in each menu pose and in no
+  overworld one; its middle bones on Jinhsi's front hips (71 / 68) fixed it in one round in game. The same bones parted her two back
+  streamers, which crossed on the thighs (a thigh carries whatever hangs from it across the other leg in a walking pose).
+- **A pass drawn by a copied shader needs `<pass>.psTag` on the TARGET's row** (epoch 8): near the camera the game keeps the vertex
+  shader and swaps the pixel shader for a dithered one, so a guard on `vs` alone keeps that part solid while the rest fades.
+- **A mod may spell a resource in another letter case, or bind it by `ref`** (epochs 6 and 7): 3DMigoto takes both, and a resource
+  edit looks its section up by exact name. The face mask's line and then the shared `vb4` line made the fix skip the whole `.ini`, or
+  (`ref`) write no blend at all. Write the line as the resource is declared (`iniFile.resourceNamed`) before the edit. When one line
+  has such a bug, ask the same of every other line a resource edit reads.
+- **A step that writes ONE name over every line of a register loses what the mod said there** (epochs 9 and 10): `rebind` pointed
+  each `vb4` of the shared list at one blend, so a blend toggle drew its first state in both, and `vb4 = null` -- or a buffer with
+  no file -- was lost or made the fix skip the whole `.ini`. Rewrite only the value the step is about (WWMI's
+  `ResourceBlendBufferOverride`), and collect only lines that name a file. The proposed fix was to delete the step; the shared list
+  of every WWMI mod has that line, so ask what a step still does on an ordinary mod before removing it.
+- **Ask of a file from ANY source what you ask of the mod's own** (epoch 10): a texture a linked `.ini` binds was taken though its
+  file was gone, or was a flat mask, and the game texture that should have stood in was not bound.
+- A copied shader needs RabbitFX's routing and glow (epoch 3; `wwmiShaderData.py --rabbitfx`), since RabbitFX patches only the
+  game's own shaders. A bone map is indexed by its keys, never by the order a hash map gives them (epoch 2).
+- **The synthetic mod is the test**: take a real mod, say the same thing another way (its draw moved into a called list, its
+  texture bound by `ref`), and require the output not to move. Each of these failed on the old build in a minute.
+- Open, for the maintainer: a mod's own `ps-tN` lines are read at its `vb0`'s version, and Jinhsi's has not moved since 1.1, so a
+  ramp a newer mod binds itself is not recognised. And `cleanTexcoords` binds the cleaned `ResourceTexcoordBuffer` over whatever `vb2`
+  the shared list chose, so a mod that toggles between two texcoord buffers AND needs cleaning always draws the first (every WuWa
+  pair; a fix moves other pairs' output, so it needs their re-shoot).
+
+<br>
+
 ## A GAME UPDATE THAT REHASHES SHADERS: WUTHERING WAVES 3.8 (2026-11-12)
 
 The 2026-11-11 maintenance moved no model and no texture of the eight WuWa characters (`vb0`, `ib` and texture hashes are
@@ -1622,7 +1703,18 @@ unchanged (109 real mods, old build against new at `--from-version 3.8 --to-vers
    the menu, so never noticed) and take their pass's current texture registers, because the lists bind a copied shader's
    textures at the registers of ITS ROW'S version.
 
-**On the next update, check the buffers of a copied shader before looking at the game:**
+5. **THREE OF PEACH BLOSSOM'S PASSES BECAME TWO-SIDED, AND A COPIED SHADER HAS TO BE TOLD TWICE (2026-12-23).** Her dress, body and
+   sheer skirt share one rasterizer state with Jinhsi's slots at 3.8 and not at 4.0. A thigh ring modelled inside out (JinhsiBlossom2)
+   vanished on Jinhsi, whose slots cull back faces: the SOURCE's row `<pass>.cull = none` (`DrawPassData.cpp`) puts it back. The ring
+   then came back grey, because our copies are 3.8 code that never reads `SV_IsFrontFace`, and a back face was lit from behind.
+   `twoSided(...)` in `GameShaderData.cpp` turns the normal round for the MAIN LIGHT only. Turning it everywhere was the
+   first try and was wrong: the rim, the reflections and the surface's normal output keep the unturned one (read off
+   ChangliNymph's sheer shader, which was two-sided already), and it cost the white rim, the dark tassel metal and gave the back
+   cloth stripes. **The test that shows all of it is `cull = front` on both cards**: it draws the whole model from its back faces, so
+   the original and the remap can be compared over every part instead of on one ring.
+
+**On the next update, check the buffers of a copied shader before looking at the game** (and each pass's rasterizer state, old dump
+against new: two characters that shared one and no longer do is a cull row waiting):
 
 - Dump a character whose shader is copied with `dump_cb`, before and after, and compare each buffer row by row. Rows equal
   to the previous row's old value are an insertion.
@@ -2048,8 +2140,10 @@ somebody else's turn ([Game View](../GameView/CLAUDE.md)'s "YOU SHARE THE MACHIN
 - **Plan epochs in wall-clock time with the queue in mind** (`task list`): with one other agent waiting, the same epoch
   takes about twice as long. That is another reason to batch fixes, and to run the checks that need no game first.
 
-These rules come from how the scheduler works and from earlier epochs. No epoch has been run through it yet, so
-correct this section after the first one.
+- **After every load, park or `reload`, send ONE screenshot and look at it before any other input.** The first epoch run through
+  the scheduler (Jinhsi's reverse epoch 5) ended in an "Application Hang Detected" dialog that came up while a mod loaded,
+  with the next inputs already chained behind the reload.
+- **A turn lapses after 3 idle minutes, so prepare probes before `task acquire`** and read the pictures after `task done`.
 
 <br>
 
@@ -7637,6 +7731,288 @@ patch.
 the file it names. That is the prototype's per-slot table, and it remains the instrument for any WuWa
 texture report.
 
+### A PART THAT IS THERE AS A FAINT SHADOW: A SEE-THROUGH PASS KEEPS ITS CAMERA IN `vs-cb3` (2026-12-23)
+
+Mornye's legs, tie and halo were drawn through Plush Dream's see-through stockings slot and came out as a dark, colourless
+silhouette. Swapping every texture, even for the skin's own, changed nothing: the coloured pass was not reaching the screen.
+In a vanilla dump its `vs-cb3` is the camera buffer (`358d62cb`), and the merge list bound the previous pose over it on every
+draw (the ghost-body fix below), which moves the whole draw off the screen. The see-through DEPTH passes are the other way
+round: bones in `vs-cb3` alone, the camera in `vs-cb4`.
+
+* `WWMISections::Skeleton::extraPoseWhereMarked` binds `vs-cb3` only where it carries the bone marker, and
+  `currentPoseInCb3Only` handles the depth passes. A target with a see-through slot wants both.
+* Decide it from the target's vanilla dump: list `vs-cb3` / `vs-cb4` per vertex shader. Bones are the target's `cb4` hash.
+* Three tests in the game settled it: draw nothing (the silhouette goes), drop one pass at a time (nothing changes, so the
+  coloured pass adds nothing), then a dump of the MODDED frame, whose log prints each `if vs-cb3 == ...` answer.
+* A toggle key made for such a test needs its own control. `F7` never reached the mod, and two rounds of identical pictures
+  meant nothing until the variant was set in the file.
+
+### A TARGET REACHED THROUGH MORE THAN 256 BONES NEEDS A BLEND REMAP TABLE PER COMPONENT (2026-12-23)
+
+A vertex names its bone with one byte, so one table serves at most 256 target bones. Mornye's row reaches 341, and with one
+table 60% of her coat was skinned by the wrong bones (thrown sideways, no error anywhere). `WWMIBlend::remapTables` gives each
+component its own table when a row needs it; a row that fits writes the same bytes as before. WWMI's `SkeletonRemapper`
+unbinds its output (`cs-u5 = null`) after every run, so each table's run binds it again.
+
+### A PART MISSING OR CUT INTO HOLES: THE CODE MAP'S MATERIAL NUMBERS MEAN OTHER MATERIALS ON THE SKIN (2026-12-23)
+
+**Superseded as a fix for the body and the coat (2026-12-24):** the source's own shaders draw them now ("WHEN A SHADER HAS TO BE IMITATED",
+below). Only the accessories keep a code map edit, which always sends 0 to cloth. What it says about finding the cause still holds.
+
+Mornye6's dress front was invisible on Plush Dream with the right mesh, bones and textures. Both characters read a code map
+(the `*Detail` role, one byte a texel: low four bits the material, high four bits a SECOND material the mask's alpha blends in, 0 being none), and they NUMBER the
+materials differently: Mornye's 1 is cloth, Plush Dream's 1 is FUR, which her shader cuts out by a fur map.
+
+* Print one picture per code: the diffuse masked to the texels of that code, for the source and for the target, and name the
+  material of each by eye. It takes minutes, and it is done for EVERY slot with a code map, not only the one reported.
+* The numbering belongs to the SLOT, not the character: 0 is skin on both upper bodies and plain cloth on both coats.
+* The fix is one `ChannelMapFilter::codeMap` (read from red, written to all three colours), its numbers `MaterialCodes` rows (`<role>.material`, a mask, and
+  `<role>.material.<name>`). Give it the 16 materials: `codeMap` maps both numbers. (Until 2026-12-24 the high four bits were taken
+  for effect flags and dropped, which on Mornye8 is most of her coat: read what a shader DOES with a field before naming it.)
+* **Leave a number NEITHER character has as it is.** The shader takes each material's highlight strength from a small table (codes 0
+  to 4), and a number past it gets none. Mornye12's white dress is material 11, matte on her; sent to the skin's cloth it came
+  out as satin.
+* **A map with no material but skin says nothing about skin.** Mornye5's and Mornye14's are 0 everywhere, skin's number, so they would
+  shade the whole outfit as skin: such a map becomes all cloth, and any other map keeps its
+  0. Sending 0 to cloth always, the first version, made Mornye12's bare skin glossy.
+* **Write the code to all three colour channels.** A mod may bind its maps for every pass (Mornye12), and the outline pass then reads
+  the code map as a colour: the untouched green and blue drew teal along the hood and hem.
+
+### A PART GLOWS ON THE SKIN AND NOT ON HER: THE DIFFUSE'S ALPHA IS PAST HER NORMAL BAND (2026-12-23)
+
+**Superseded as a fix for the body and the coat (2026-12-24):** the source's own shaders draw them now ("WHEN A SHADER HAS TO BE IMITATED",
+below). Only the accessories keep the alpha cap. What it says about finding the cause still holds.
+
+Mornye2's body shone on Plush Dream. Its diffuse is saved with alpha 255, as any image editor writes it. Both characters' game
+diffuses keep alpha at 96-111; above that Plush Dream's body glows, while Mornye's own shader glows only where her glow map
+allows, so the mod looked right on her. The fix caps alpha at 111 (0 is too dark). Compare the alpha histograms of the
+two characters' game diffuses with the mod's before blaming a mask: an all-255 code map in the same mod was blamed first, and
+one test with a flat map disproved it.
+
+### PICK A SLOT BY WHAT ITS SHADER READS, NOT BY ITS PASS (Mornye's accessories, 2026-12-24)
+
+Mornye's straps, bracelets and shoes are drawn in a see-through pass, so they went onto Plush Dream's only see-through slot, her
+stockings. Her purple back straps came out white, in several rounds of pictures of the game's own model, before anyone looked. That
+slot's shader has no code map: every texel is shaded as hose. The skin's boots and gloves slot, which nothing used, reads one.
+
+* List the ROLES of a source component's main pass (`TextureRegisters`) beside each target slot's. A source slot with a code map
+  needs a target slot with one.
+* Measure whether the part is see-through at all: sample its diffuse's alpha at its triangles. Of the 12 mods that draw them, 10 have at most 4% under 0.45, and none is cut out.
+* An alpha rule belongs to one shader. On both characters' sheer slots 0.5 and up is solid and above 0.9 glows, so the body's cap
+  (111 of 255) had made the veil 13% see-through; the veil has no cap now.
+* Compare the BACK of the identity mod with the original first. A small part behind the hair is easy to pass over.
+
+### ONE PART'S COLOUR CAN COME FROM ANOTHER SLOT'S MAP: MORNYE'S COAT (2026-12-23)
+
+Three faults on Plush Dream looked like three causes, and none was where it showed:
+
+* **Pale, washed-out stockings** were the coat's GLOW map (`lowerGlow` -> `coatGlow`, `ps-t9`), which holds a thin line down each
+  leg. Mornye's coat shader multiplies the map by a colour that is ZERO on her card (`cb4[80]`, a state of hers lights it); the
+  skin's always lights it. A first fix scaled the map to x0.06 "to match", which
+  hid the stocking line and left Mornye3's coat with cream crystal shapes on its back, the game's glow map at the mod's own UVs.
+  **Read what the source's shader multiplies a glow by before tuning its strength**: an effect that is off has no strength to
+  match. The stocking's own shader was blamed first; test a cause by switching it off, on, off and on again.
+* **A pale brown coat, then a flat grey one,** was the coat's code map. Material 0 is plain cloth on Mornye and LEATHER on the
+  skin. Sending it to the skin's cloth (1) cured the brown and lost her coat's purple and teal sheen: her own
+  shader draws the coat now. The same number means a different thing per SLOT as well as per character: the upper body has a table
+  of its own.
+* **A brown skirt on two mods only** was the fix overwriting its own file. A mod may bind ONE texture file for two roles
+  (Mornye12 and Mornye14 use one code map for the bodice and the coat). Two edits of that file were written to one path,
+  and the last one won. The `.ini` looked right: two resources, two names, one `filename`. **Give `TexReplace` a `modObj`
+  whenever a list has more than one texture edit**; its file name then carries the edit as well as the source. Check a fixed
+  folder by grouping the fix's `RemapTex` resources by `filename`: two edits on one file is this fault.
+
+### A MATERIAL NUMBER ALSO PICKS THE REFLECTION: RAINBOW OR GREY (Mornye's coat, 2026-12-24)
+
+**Superseded as a fix (2026-12-24):** the source's own shaders draw these parts now ("WHEN A SHADER HAS TO BE IMITATED", below), so the edits
+and `MaterialCodes` rows named here are gone. What it says about finding the cause still holds.
+
+Mornye1's coat has a purple and teal sheen on her and was plain grey on Plush Dream, with the same textures. Both coat shaders
+read ONE reflection texture (`4bee4070`: `ps-t5` on her, `ps-t7` on the skin) that holds two pictures: a rainbow in its colour and
+a grey metal ball in its alpha. A RANGE of material numbers gets the grey one: 2 to 4 on Mornye's coat, 0 to 4 on the skin's. So no
+number the skin itself uses can reflect the rainbow, and a number PAST her last (15, the `.material.plain` row) does. Her cloth goes
+there; her metals keep their numbers.
+
+* **How it was found:** bind one flat, loud texture at a time on ONE register, on both characters, and see which register the
+  sheen follows (write the texture, F10, wait 16 seconds, photograph). Two causes read out of the disassembly
+  first (a gate on the mask's blue, a metalness offset per material) were both real code and both wrong for this pixel.
+* **Then rewrite the code map live**, one column per candidate table, before changing any code: five candidates in one game turn.
+* The price of a number past the table is its highlight: it gets none.
+
+### AND IT CARRIES A METALNESS OF ITS OWN (Mornye's belly, 2026-12-24)
+
+**Superseded as a fix (2026-12-24):** the source's own shaders draw these parts now ("WHEN A SHADER HAS TO BE IMITATED", below), so the edits,
+the `MaterialCodes` rows, `GuidedScaleFilter`'s offsets and `FixerRun::besides` named here are gone. What it says about finding the cause still holds.
+
+Each material number in a WuWa cloth shader has two constants of its own: an amount added to the mask's green (metalness)
+and one added to the normal map's alpha (roughness). They are compiled into each part's shader, so the same number means
+something else on the other character. Mornye's coat shader adds -0.5 to material 3 and the skin's adds nothing: Mornye8's bare
+belly, painted as material 3, came out glossy white on the skin.
+
+* **Read the constants out of both shaders** (the per-material `if` chain before the mask is used), and file them as
+  `<role>.metalness.<number>` rows of `MaterialCodes`, in 255ths.
+* **The fix adds the difference** to the mask, texel by texel, with the code map as the guide: `GuidedScaleFilter`'s `offsets`
+  (and `opaqueOffsets` for texels whose own alpha picks the map's second material). The mask and the code map must be the
+  ones drawn together: `WWMIList::FixerRun::besides` gives the file of one role drawn beside a file of another, and **answers with
+  her game texture where the mod ships none**. The first version read only the mod's own rows, and most of the test mods' coats
+  (they carry no code map of their own) silently got no edit while every check passed.
+* **Do it in both directions.** The reverse subtracts the same amounts.
+* **Test it live before building it.** Edit the staged mask, reload, compare. The roughness amounts made no visible difference
+  there, so they are not applied.
+* **Find the texel first.** Two wrong leads came from guessing which component drew the belly; its triangles' UVs said it in one
+  step.
+
+### THE REFERENCE PICTURE CAN BE THE WRONG ONE: CHECK WHICH SLOTS THE ORIGINAL READS (2026-12-23)
+
+After a rehash, an original mod is a reference only once its texture overrides fire again, and a twin of each old hash is not
+enough. Most WWMI mods check `ps-t0` to `ps-t7` in `CommandListTriggerResourceOverrides`; at 4.0 Mornye's veil diffuse is at
+`ps-t8` and her props diffuse at `ps-t9`. So Mornye1's and Mornye6's hose looked wrong on the skin, in opposite directions, while
+the remap drew the author's art and the REFERENCE drew the game's hose texture at the mod's UVs. The sign was gold and navy
+patches that are in no texture of the mod. In a restored copy, check every `ps-t` slot (0 to 19) as well as twinning the hashes.
+
+Two more ways an original misleads at 4.0. Parts whose vertex colour is plain white (255 in all four) are not drawn on Mornye, so
+Mornye12's hood, halo and corset are missing from its original while the remap rightly draws them. And a mod that paints a slot
+through RabbitFX can have the map left over from its previous slot read into this one: Mornye5's stockings are purple on her and
+silver on the skin, and Mornye2, the same stockings and textures bound without RabbitFX, is silver on both. Before calling a
+colour lost, look for another mod that draws the same texture on the original.
+
+And a thing drawn at the same place on EVERY mod is the target's, not the mod's: Plush Dream has a snowflake and gold spark
+effect attached to her legs, which shows on trousers and bare skin alike.
+
+### A MOD'S OWN `ps-tN` LINE IS CARRIED AS IT IS WRITTEN (Mornye's prototype audit, 2026-12-23)
+
+A read-only review of the two prototypes proposed reassigning a line whose file the mod's own hashes name for another role:
+Mornye12 puts her veil's diffuse on `ps-t7`, where 4.0 keeps the veil's mask. The rule was built, and it was wrong. The 100-mod
+sweep showed it removing Lynae3's `$Wish` effect, which binds a diffuse on the code map's slot on purpose, and Mornye14's
+`Lightmap = <another file>` is likewise what the original shows. Narrowed until it hurt neither, it applied to no mod at all and
+was deleted. The original mod on her own outfit reads the same line at the same slot, so carrying it is what matches.
+From the same review:
+
+* **A refused line must also be removed** (`strayLines`): the mod's own line runs after the fix's list and binds the file again.
+* **A mask is refused as flat by its RED channel, and some masks keep red at 255.** Plush Dream's face mask is packed in alpha, so
+  every author's face mask was replaced by the game's. Its `TextureKindData` kind is `SurfaceMask`, not `Mask`.
+* **A line on a register the source has a role for and the target does not is dropped**, whether or not the fix's list uses it.
+* **A `RegRemove` check takes `(index, value)`.** One taking only the value fails when a line first matches it, not before:
+  `chisaParfaitListTarget.py`'s `flatLines` step still has that form.
+
+### FUR MADE OF LOOSE CARDS NEEDS THE SOURCE'S OWN SHADER, ON THREE COUNTS (MornyePlush -> Mornye, 2026-12-23)
+
+On Mornye, Plush Dream's hat, cuffs and boots were flat tiles with gaps, and her gold halo, earrings and tie were dull. Her fur is
+separate little cards of geometry, which only her own pixel shader cuts into strands (`upperFur`, `lowerCloud`). Her body, boots
+and gloves are drawn with her own shaders now (`main.gameShader`), and each of these was needed as well:
+
+1. **Two-sided.** Her frames share no rasterizer state with Mornye's body slot, which culls back faces, so half the cards were
+   missing: `main.cull = none`.
+2. **The OUTLINE pass drew the cards' square edges.** Her outline shader skips a vertex whose COLOUR has an alpha under a third.
+   Mornye's vertex shader passes no vertex colour on, so the fix writes that alpha in a texture coordinate nothing else reads (the
+   first value of the fourth UV set, on those parts only) and draws a copy of Mornye's outline shader that tests it
+   (`other.gameShader`). Reading the code map instead worked on the game's own model and failed on a real mod, whose repacked atlas
+   carries other codes on its hat.
+3. **An input the target's vertex shader does not give** (`COLOR0` here) comes out of the copied shader's inputs, and every later one
+   moves up. `SV_Position` then needs `linear noperspective centroid`, or `fxc` stops with X8000. The samplers sit at other
+   registers too: match them by their handle in two dumps of ONE session, never by number.
+
+**Working on such a shader in game:** 3DMigoto compiles it after the reload, which took over 9 s; wait about 17 s after F10, or the
+picture is of the state before. And `AGREMAP_DOWNLOAD_FOLDER` takes a `file:///` URL: given a plain path, every download fails, the run
+goes on, and the fault looks like the shader's.
+
+### MORNYE <-> MORNYEPLUSH: THE CODE REVIEW EPOCHS (step 12)
+
+**Epoch 1 (2026-12-23), no wrong binding found.** Fixed, with every Mornye mod's output byte-identical before and after: the
+reverse's texcoord step shared its name with the shared list's (it is `outlineAlpha` now, so either can be taken out by name), and
+its twin did both jobs in one function and read `drawindexed = auto` as a range where the C++ skips it; the face mask's channel is
+read off the source's two `faceMask` colours instead of typed; two `MaterialCodes` rows nothing read are gone; the code-map rules
+say which numbers they keep. **Open, the maintainer's to decide:** the reverse writes each vertex colour's alpha into the texcoords
+in a function of its own, which wants a bound `TexcoordFile` capability; the alpha ceiling (111 here, 119 on ChisaParfait) wants a
+versioned table and one shared filter; `influences`, `currentPoseInCb3Only` and `extraPoseWhereMarked` are target facts with no
+table; `JinhsiBlossomList`'s own `ownMaskLines` / `texEdits` steps can move onto the shared `Table::texEdits`.
+
+**Epoch 2 (2026-12-23), one wrong rule and dead code.** Fixed: the forward list wrote its own copy of a code-map filter where
+`ChannelMapFilter::codeMap` exists; a body map with one number throughout was read as "unmarked" whatever the number, where only
+an all-SKIN map is; the face mask's channel search ran off the end on a wrong table row (it throws now); the forward twin still
+carried the own-shader steps only the reverse needs. **Open, the maintainer's to decide:** a `TexEditor::Filter` built straight
+from a filter object, so that a table row needs no lambda around `transform`.
+
+**Epoch 3 (2026-12-24), one rule applied to two maps of three.** Fixed: the accessories' map still sent a number neither character
+has to cloth, where the body's and the coat's keep it (each slot has a `.last` material row now, in place of an ordering); the
+class comment still named the accessories' old slot; `texcoordCleaned` was filed twice, and is filed once after the pair's own
+file steps now. **Open, the maintainer's to decide:** Python runs an edited table through `WWMIList.fixer(table)`, which has no
+steps of the pair's own, so an edited MornyePlush table loses `outlineAlpha`. All ten WWMI lists with an `own()` have the gap; a
+pair's `parser` / `fixer` taking an optional table would close it.
+
+**Epochs 4 to 6 (2026-12-24), no wrong binding.** Epoch 6 came after the source's own shaders replaced five texture edits, and what it
+found is what a removal leaves behind: an overlay role the target's slot does have a register for (bound twice), comments and
+guide sections describing deleted edits, a helper with one caller, unused includes. **After a removal, grep the guides and the twins
+for every deleted name, not only the sources.** It also found that both twins looked a RabbitFX key up by its exact case, where
+3DMigoto and the C++ ignore it.
+
+**Epoch 7 (2026-12-24), one rule that would have switched itself off.** `noneWhereMissing` first asked for a hash of age 0, which any
+newer `HashData` row would have ended silently; it compares with the hash of the run's version now. Also fixed: a test case that could
+not fail, the texcoord file described twice (`FixerRun::texcoordStride` / `texcoordFile`), a bare 6 in the twin, stale comments.
+
+**Epoch 8 (2026-12-24), no wrong binding.** Fixed: two sections here described removed edits as the fix, a table comment stood over the
+wrong rows, and the comments on `noneWhereMissing` claimed the picture 4.0 draws where the rule gives what the author made. It
+questioned that rule's ignoring of registers; kept, for the reason given under "A MISSING FILE IS 'NO TEXTURE'" below.
+
+**Epoch 9 (2026-12-24), a feature the shaders dropped.** The five body and coat shaders did not carry RabbitFX's glow and cut-out, which
+Mornye12 uses; they do now. The reverse twin parked the game's bone data where the C++ does not (one drawn component). One finding was
+wrong, and came from a wrong sentence here: RabbitFX's `Cutoutmap` does not stand in for the skin's glow map either.
+
+**Epoch 10 (2026-12-24), two missing `DrawPasses` rows.** The skin's coat has the same outline pass as her body and boots and was the one
+part without the shader that cuts it by the vertex colour (`other.gameShader`). Mornye's see-through accessories have no outline of their
+own and got one from the skin's boots slot (`other.remapDraw = none` now). **For every part, compare what each pass of its slot DOES on both
+characters, not only whether a row exists.** Open: the line over a hidden slot says "the skin's own geometry" in both directions, in every
+WWMI pair; it is comment text, shared by about a dozen twins.
+
+**A REFERENCE COPY CAN BE THE ONE THAT IS WRONG (2026-12-24).** Mornye2's bracelet was gold on the "original" and silver on the
+remap. The mod ships two files for that texture, under two old hashes, and only the newer one is recoloured; the script that gave
+the original its current hash had taken the untouched one. The remap was right. Before calling a colour a remap fault, look at
+every file the mod ships for that role and at which one the reference copy binds.
+
+**WHEN A SHADER HAS TO BE IMITATED BY SEVERAL TEXTURE EDITS, SHIP THE SHADER (2026-12-24).** Cloth came out grey and shiny on the
+other outfit, both ways. Each edit fixed one term and showed the next: material numbers, metalness, roughness, an overlaid colour,
+the shade ramp. The cause was in none of them: the two body shaders light a material by different rules (the skin's reflects every
+material in grey, Mornye's reflects cloth in colour). The source's own shader on those draws replaced all of it, some 600 lines and
+50 table rows. After the SECOND texture edit for one part, compare the two shaders' lighting before writing a third. Copying one:
+
+* **Compare the vertex shader's outputs with the pixel shader's inputs PER SLOT.** The skin's body slot passes a `COLOR0` and its
+  coat slot does not. A copy that declared it on both read every UV one register late on the coat, which came out violet.
+* **Samplers go to the target draw's registers, and the slot's culling may differ** (`<pass>.cull`).
+* **Capture the shader with RabbitFX parked.** With it loaded, 3DMigoto saves the version RabbitFX has patched, without HLSL.
+
+**A MISSING FILE IS "NO TEXTURE" TO 3DMIGOTO, NOT "THE GAME'S" (2026-12-24).** Mornye3 overrides 18 of her game textures by hash with
+files it does not ship. `this = ResourceX` then binds NOTHING, so on Mornye it draws with no glow map and no shade ramp, which is why its
+vest is black. The shared list treats a missing file as "the mod has none" and downloads the game's, and the vest came out dark red. A
+pair names the roles that follow 3DMigoto in `Table::noneWhereMissing` (her ramp and glow maps); only an override of the CURRENT hash
+counts, an old one matches nothing in game either. The register is NOT asked about: Mornye3 checks `ps-t0` to `ps-t8` and 4.0 has her
+coat's ramp at `ps-t9`, so unedited it draws there with the game's ramp today; the fix gives what its author made, and so must the
+reference copy (check `ps-t0` to `ps-t19` in it). Other pairs keep the game's texture (Sanhua3's `disabled` copy looks right that way).
+Before blaming a shader, check that every `filename =` of the ORIGINAL exists.
+
+**PROVE WHICH TEXTURES RABBITFX REPLACES, PER SHADER (2026-12-24).** RabbitFX finds them by their place in the shader, and a `CustomShader`
+draw is not patched, so the fix has to bind on it what RabbitFX would have. The first answer for that same red vest was that its
+`Cutoutmap` replaces Mornye's glow map, and it "worked" because the map was black. `wwmiRabbitFXSites.py` runs RabbitFX's own pattern
+over a shader's assembly and names each sample it replaces: only the first reads of `t0`-`t3` and the second of `t1` on Mornye's body and
+coat. On the skin's coat the `Cutoutmap` replaces the second reads of the sparkle and foil maps (`t2`, `t3`), her glow map neither.
+The lists then bind a mod's RabbitFX maps, and a copied shader still needs RabbitFX's GLOW (`GlowMap`, and `FXMap`'s cut-out), or
+it is lost: `wwmiShaderData.py --rabbitfx glow` writes it in (Mornye12 uses both; `--texcoord` is the UV's input register). A fix that makes one mod look right is not evidence for the rule behind it.
+
+**A DASHED OUTLINE IS ONE UNDER A PIXEL WIDE (2026-12-24).** Mornye12's legs have a broken dark line on Plush Dream. The vertex colour's
+green is the outline's width: 26 there, 54 to 150 on the mods whose line is whole. The two characters' outline vertex shaders compute
+the width alike, so nothing in the remap thins it.
+
+**PARTS MISSING ON THE ORIGINAL AND PRESENT ON THE REMAP CAN BE THE ORIGINAL'S FAULT (2026-12-24).** Mornye12's veil and halo and Mornye2's
+hair bow never show on Mornye. In Mornye12 every part that is missing is weighted mostly to bones OUTSIDE its component's window (the
+halo and the veil 100%), and every part that shows is weighted inside it. List the draws of the section with the share of weight per
+window before changing the remap.
+
+**A SIDE `.ini` THAT SHARES NOTHING WITH THE MAIN ONE IS NOT CARRIED (2026-12-24, a limitation).** Mornye7 recolours two material maps by
+texture hash in an `.ini` that names no file and no namespace of its `mod.ini`, so its cloth is shinier on the skin. Binding those two
+maps by hand made it match, which is how the cause was proven.
+
+**Open:** the shader that draws Mornye's see-through accessories (`8a1d8b6d`) was never compared with the skin's boots shader for
+metalness, roughness and ramp.
+
 ### A GHOST BODY SEEN ONLY IN MOTION IS THE SECOND SKELETON, `vs-cb3` (2026-10-02)
 
 Reported on ChisaParfait1 after the geometry was fixed: "a second body like a shadow, very close to
@@ -8570,7 +8946,7 @@ first. Read the report's WORDS against the left column before opening any code (
 | the remap shows the MOD's art (pink hair, a white shirt) where the maintainer's base screenshot shows the source character's own | the base is the broken one: every one of the mod's texture hashes is from an older game version, so on the source the mod's geometry draws with the GAME's textures, while the remap binds by register and shows what the author painted | grep a frame dump of today's game for each `TextureOverrideTexture` hash; then the mod's own preview image |
 | a garment PEARLY / iridescent -- pink-lavender highlights -- where the source's is matte | the SHEEN texture: the source's is packed grayscale sheen profiles, the target's slot is a holographic FOIL read as colour | translate it (`SheenTranslations`), never bind it raw -- see "THE SAME SHEEN SLOT HOLDS DIFFERENT KINDS OF DATA" |
 | a garment shiny or skin-shaded while the source's is matte, and bare skin fine | the mask repack's skin/cloth split: a code in the source's MATTE band read as skin, or rewritten to a target code that means something else | the source shader's R bands (a hunting-mode dump); `SourceMaskSkinAbove` / `SourceMaskFleshBand` |
-| a frill's INSIDE, a bow's back or a lining is missing or wrong on the remap (olive where black, a torn shard showing skin), every draw carried and no texture probe moving it | usually NOT the cull state, however much `cull = none` seems to fix it (Jinhsi -> JinhsiBlossom, 2026-12-18/19: `cull = none` brought Jinhsi7's bow back, shipped as `<pass>.cull = none` rows, and then turned out to be the cause of five other faults -- a chakram glowing from behind, a cape's pink front showing on its back, a lavender choker, a pink back-skirt panel) | **measure the source's cull state ON THE ORIGINAL before adding any**: force each candidate (`none`, `back`, `front`) on the ORIGINAL card's draws (a `[CustomShader]` per draw keeps the bound shaders) and keep only the one that leaves the original UNCHANGED. For Jinhsi none did (`none` reproduced the remap's faults on her own outfit, `back` turned her inside-out, `front` hid her cape from behind), and leaving the cull to the TARGET slot's own state matched her on the cape and the chakram -- the `<pass>.cull` rows and their code went (probes 9-11). Her bow and back panel are something else (skirt geometry, open). A part shaded wrong by the TARGET's shader is drawn with the source's own: capture it (`wwmiShaderData.py`, with the constant buffers of HER draw of that slot), file it as a `GameShaders` row and name it in `<pass>.gameShader`, and WWMIList's `ownShader` step draws that component with it on the target slot's pass of the same name (the slot's own cull state kept). **Give every copied shader its own draw's material `ps-cb4`**: a probe that gave her skirt shader none ran it on the skin's skirt material and turned the whole model red; with her own it put Jinhsi16's dress and Jinhsi5's tights back to the original (2026-12-19). **Two dump-file hashes equal is not two buffers equal**: both characters' hair draws name `ps-cb4=4785ce09`, and 60 of its rows differ (her hair shader on the skin's buffer drew the hair black). Compare the bytes. **A copied shader loses RabbitFX** (it patches only game shaders): Jinhsi5's halo glow went out until the shader was regenerated with `wwmiShaderData.py --rabbitfx <sites> --texcoord <the UV input>` (sites from `wwmiRabbitFXSites.py`). **A copied shader reads HER register layout**: on the skin's slot the lists bind her textures at the skin's registers, so the step moves each one onto hers (`ps-t1 = ref ps-t0`, a cycle through `ResourceOwnShaderMove`) at the shader row's version, and a role of hers the skin's slot has no register for (her hair's normal map) is bound by her overlay list (`Table::overlayRoles`). **Two passes of one vertex shader** (her bangs' `main` / `main2` on the skin) are told apart by their PIXEL shader: a `<pass>.psTag` row on the TARGET slot gates each pass on `ps == <tag>` too. Her hair and bangs on those terms put probe 8's hair saturation back to the original (0.435 against 0.438, the remap 0.409 before) |
+| a frill's INSIDE, a bow's back or a lining is missing or wrong on the remap (olive where black, a torn shard showing skin), every draw carried and no texture probe moving it | usually NOT the cull state, however much `cull = none` seems to fix it (Jinhsi -> JinhsiBlossom, 2026-12-18/19: `cull = none` brought Jinhsi7's bow back, shipped as `<pass>.cull = none` rows, and then turned out to be the cause of five other faults -- a chakram glowing from behind, a cape's pink front showing on its back, a lavender choker, a pink back-skirt panel) | **measure the source's cull state ON THE ORIGINAL before adding any**: force each candidate (`none`, `back`, `front`) on the ORIGINAL card's draws (a `[CustomShader]` per draw keeps the bound shaders) and keep only the one that leaves the original UNCHANGED. For Jinhsi none did (`none` reproduced the remap's faults on her own outfit, `back` turned her inside-out, `front` hid her cape from behind), and leaving the cull to the TARGET slot's own state matched her on the cape and the chakram -- the `<pass>.cull` rows and their code went (probes 9-11). **They came back for the other direction at 4.0, on that same measurement** (`none` left Peach Blossom's own card unchanged, `back` lost her thigh ring): see "WUTHERING WAVES 4.0", point 5. Her bow and back panel are something else (skirt geometry, open). A part shaded wrong by the TARGET's shader is drawn with the source's own: capture it (`wwmiShaderData.py`, with the constant buffers of HER draw of that slot), file it as a `GameShaders` row and name it in `<pass>.gameShader`, and WWMIList's `ownShader` step draws that component with it on the target slot's pass of the same name (the slot's own cull state kept). **Give every copied shader its own draw's material `ps-cb4`**: a probe that gave her skirt shader none ran it on the skin's skirt material and turned the whole model red; with her own it put Jinhsi16's dress and Jinhsi5's tights back to the original (2026-12-19). **Two dump-file hashes equal is not two buffers equal**: both characters' hair draws name `ps-cb4=4785ce09`, and 60 of its rows differ (her hair shader on the skin's buffer drew the hair black). Compare the bytes. **A copied shader loses RabbitFX** (it patches only game shaders): Jinhsi5's halo glow went out until the shader was regenerated with `wwmiShaderData.py --rabbitfx <sites> --texcoord <the UV input>` (sites from `wwmiRabbitFXSites.py`). **A copied shader reads HER register layout**: on the skin's slot the lists bind her textures at the skin's registers, so the step moves each one onto hers (`ps-t1 = ref ps-t0`, a cycle through `ResourceOwnShaderMove`) at the shader row's version, and a role of hers the skin's slot has no register for (her hair's normal map) is bound by her overlay list (`Table::overlayRoles`). **Two passes of one vertex shader** (her bangs' `main` / `main2` on the skin) are told apart by their PIXEL shader: a `<pass>.psTag` row on the TARGET slot gates each pass on `ps == <tag>` too. Her hair and bangs on those terms put probe 8's hair saturation back to the original (0.435 against 0.438, the remap 0.409 before) |
 | an accessory (mask, pins, a charm) is simply ABSENT, and its draw IS re-emitted | its bones were matched one at a time and it is smeared through the body -- or it is not a placement problem at all (a floating-bone probe shows nothing ANYWHERE) | `--standIn` a far bone to test placement first; then `--anchor`; the game's per-slot `vs-cb4` is NOT what a WWMI remap skins with |
 | ONE part wearing ANOTHER part's art, on one mod, right after a hash row was filed | the mod aliases one file under every hash it knows, and the new row aimed it at a role it does not serve. The row is right and the aliasing is not | the file's own `Components-<list>` name against the ROLE's component; the guard and its three conditions are below |
 | the remap's WHOLE SKIN (and whatever shares its component) black or near-black, the clothes and face right, on one mod | a command list copied from the mod binds a texture of NO known role -- a detail / code map the target has no input for -- on a register the target reads as the DIFFUSE, after the fix's own list. `CarriedTexRegs` drops such a line now; a black that survives it is the next such register | read the remapped section in execution order; then "A CARRIED LINE OF NO KNOWN ROLE ON A REGISTER THE PLAN BINDS" |
@@ -10980,7 +11356,9 @@ it is why the prototype had it right and the compiled fix did not.)
 `ps-t`-keyed `sourceRegisterRoles` finds nothing. Those three lines are just more keys for the same
 table, so it is a config row; what the TEMPLATE needed is that the key match **without regard to
 case or slash**, because an exact-key lookup that misses is indistinguishable from a mod that really
-binds nothing. RabbitFX's "lightmap" is what this fix calls the mask.
+binds nothing. RabbitFX's "lightmap" is what this fix calls the mask. **Its `Materialmap` is the material CODE map** (the third texture of
+a body shader): Mornye3 sets an all-0 one, and with no `<role>@rabbitfx` row for it the fix bound the game's codes at the
+mod's UVs. Only Mornye has the row so far (`TextureRegisterData.cpp`, 2026-12-23); add it for any pair whose mods set the key.
 
 **A ROLE THE PLAN DOES NOT NAME WAS NEVER RESOLVED TO THE MOD'S OWN FILE.** The resolution loop
 walked `config_.plan`, so a role bound only by a slot's other passes (`extraPassRegs`) or by a

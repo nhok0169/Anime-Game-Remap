@@ -240,97 +240,222 @@ namespace AGRemapCore {
         }
     }
 
-    void WWMIBlend::writeRemap(const std::string& blendPath, const std::string& fixedPath,
-                               const std::string& srcVertexVGPath, const std::string& positionPath,
-                               const VGRemap& row, const RemapFiles& out, const std::optional<LegacyLift>& legacy) {
-        const Layout shape = requireLayout(blendPath, positionPath);
-        const std::size_t vertices = shape.vertices;
-        const std::size_t influences = shape.influences;
+    namespace {
+        /**
+         * @brief Every vertex's bones on the target's merged skeleton, at their full 16 bits
+         */
+        struct MappedIds {
+            /**
+             * @brief The blend's layout
+             */
+            WWMIBlend::Layout shape;
 
-        std::vector<std::vector<long long>> ids;                  // per vertex, `influences` of them
-        std::vector<std::vector<long long>> weights;
-        try {
-            BufFile blendFile{blendPath, blendElements(influences)};
-            if (!blendFile.isValid()) {
-                throw std::runtime_error("its Blend.buf could not be read");
+            /**
+             * @brief Each vertex's weights
+             */
+            std::vector<std::vector<long long>> weights;
+
+            /**
+             * @brief Each vertex's target bones, one vertex after the other. A bone the row does not name keeps its source id
+             */
+            std::vector<std::uint16_t> ids;
+        };
+
+        MappedIds mappedIdsOf(const std::string& blendPath, const std::string& srcVertexVGPath, const std::string& positionPath,
+                              const VGRemap& row, const std::optional<WWMIBlend::LegacyLift>& legacy) {
+            const WWMIBlend::Layout shape = requireLayout(blendPath, positionPath);
+            const std::size_t vertices = shape.vertices;
+            const std::size_t influences = shape.influences;
+
+            std::vector<std::vector<long long>> ids;                  // per vertex, `influences` of them
+            std::vector<std::vector<long long>> weights;
+            try {
+                BufFile blendFile{blendPath, WWMIBlend::blendElements(influences)};
+                if (!blendFile.isValid()) {
+                    throw std::runtime_error("its Blend.buf could not be read");
+                }
+
+                ids = blendFile.rows(BlendFile::BlendIndicesKey, influences);
+                weights = blendFile.rows(BlendFile::BlendWeightKey, influences);
+            } catch (const std::exception& exception) {
+                throw std::runtime_error(std::string("its Blend.buf could not be read: ") + exception.what());
             }
 
-            ids = blendFile.rows(BlendFile::BlendIndicesKey, influences);
-            weights = blendFile.rows(BlendFile::BlendWeightKey, influences);
-        } catch (const std::exception& exception) {
-            throw std::runtime_error(std::string("its Blend.buf could not be read: ") + exception.what());
-        }
+            if (ids.size() != vertices) {
+                throw std::runtime_error("its Blend.buf holds a different number of vertices than its Position.buf");
+            }
 
-        if (ids.size() != vertices) {
-            throw std::runtime_error("its Blend.buf holds a different number of vertices than its Position.buf");
-        }
-
-        // The TRUE ids: the mod's own 16-bit ones when it carries a blend remap of its own,
-        // otherwise Blend.buf's, which are the whole truth for a source under 256 bones
-        std::vector<std::uint16_t> trueIds(vertices * influences, 0);
-        bool haveVertexVG = false;
-        if (!srcVertexVGPath.empty()) {
-            try {
-                BufFile vgFile{srcVertexVGPath, vertexVGElements(influences)};
-                if (vgFile.isValid()) {
-                    const std::vector<std::vector<long long>> rows = vgFile.rows(BlendFile::BlendIndicesKey, influences);
-                    haveVertexVG = rows.size() * influences == trueIds.size();
-                    if (haveVertexVG) {
-                        for (std::size_t vertex = 0; vertex < rows.size(); ++vertex) {
-                            for (std::size_t b = 0; b < influences; ++b) {
-                                trueIds[vertex * influences + b] = static_cast<std::uint16_t>(rows[vertex][b]);
+            // The TRUE ids: the mod's own 16-bit ones when it carries a blend remap of its own,
+            // otherwise Blend.buf's, which are the whole truth for a source under 256 bones
+            std::vector<std::uint16_t> trueIds(vertices * influences, 0);
+            bool haveVertexVG = false;
+            if (!srcVertexVGPath.empty()) {
+                try {
+                    BufFile vgFile{srcVertexVGPath, WWMIBlend::vertexVGElements(influences)};
+                    if (vgFile.isValid()) {
+                        const std::vector<std::vector<long long>> rows = vgFile.rows(BlendFile::BlendIndicesKey, influences);
+                        haveVertexVG = rows.size() * influences == trueIds.size();
+                        if (haveVertexVG) {
+                            for (std::size_t vertex = 0; vertex < rows.size(); ++vertex) {
+                                for (std::size_t b = 0; b < influences; ++b) {
+                                    trueIds[vertex * influences + b] = static_cast<std::uint16_t>(rows[vertex][b]);
+                                }
                             }
                         }
                     }
-                }
-            } catch (const std::exception&) {
-                haveVertexVG = false;                  // its own ids are optional; Blend.buf's stand
-            }
-        }
-
-        if (!haveVertexVG) {
-            for (std::size_t vertex = 0; vertex < vertices; ++vertex) {
-                for (std::size_t b = 0; b < influences; ++b) {
-                    trueIds[vertex * influences + b] = static_cast<std::uint16_t>(ids[vertex][b]);
+                } catch (const std::exception&) {
+                    haveVertexVG = false;                  // its own ids are optional; Blend.buf's stand
                 }
             }
-        }
 
-        // A legacy mod's ids are component-local, so they are lifted as liftLegacy lifts them
-        // before the row
-        if (!haveVertexVG && legacy.has_value()) {
-            const std::vector<int> componentOf = componentOfVertex(legacy->indexPath, legacy->drawRanges, vertices);
-            for (std::size_t vertex = 0; vertex < vertices; ++vertex) {
-                const auto vgMap = legacy->vgMaps.find(componentOf[vertex]);
-                if (vgMap == legacy->vgMaps.end()) {
-                    continue;
+            if (!haveVertexVG) {
+                for (std::size_t vertex = 0; vertex < vertices; ++vertex) {
+                    for (std::size_t b = 0; b < influences; ++b) {
+                        trueIds[vertex * influences + b] = static_cast<std::uint16_t>(ids[vertex][b]);
+                    }
                 }
+            }
 
+            // A legacy mod's ids are component-local, so they are lifted as liftLegacy lifts them
+            // before the row
+            if (!haveVertexVG && legacy.has_value()) {
+                const std::vector<int> componentOf = WWMIBlend::componentOfVertex(legacy->indexPath, legacy->drawRanges, vertices);
+                for (std::size_t vertex = 0; vertex < vertices; ++vertex) {
+                    const auto vgMap = legacy->vgMaps.find(componentOf[vertex]);
+                    if (vgMap == legacy->vgMaps.end()) {
+                        continue;
+                    }
+
+                    for (std::size_t b = 0; b < influences; ++b) {
+                        const std::size_t at = vertex * influences + b;
+                        if (trueIds[at] < vgMap->second.size()) {
+                            trueIds[at] = static_cast<std::uint16_t>(vgMap->second[trueIds[at]]);
+                        }
+                    }
+                }
+            }
+
+            // ---- every id through the row ----
+            const std::unordered_map<long long, long long>& remap = row.getRemap();
+            std::vector<std::uint16_t> mapped(trueIds);
+            for (std::size_t vertex = 0; vertex < vertices; ++vertex) {
                 for (std::size_t b = 0; b < influences; ++b) {
                     const std::size_t at = vertex * influences + b;
-                    if (trueIds[at] < vgMap->second.size()) {
-                        trueIds[at] = static_cast<std::uint16_t>(vgMap->second[trueIds[at]]);
+                    if (weights[vertex][b] == 0) {
+                        continue;                                     // a weight-zero slot
+                    }
+
+                    const auto target = remap.find(static_cast<long long>(trueIds[at]));
+                    if (target != remap.end() && target->second >= 0 && static_cast<std::size_t>(target->second) < WWMIBlend::RemapSize) {
+                        mapped[at] = static_cast<std::uint16_t>(target->second);
+                    }
+                }
+            }
+
+            return MappedIds{shape, std::move(weights), std::move(mapped)};
+        }
+
+        /**
+         * @brief source component -> the vertices its draws reach, in ascending order
+         */
+        std::map<int, std::set<std::size_t>> verticesOf(const std::string& indexPath,
+                                                        const std::map<int, std::vector<std::pair<long long, long long>>>& drawRanges,
+                                                        std::size_t vertices) {
+            const std::vector<long long> indices = IbFile{indexPath}.getIndices();
+            std::map<int, std::set<std::size_t>> result;
+            for (const auto& [component, ranges] : drawRanges) {
+                std::set<std::size_t>& reached = result[component];
+                for (const auto& [count, first] : ranges) {
+                    for (long long k = std::max(first, 0LL); k < first + count && k < static_cast<long long>(indices.size()); ++k) {
+                        const long long vertex = indices[static_cast<std::size_t>(k)];
+                        if (vertex >= 0 && static_cast<std::size_t>(vertex) < vertices) {
+                            reached.insert(static_cast<std::size_t>(vertex));
+                        }
+                    }
+                }
+            }
+
+            return result;
+        }
+    }
+
+    WWMIBlend::RemapTables WWMIBlend::remapTables(const std::string& blendPath, const std::string& srcVertexVGPath,
+                                                  const std::string& positionPath, const VGRemap& row, const std::string& indexPath,
+                                                  const std::map<int, std::vector<std::pair<long long, long long>>>& drawRanges,
+                                                  const std::optional<LegacyLift>& legacy) {
+        const std::unordered_map<long long, long long>& remap = row.getRemap();
+        std::set<long long> targets;
+        for (const auto& entry : remap) {
+            targets.insert(entry.second);
+        }
+
+        if (targets.size() <= LocalIds) {
+            return {};
+        }
+
+        const MappedIds mapped = mappedIdsOf(blendPath, srcVertexVGPath, positionPath, row, legacy);
+        const std::size_t influences = mapped.shape.influences;
+        const std::map<int, std::set<std::size_t>> drawn = verticesOf(indexPath, drawRanges, mapped.shape.vertices);
+
+        // A vertex names its bones once, so the components drawing one vertex read it through the same table: component -> the
+        // first of those it shares vertices with
+        std::map<int, int> sharing;
+        const auto firstOf = [&sharing](int component) {
+            while (sharing.at(component) != component) {
+                component = sharing.at(component);
+            }
+            return component;
+        };
+        std::vector<int> drawnBy(mapped.shape.vertices, -1);
+        for (const auto& [component, vertices] : drawn) {
+            sharing[component] = component;
+            for (const std::size_t vertex : vertices) {
+                if (drawnBy[vertex] < 0) {
+                    drawnBy[vertex] = component;
+                } else {
+                    const int a = firstOf(drawnBy[vertex]), b = firstOf(component);
+                    sharing[std::max(a, b)] = std::min(a, b);
+                }
+            }
+        }
+
+        std::map<int, std::set<std::uint16_t>> bonesOf;
+        for (const auto& [component, vertices] : drawn) {
+            std::set<std::uint16_t>& bones = bonesOf[firstOf(component)];
+            for (const std::size_t vertex : vertices) {
+                for (std::size_t b = 0; b < influences; ++b) {
+                    if (mapped.weights[vertex][b] != 0) {
+                        bones.insert(mapped.ids[vertex * influences + b]);
                     }
                 }
             }
         }
 
-        // ---- every id through the row ----
-        const std::unordered_map<long long, long long>& remap = row.getRemap();
-        std::vector<std::uint16_t> mapped(trueIds);
-        for (std::size_t vertex = 0; vertex < vertices; ++vertex) {
-            for (std::size_t b = 0; b < influences; ++b) {
-                const std::size_t at = vertex * influences + b;
-                if (weights[vertex][b] == 0) {
-                    continue;                                     // a weight-zero slot
-                }
-
-                const auto target = remap.find(static_cast<long long>(trueIds[at]));
-                if (target != remap.end() && target->second >= 0 && static_cast<std::size_t>(target->second) < RemapSize) {
-                    mapped[at] = static_cast<std::uint16_t>(target->second);
-                }
+        RemapTables result;
+        for (const auto& entry : drawn) {
+            const int component = entry.first;
+            const std::set<std::uint16_t>& bones = bonesOf.at(firstOf(component));
+            if (bones.size() > LocalIds) {
+                throw std::runtime_error("component " + std::to_string(component) + " reaches " + std::to_string(bones.size())
+                                         + " target bones, more than the " + std::to_string(LocalIds) + " a blend can name");
             }
+
+            result[component] = std::vector<std::uint16_t>(bones.begin(), bones.end());
         }
+
+        return result;
+    }
+
+    void WWMIBlend::writeRemap(const std::string& blendPath, const std::string& fixedPath,
+                               const std::string& srcVertexVGPath, const std::string& positionPath,
+                               const VGRemap& row, const RemapFiles& out, const std::optional<LegacyLift>& legacy,
+                               const RemapTables& tables, const std::string& indexPath,
+                               const std::map<int, std::vector<std::pair<long long, long long>>>& drawRanges) {
+        const MappedIds ids = mappedIdsOf(blendPath, srcVertexVGPath, positionPath, row, legacy);
+        const std::size_t vertices = ids.shape.vertices;
+        const std::size_t influences = ids.shape.influences;
+        const std::vector<std::uint16_t>& mapped = ids.ids;
+        const std::unordered_map<long long, long long>& remap = row.getRemap();
 
         // ---- the one map, over the ROW's distinct targets ----
         std::set<std::uint16_t> used;
@@ -364,8 +489,43 @@ namespace AGRemapCore {
 
         // the row's targets numbered in a table of RemapSize entries (VGRemap::compact)
         const VGRemap::Compact table = row.compact(RemapSize);
-        const std::vector<std::uint16_t>& forward = table.forward;
-        const std::vector<std::uint16_t>& reverse = table.reverse;
+        std::vector<std::uint16_t> forward = table.forward;
+        std::vector<std::uint16_t> reverse = table.reverse;
+
+        // ...or each component's own bones numbered in a table of its own, one table after the other, and each vertex read
+        // through the table of the component drawing it
+        std::vector<std::size_t> tableOf(vertices, 0);
+        if (!tables.empty()) {
+            forward.assign(tables.size() * RemapSize, 0);
+            reverse.assign(tables.size() * RemapSize, 0);
+            const std::map<int, std::set<std::size_t>> drawn = verticesOf(indexPath, drawRanges, vertices);
+            std::size_t at = 0;
+            for (const auto& [component, bones] : tables) {
+                for (std::size_t local = 0; local < bones.size(); ++local) {
+                    forward[at * RemapSize + local] = bones[local];
+                    reverse[at * RemapSize + bones[local]] = static_cast<std::uint16_t>(local);
+                }
+
+                const auto reached = drawn.find(component);
+                if (reached != drawn.end()) {
+                    for (const std::size_t vertex : reached->second) {
+                        tableOf[vertex] = at;
+                    }
+                }
+
+                ++at;
+            }
+        }
+
+        // One table over a row past what a byte names: a vertex would read another bone
+        if (tables.empty() && used.size() > LocalIds) {
+            for (std::size_t at = 0; at < mapped.size(); ++at) {
+                if (ids.weights[at / influences][at % influences] != 0 && mapped[at] < RemapSize && reverse[mapped[at]] >= LocalIds) {
+                    throw std::runtime_error("the vertex group row reaches " + std::to_string(used.size()) + " target bones, more than the "
+                                             + std::to_string(LocalIds) + " a blend can name, and no draw says which component a vertex is of");
+                }
+            }
+        }
 
         // ---- the blend, with the LOCAL ids the remap addresses ----
         // What WWMI's BlendRemapper writes there at run time (`RemappedBlend[v*16+i] =
@@ -373,7 +533,7 @@ namespace AGRemapCore {
         // the row never names keeps the SOURCE's id, which the reverse map answers 0 for -- the
         // same answer the compute pass gives
         const BufFile::Filter writeIds =
-            [&mapped, &reverse, vertices, influences](const BufLineData& line, long long, double index, long long) {
+            [&mapped, &reverse, &tableOf, vertices, influences](const BufLineData& line, long long, double index, long long) {
                 BufLineData result = line;
                 const auto vertex = static_cast<std::size_t>(index);
                 const auto found = result.find(BlendFile::BlendIndicesKey);
@@ -383,7 +543,7 @@ namespace AGRemapCore {
 
                 for (std::size_t b = 0; b < influences && b < found->second.size(); ++b) {
                     const std::size_t id = mapped[vertex * influences + b];
-                    found->second[b] = static_cast<unsigned long long>(id < reverse.size() ? reverse[id] : 0);
+                    found->second[b] = static_cast<unsigned long long>(id < RemapSize ? reverse[tableOf[vertex] * RemapSize + id] : 0);
                 }
 
                 return result;

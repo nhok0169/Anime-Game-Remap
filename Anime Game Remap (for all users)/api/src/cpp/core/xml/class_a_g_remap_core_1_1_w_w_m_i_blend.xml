@@ -7,6 +7,24 @@
     <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_legacy_lift" prot="public">AGRemapCore::WWMIBlend::LegacyLift</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_remap_files" prot="public">AGRemapCore::WWMIBlend::RemapFiles</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_remap_inputs" prot="public">AGRemapCore::WWMIBlend::RemapInputs</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1a4a65f31c1df47cf128159342d3689348" prot="public" static="no">
+        <type>std::map&lt; int, std::vector&lt; std::uint16_t &gt; &gt;</type>
+        <definition>using AGRemapCore::WWMIBlend::RemapTables = std::map&lt;int, std::vector&lt;std::uint16_t&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>RemapTables</name>
+        <qualifiedname>AGRemapCore::WWMIBlend::RemapTables</qualifiedname>
+        <briefdescription>
+<para>The tables of a blend remap no single table can hold: source component -&gt; the merged target bones its vertices reach, in ascending order. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The table of the n-th component is WWMI&apos;s blend remap id <computeroutput>n</computeroutput> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="131" column="13" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="131" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1a22e8b6c4a4cdeb4a6a8c8925ee86d086" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>std::uintmax_t</type>
@@ -22,7 +40,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="168" column="45" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="168" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="192" column="45" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="192" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1a73abce626a8af0f5b01e0767da7df8a8" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>long long</type>
@@ -38,7 +56,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="173" column="40" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="173" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="197" column="40" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="197" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1a17baa4f0834b73f86111b035fee60fdb" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>std::size_t</type>
@@ -54,7 +72,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="178" column="42" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="178" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="202" column="42" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="202" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1a9139213838bab7b3a105a5b923b6e61d" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t AGRemapCore::WWMIBlend::LocalIds</definition>
+        <argsstring></argsstring>
+        <name>LocalIds</name>
+        <qualifiedname>AGRemapCore::WWMIBlend::LocalIds</qualifiedname>
+        <initializer>= 256</initializer>
+        <briefdescription>
+<para>The local ids a one-byte blend id can name, so the most target bones one table of a blend remap serves. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="207" column="42" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="207" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -91,7 +125,7 @@ The elements of a WWMI `blend`_ line: &apos;influences&apos; one-byte ids under
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="192" column="32" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="90" bodyend="92"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="221" column="32" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="90" bodyend="92"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1a7d3ae392d8bfaf4d02e9bf3c0daa417c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_buf_element_type" kindref="compound">BufElementType</ref> &gt; &gt;</type>
@@ -125,7 +159,7 @@ The elements of a ``BlendRemapVertexVG.buf`` line: &apos;influences&apos; 16-bit
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="205" column="32" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="94" bodyend="96"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="234" column="32" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="94" bodyend="96"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1ad822a6f9eadb4f871d92af96a134bbd7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_layout" kindref="compound">Layout</ref> &gt;</type>
@@ -170,7 +204,7 @@ The vertex count and influences per vertex the two buffers&apos; SIZES imply
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="219" column="34" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="98" bodyend="109"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="248" column="34" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="98" bodyend="109"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1a710b41128634eec352e3671c635efa10" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::size_t</type>
@@ -241,7 +275,7 @@ answer, else the blend&apos;s size over &apos;vertices&apos;, else &apos;fallbac
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="236" column="32" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="111" bodyend="124"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="265" column="32" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="111" bodyend="124"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1ab623cf18c13b6dbb16d95a238bb8a28e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; int &gt;</type>
@@ -300,7 +334,7 @@ later component in &apos;drawRanges&apos; wins
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="253" column="32" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="126" bodyend="154"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="282" column="32" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="126" bodyend="154"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1a7b1ab951badaaff0fd2fb1034538a4e4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -381,7 +415,7 @@ into the mod&apos;s blend remap) and sent through &apos;row&apos;. The weights a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="271" column="25" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="156" bodyend="199"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="300" column="25" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="156" bodyend="199"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1a0e36e88c977752221481dee813ef5bf2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -463,12 +497,12 @@ component with a ``vg_map`` draws is left alone
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="290" column="25" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="201" bodyend="241"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="319" column="25" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="201" bodyend="241"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1ac77e744fef34188424b873ce0c09f658" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1adcf425d81fe94ad09757f54af7a06e54" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void AGRemapCore::WWMIBlend::writeRemap</definition>
-        <argsstring>(const std::string &amp;blendPath, const std::string &amp;fixedPath, const std::string &amp;srcVertexVGPath, const std::string &amp;positionPath, const VGRemap &amp;row, const RemapFiles &amp;out, const std::optional&lt; LegacyLift &gt; &amp;legacy=std::nullopt)</argsstring>
+        <argsstring>(const std::string &amp;blendPath, const std::string &amp;fixedPath, const std::string &amp;srcVertexVGPath, const std::string &amp;positionPath, const VGRemap &amp;row, const RemapFiles &amp;out, const std::optional&lt; LegacyLift &gt; &amp;legacy=std::nullopt, const RemapTables &amp;tables={}, const std::string &amp;indexPath=&quot;&quot;, const std::map&lt; int, std::vector&lt; std::pair&lt; long long, long long &gt; &gt; &gt; &amp;drawRanges={})</argsstring>
         <name>writeRemap</name>
         <qualifiedname>AGRemapCore::WWMIBlend::writeRemap</qualifiedname>
         <param>
@@ -499,6 +533,21 @@ component with a ``vg_map`` draws is left alone
           <type>const std::optional&lt; <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_legacy_lift" kindref="compound">LegacyLift</ref> &gt; &amp;</type>
           <declname>legacy</declname>
           <defval>std::nullopt</defval>
+        </param>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a4a65f31c1df47cf128159342d3689348" kindref="member">RemapTables</ref> &amp;</type>
+          <declname>tables</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>indexPath</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <param>
+          <type>const std::map&lt; int, std::vector&lt; std::pair&lt; long long, long long &gt; &gt; &gt; &amp;</type>
+          <declname>drawRanges</declname>
+          <defval>{}</defval>
         </param>
         <briefdescription>
         </briefdescription>
@@ -569,7 +618,31 @@ blend&apos;s, lifted as :cpp:func:`liftLegacy` lifts them when &apos;legacy&apos
 <parametername>legacy</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The mod&apos;s legacy lift, for a mod from before WWMI&apos;s merged skeleton</para>
+<para>The mod&apos;s legacy lift, for a mod from before WWMI&apos;s merged skeleton </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>tables</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The remap&apos;s tables (:cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a2ae3a914939988641fe325086e57746a" kindref="member">remapTables</ref></computeroutput>), each written after the other into the forward and reverse maps; none for the one table over the whole row </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>indexPath</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod&apos;s index buffer, read with &apos;tables&apos; </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>drawRanges</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>source component -&gt; the (index count, first index) of each of its draws, read with &apos;tables&apos;</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -578,7 +651,7 @@ blend&apos;s, lifted as :cpp:func:`liftLegacy` lifts them when &apos;legacy&apos
 <parametername>std::runtime_error</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>also when &apos;row&apos; maps to a bone a remap of :cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a17baa4f0834b73f86111b035fee60fdb" kindref="member">RemapSize</ref></computeroutput> entries cannot name </para>
+<para>also when &apos;row&apos; maps to a bone a remap of :cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a17baa4f0834b73f86111b035fee60fdb" kindref="member">RemapSize</ref></computeroutput> entries cannot name, or with no &apos;tables&apos; where a vertex needs a bone past the :cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a9139213838bab7b3a105a5b923b6e61d" kindref="member">LocalIds</ref></computeroutput> one table serves </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -586,7 +659,127 @@ blend&apos;s, lifted as :cpp:func:`liftLegacy` lifts them when &apos;legacy&apos
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="320" column="25" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="243" bodyend="432"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="354" column="25" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="449" bodyend="592"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1a2ae3a914939988641fe325086e57746a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a4a65f31c1df47cf128159342d3689348" kindref="member">RemapTables</ref></type>
+        <definition>WWMIBlend::RemapTables AGRemapCore::WWMIBlend::remapTables</definition>
+        <argsstring>(const std::string &amp;blendPath, const std::string &amp;srcVertexVGPath, const std::string &amp;positionPath, const VGRemap &amp;row, const std::string &amp;indexPath, const std::map&lt; int, std::vector&lt; std::pair&lt; long long, long long &gt; &gt; &gt; &amp;drawRanges, const std::optional&lt; LegacyLift &gt; &amp;legacy=std::nullopt)</argsstring>
+        <name>remapTables</name>
+        <qualifiedname>AGRemapCore::WWMIBlend::remapTables</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>blendPath</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>srcVertexVGPath</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>positionPath</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_v_g_remap" kindref="compound">VGRemap</ref> &amp;</type>
+          <declname>row</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>indexPath</declname>
+        </param>
+        <param>
+          <type>const std::map&lt; int, std::vector&lt; std::pair&lt; long long, long long &gt; &gt; &gt; &amp;</type>
+          <declname>drawRanges</declname>
+        </param>
+        <param>
+          <type>const std::optional&lt; <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_legacy_lift" kindref="compound">LegacyLift</ref> &gt; &amp;</type>
+          <declname>legacy</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The tables a blend remap over &apos;row&apos; needs: none where one table serves the whole mesh, else one per source
+component, over the target bones the vertices of its draws reach :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+A vertex names its bones by one byte, so a table serves at most :cpp:member:`LocalIds` target bones. A row onto more
+would wrap the ids past that onto other bones, so each component gets a table of its own and its draw binds
+the skeleton gathered for it
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>blendPath</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod&apos;s <computeroutput>Blend.buf</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>srcVertexVGPath</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod&apos;s own <computeroutput>BlendRemapVertexVG.buf</computeroutput>, or <computeroutput>""</computeroutput> for none </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>positionPath</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Its <computeroutput>Position.buf</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>row</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vertex group remap </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>indexPath</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod&apos;s index buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>drawRanges</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>source component -&gt; the (index count, first index) of each of its draws </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>legacy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod&apos;s legacy lift, for a mod from before WWMI&apos;s merged skeleton</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>source component -&gt; its table&apos;s target bones, for every component of &apos;drawRanges&apos;</para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::runtime_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>When a buffer cannot be read, or one component alone reaches more than :cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a9139213838bab7b3a105a5b923b6e61d" kindref="member">LocalIds</ref></computeroutput> target bones </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="385" column="32" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="382" bodyend="447"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1a178f1c924d24542c227c4aae8f91c1b5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::uint16_t &gt;</type>
@@ -621,7 +814,7 @@ The reverse map of a blend remap over a row -- merged target bone -&gt; local id
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="337" column="32" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="434" bodyend="436"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="402" column="32" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="594" bodyend="596"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_blend_1a9f43cb3d215c8555b970a5b681ce7491" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref></type>
@@ -745,7 +938,7 @@ empty -- so a narrower source is widened to a target that reads more
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="366" column="28" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="438" bodyend="485"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="431" column="28" bodyfile="src/model/buffers/WWMIBlend.cpp" bodystart="598" bodyend="645"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -777,7 +970,7 @@ Every function throws ``std::runtime_error`` with the reason when a buffer canno
 written in the shape asked, so a caller can say which file failed and why
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="62" column="5" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="62" bodyend="369"/>
+    <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="62" column="5" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="62" bodyend="434"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1acca6af907578b0570564db52133e77c6" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>blendElements</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a9f43cb3d215c8555b970a5b681ce7491" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>componentBlend</name></member>
@@ -785,13 +978,16 @@ written in the shape asked, so a caller can say which file failed and why
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a710b41128634eec352e3671c635efa10" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>influencesOf</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1ad822a6f9eadb4f871d92af96a134bbd7" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>layoutOf</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a0e36e88c977752221481dee813ef5bf2" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>liftLegacy</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a9139213838bab7b3a105a5b923b6e61d" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>LocalIds</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a73abce626a8af0f5b01e0767da7df8a8" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>MaxByteBone</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a22e8b6c4a4cdeb4a6a8c8925ee86d086" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>PositionStride</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a17baa4f0834b73f86111b035fee60fdb" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>RemapSize</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a4a65f31c1df47cf128159342d3689348" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>RemapTables</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a2ae3a914939988641fe325086e57746a" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>remapTables</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a7b1ab951badaaff0fd2fb1034538a4e4" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>remapThroughVertexVG</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a178f1c924d24542c227c4aae8f91c1b5" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>reverseOf</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a7d3ae392d8bfaf4d02e9bf3c0daa417c" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>vertexVGElements</name></member>
-      <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1ac77e744fef34188424b873ce0c09f658" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>writeRemap</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1adcf425d81fe94ad09757f54af7a06e54" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend</scope><name>writeRemap</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

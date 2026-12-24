@@ -14,6 +14,7 @@
 
 // ##### EndCredits
 
+#include <cstdint>
 #include <functional>
 #include <map>
 #include <memory>
@@ -27,6 +28,7 @@
 #include "AGRemapCore/model/strategies/iniFixers/IniFixBuilder.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileAddEdit.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseBuilder.h"
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/model/strategies/ModType.h"
@@ -36,6 +38,7 @@
 
 namespace AGRemapCore {
     class IniFile;
+    class TextureFile;
     class TemplateParser;
     class TemplateFixer;
     class Z3Context;
@@ -73,6 +76,7 @@ namespace AGRemapCore {
             using Identified = std::vector<std::tuple<std::string, std::string, std::optional<Z3Predicate>>>;  //!< (role, resource, condition)
             using Bindings = std::map<Pair, Rows>;                              //!< (component, role) -> rows
             using FlatLines = std::map<Pair, std::set<std::string>>;            //!< (component, register) -> flat values
+            using StrayLines = std::map<Pair, std::set<std::string>>;           //!< (component, register) -> the values the lists do not take
             using PairSet = std::set<Pair>;                                     //!< flatLeft
             using LineRegs = std::vector<std::tuple<std::string, std::string, std::string, std::string>>;  //!< (section, kind, register, role)
             using ListLines = std::map<Pair, Rows>;                             //!< (section, kind) -> its lines
@@ -124,6 +128,20 @@ namespace AGRemapCore {
                 bool gameMap = false;       //!< whether her game code map stands in for a mod without one
             };
 
+            struct FixerRun;
+
+            /**
+             * @brief An edit of one of her textures, wherever a list or a line of the mod's binds it
+             */
+            struct TexEdit {
+                std::string name;           //!< the edit's name, in its resource and its file: a file two edits share is edited once for each
+
+                /**
+                 * @brief The edit's filter, built from the run's tables
+                 */
+                std::function<std::function<void(TextureFile&)>(const FixerRun&)> filter;
+            };
+
             template <typename V>
             using Ordered = std::vector<std::pair<std::string, V>>;      //!< a table keyed in its written order
 
@@ -140,6 +158,7 @@ namespace AGRemapCore {
                 Ordered<std::vector<std::string>> overlayRoles;  //!< a component's roles bound at her own registers for a draw with her own shader (an overlay over its own draw, or a pass drawn with her game shader) where the target slot has no register for them
                 Ordered<Created> created;               //!< the roles the fix makes
                 std::vector<std::string> gameOnly;      //!< roles left to the game whatever the mod binds
+                std::vector<std::string> noneWhereMissing;   //!< roles bound to no texture where the mod overrides her current one with a file that is not there, as 3DMigoto does where the mod checks for that texture (on any register: game updates move them)
                 std::vector<std::string> gameLeft;      //!< roles with no stand-in (the target draws its own)
                 std::vector<std::string> flatLeft;      //!< roles a flat file of the mod's leaves to the game
                 std::vector<std::string> extraDownloads;   //!< her game textures a step reads besides the lists'
@@ -147,7 +166,9 @@ namespace AGRemapCore {
                 int influences = 0;                     //!< the target's blend width (0: the mod's own) -- no table yet
                 std::map<long long, std::vector<long long>> anchorChains;   //!< source bones whose chain is pinned to its root
                 bool currentPoseInCb3Only = false;      //!< the target's draws read the current pose only from cb3 -- no table yet
-                std::vector<std::string> vertexColours;  //!< the source components whose vertex colours are set where both characters' game meshes agree (VertexColourFile)
+                bool extraPoseWhereMarked = false;      //!< the target has a see-through pass whose ``vs-cb3`` is its camera: a pose is bound there only over one (:cpp:member:`WWMISections::Skeleton::extraPoseWhereMarked`) -- no table yet
+                Ordered<TexEdit> texEdits;              //!< her texture edits, by role
+                bool shapeKeysReordered = false;        //!< her shape keys are written in the target's order (``ShapeKeyRemaps``): the game drives them by slot
                 std::vector<std::string> hiddenMeshes;   //!< the target's own meshes (``HashData`` types) the mod's outfit replaces, skipped while the mod is enabled
                 std::map<std::string, std::string> targetLabels;   //!< each target slot's name in a hide section's comment
             };
@@ -186,7 +207,6 @@ namespace AGRemapCore {
                 Ordered<std::string> download;
                 std::map<std::string, std::string> made;
                 std::string texcoord;
-                std::string colour;                     //!< the mod's vertex colours set where both game meshes agree
                 std::vector<GraphId> fileGraphs;        //!< the fix's files beside the mod's mesh
                 std::map<std::string, std::string> ownShaderOf;     //!< a component a pair's step draws with her own game shader
             };
@@ -213,7 +233,7 @@ namespace AGRemapCore {
 
             /**
              * @brief What a step of the fixer list is built from: the run, the tables, the names, the parser's decisions
-             * and the fixer's registries a pair's #Own::fixerSetup may change
+             * and the fixer's registries a pair's #Own::fixer may change
              */
             struct FixerRun {
                 IniFile* iniFile = nullptr;
@@ -233,6 +253,21 @@ namespace AGRemapCore {
                  */
                 template <typename T>
                 const T& found(const std::string& name) const;
+
+                /**
+                 * @brief The list after which the own lists of component 'c''s section run
+                 */
+                const std::string& afterSharedList(const std::string& c) const;
+
+                /**
+                 * @brief The stride the mod declares for its texcoord buffer
+                 */
+                std::string texcoordStride() const;
+
+                /**
+                 * @brief 'bytes' as her texcoord buffer on the target, declared as the mod's is and beside its meshes
+                 */
+                FileAddCreate<>::File texcoordFile(std::vector<std::uint8_t> bytes) const;
 
                 /**
                  * @brief 'step', owned by the fixer, named 'name'
@@ -255,6 +290,7 @@ namespace AGRemapCore {
                 std::string blendFile;
                 std::string meshFolder;
                 std::string afterShared;                            //!< the list after which a section's own lists run
+                std::map<std::string, std::string> afterSharedOf;   //!< ...of a component whose blend remap has a table of its own
                 std::map<int, std::string> mergeList;               //!< each target slot's merge list, by its number
                 std::map<std::string, std::map<std::string, std::string>> move;   //!< a mod line's register -> the target's
 
@@ -271,12 +307,6 @@ namespace AGRemapCore {
                 std::vector<std::pair<GraphId, std::vector<GraphId>>> moreRemaps;   //!< further slot remap entries
             };
 
-            /**
-             * @brief
-             @rst
-             A pair's own steps, each inserted at one named place of the shared list -- empty, none
-             @endrst
-             */
             /**
              * @brief A pair's own fixer steps, each inserted at one named place of the shared list -- empty, none
              */
@@ -308,6 +338,11 @@ namespace AGRemapCore {
                  */
                 std::function<FixerHooks(FixerRun&)> fixer;
             };
+
+            /**
+             * @brief The file the resource 'resource' names, where it exists beside 'ini'
+             */
+            static std::optional<std::string> existing(IniFile* ini, const std::string& resource);
 
             /**
              * @brief The parser factory of 'table' with 'own''s steps

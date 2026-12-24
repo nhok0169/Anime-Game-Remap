@@ -17,12 +17,19 @@
 #include <array>
 #include <cmath>
 #include <cstdlib>
+#include <map>
+#include <memory>
+#include <string>
 #include <tuple>
 #include <utility>
 #include <vector>
 
+#include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/model/files/TextureFile.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h"
+#include "AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h"
+#include "AGRemapCore/tools/files/FileService.h"
 
 
 namespace AGRemapCore {
@@ -36,8 +43,11 @@ namespace AGRemapCore {
             return [filter](TextureFile& tex) mutable { filter.transform(tex); };
         }
 
-        // a code map's filter: 'rule' gives a material's new number from its old one, for both of a texel's materials
-        std::function<void(TextureFile&)> codeMap(const std::function<long long(long long)>& rule) {
+        // a material's number on the skin, from its number on her
+        using Renumber = std::function<long long(long long)>;
+
+        // a code map's filter: both of a texel's materials renumbered
+        std::function<void(TextureFile&)> codeMap(const Renumber& rule) {
             std::vector<std::uint8_t> table;
             for (long long material = 0; material < 16; ++material) {
                 table.push_back(static_cast<std::uint8_t>(rule(material)));
@@ -65,12 +75,59 @@ namespace AGRemapCore {
 
         // her coat's: her cloths, every number below her metal, reflect the matcap's rainbow, where the skin's coat reflects the
         // matcap's grey for each number it has: they take one it has not. Every other number stays
-        std::function<void(TextureFile&)> coatCodes(const L::FixerRun& fix) {
+        Renumber coatMaterials(const L::FixerRun& fix) {
             const auto code = [&fix](const std::string& part) {
                 return fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "lowerDetail.material" + part, fix.from); };
             const long long metal = code(".metal");
             const long long plain = fix.target->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "coatDetail.material.plain", fix.to);
-            return codeMap([=](long long material) { return material < metal ? plain : material; });
+            return [=](long long material) { return material < metal ? plain : material; };
+        }
+
+        std::function<void(TextureFile&)> coatCodes(const L::FixerRun& fix) {
+            return codeMap(coatMaterials(fix));
+        }
+
+        // a mask's metalness (green), by the materials of the code map the mod binds beside it: what her shader adds to it for
+        // each, less what the skin's adds for the material's new number. A texel is its second material where the mask's alpha says so
+        std::function<void(TextureFile&)> metalness(const L::FixerRun& fix, const std::string& component, const std::string& mask, const std::string& codes,
+                                                    const std::string& onSkin, const Renumber& renumber) {
+            GuidedScaleFilter filter;
+            filter.read = ChannelMapFilter::Read::ShaderCode;
+            std::array<double, 16> added{};
+            for (long long material = 0; material < 16; ++material) {
+                added[material] = static_cast<double>(fix.source->getMaterialCode(component, codes + ".metalness." + std::to_string(material), fix.from).value_or(0)
+                    - fix.target->getMaterialCode(component, onSkin + ".metalness." + std::to_string(renumber(material)), fix.to).value_or(0));
+            }
+            for (int code = 0; code < 256; ++code) {
+                const int second = code >> 4;
+                filter.offsets.push_back({0, added[code & 15], 0, 0});
+                filter.opaqueOffsets.push_back({0, added[second == 0 ? code & 15 : second], 0, 0});
+            }
+
+            // each mask file's code map: the one bound under the mask's own condition
+            const auto& bindings = fix.found<L::Bindings>("bindings");
+            std::map<std::string, std::string> codesOf;
+            for (const L::Row& row : bindings.at({component, mask})) {
+                const auto file = fix.iniFile->resourcePath(row.value);
+                const auto guide = fix.iniFile->resourcePath(GraphCollect<>::valueUnder(bindings.at({component, codes}), "", row.condition, fix.z3));
+                if (file.has_value() && guide.has_value()) {
+                    codesOf.emplace(FileService::pathKey(*file), *guide);
+                }
+            }
+            return [filter, codesOf](TextureFile& tex) mutable {
+                const auto guide = codesOf.find(FileService::pathKey(tex.getSrc()));
+                filter.guide = guide == codesOf.end() ? "" : guide->second;
+                filter.transform(tex);
+            };
+        }
+
+        std::function<void(TextureFile&)> coatMetalness(const L::FixerRun& fix) {
+            return metalness(fix, "component5", "lowerMask", "lowerDetail", "coatDetail", coatMaterials(fix));
+        }
+
+        // her cloth's new number (and an unmarked map's) adds nothing on the skin, as its old one
+        std::function<void(TextureFile&)> upperMetalness(const L::FixerRun& fix) {
+            return metalness(fix, "component3", "upperMask", "upperDetail", "upperDetail", [](long long material) { return material; });
         }
 
         // her accessories', on the skin's boots: her gold and silver are its metal, a number past her last material is kept (matte
@@ -163,6 +220,7 @@ namespace AGRemapCore {
         t.texEdits = {{"faceMask", {"FaceMaskRepack", faceMaskRepack}},
                       {"upperDetail", {"MaterialCodes", upperCodes}}, {"lowerDetail", {"CoatCodes", coatCodes}},
                       {"propsDetail", {"PropsCodes", propsCodes}},
+                      {"upperMask", {"UpperMetalness", upperMetalness}}, {"lowerMask", {"CoatMetalness", coatMetalness}},
                       {"upperDiffuse", {"AlphaClamp", alphaClamp}}, {"propsDiffuse", {"AlphaClamp", alphaClamp}}};
         t.shapeKeysReordered = true;
         // the influences a vertex the skin's draws read (both write 8) -- no table yet

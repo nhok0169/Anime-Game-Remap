@@ -160,6 +160,24 @@ class GuidedScaleFilterTest(BaseUnitTest):
         expected = math.floor(math.pow(math.pow(200 / 255, 2.2) * 0.5, 1 / 2.2) * 255 + 0.5)
         self.assertEqual(pixelsOf(tf)[0][:3], (expected, expected, expected))
 
+    def test_offsets_addToEveryChannel_andClamp(self):
+        guide = self.guide([(1, 0, 0, 255), (2, 0, 0, 255)])
+        offsets = [(0.0, 0.0, 0.0, 0.0)] * 256
+        offsets[1] = (0.0, 50.0, -200.0, 5.0)
+        tf = texOf([(100, 100, 100, 7), (100, 100, 100, 7)])
+        FRB.GuidedScaleFilter(guide, 0, offsets = offsets).transform(tf)
+        self.assertEqual(pixelsOf(tf), [(100, 150, 0, 12), (100, 100, 100, 7)])
+
+    def test_opaqueOffsets_replaceTheOffsets_whereTheTexelsOwnAlphaIsHigh(self):
+        guide = self.guide([(1, 0, 0, 255)])
+        tf = texOf([(10, 10, 10, 127), (10, 10, 10, 128)])
+        FRB.GuidedScaleFilter(guide, 0, offsets = [(1.0, 0.0, 0.0, 0.0)] * 256, opaqueOffsets = [(0.0, 2.0, 0.0, 0.0)] * 256).transform(tf)
+        self.assertEqual(pixelsOf(tf), [(11, 10, 10, 127), (10, 12, 10, 128)])
+
+    def test_offsetsOfAnotherLength_raise(self):
+        with self.assertRaises(ValueError):
+            FRB.GuidedScaleFilter(self.guide([(1, 0, 0, 255)]), 0, offsets = [(1.0, 0.0, 0.0, 0.0)]).transform(texOf([(1, 1, 1, 1)]))
+
     def test_noGuide_leavesTheTexture(self):
         for guide in ("", os.path.join(self._folder.name, "missing.dds")):
             tf = texOf([(100, 100, 100, 255)])

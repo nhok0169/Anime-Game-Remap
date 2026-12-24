@@ -13660,8 +13660,9 @@ class GuidedScaleFilter(CppBaseTexFilter):
     alpha which shading band it sits in :raw-html:`<br />` :raw-html:`<br />`
     
     With :attr:`linear` the factor applies to the colour decoded from sRGB (2.2) when the texture is stored sRGB, and
-    the result is encoded back. Results are rounded and clamped to 0-255. Alpha is untouched. A guide that is not there
-    (:attr:`guide` empty, or a file that does not open) leaves the texture as it is
+    the result is encoded back. Results are rounded and clamped to 0-255. :attr:`offsets` then adds to each channel of the
+    stored value, alpha included. A guide that is not there (:attr:`guide` empty, or a file that does not open) leaves the
+    texture as it is
     
     Parameters
     ----------
@@ -13689,9 +13690,20 @@ class GuidedScaleFilter(CppBaseTexFilter):
         Whether to scale the colour decoded from sRGB, for a texture stored sRGB :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``False``
+    
+    offsets: List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]
+        The RGBA amount added after the factor, in 255ths, for each value of the guide's channel: 256 entries, or empty to add nothing :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: empty
+    
+    opaqueOffsets: List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]
+        The amounts of a texel whose own alpha is 128 or more, in place of 'offsets': 256 entries, or empty for 'offsets' on every texel.
+        For a guide whose value names two materials and a texture whose alpha says which of them a texel is :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: empty
         
     """
-    def __init__(self, guide: str = '', channel: typing.SupportsInt | typing.SupportsIndex = 0, factors: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(3)"]] = [], read: ChannelMapFilter.Read = ..., linear: bool = False) -> None:
+    def __init__(self, guide: str = '', channel: typing.SupportsInt | typing.SupportsIndex = 0, factors: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(3)"]] = [], read: ChannelMapFilter.Read = ..., linear: bool = False, offsets: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(4)"]] = [], opaqueOffsets: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(4)"]] = []) -> None:
         ...
     def transform(self, texFile: typing.Any) -> None:
         """
@@ -13733,6 +13745,22 @@ class GuidedScaleFilter(CppBaseTexFilter):
         """
     @linear.setter
     def linear(self, arg0: bool) -> None:
+        ...
+    @property
+    def offsets(self) -> list[typing.Annotated[list[float], "FixedSize(4)"]]:
+        """
+        List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]: The RGBA amount added after the factor, in 255ths, for each value of the guide's channel: 256 entries, or empty to add nothing
+        """
+    @offsets.setter
+    def offsets(self, arg0: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(4)"]]) -> None:
+        ...
+    @property
+    def opaqueOffsets(self) -> list[typing.Annotated[list[float], "FixedSize(4)"]]:
+        """
+        List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]: The amounts of a texel whose own alpha is 128 or more, in place of :attr:`offsets`: 256 entries, or empty for :attr:`offsets` on every texel
+        """
+    @opaqueOffsets.setter
+    def opaqueOffsets(self, arg0: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(4)"]]) -> None:
         ...
     @property
     def read(self) -> ChannelMapFilter.Read:

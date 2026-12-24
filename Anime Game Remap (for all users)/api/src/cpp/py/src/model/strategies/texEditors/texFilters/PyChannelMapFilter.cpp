@@ -207,8 +207,9 @@ guide, never from its own colour: a material-code map says which material a diff
 alpha which shading band it sits in :raw-html:`<br />` :raw-html:`<br />`
 
 With :attr:`linear` the factor applies to the colour decoded from sRGB (2.2) when the texture is stored sRGB, and
-the result is encoded back. Results are rounded and clamped to 0-255. Alpha is untouched. A guide that is not there
-(:attr:`guide` empty, or a file that does not open) leaves the texture as it is
+the result is encoded back. Results are rounded and clamped to 0-255. :attr:`offsets` then adds to each channel of the
+stored value, alpha included. A guide that is not there (:attr:`guide` empty, or a file that does not open) leaves the
+texture as it is
 
 Parameters
 ----------
@@ -236,18 +237,33 @@ linear: :class:`bool`
     Whether to scale the colour decoded from sRGB, for a texture stored sRGB :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``False``
+
+offsets: List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]
+    The RGBA amount added after the factor, in 255ths, for each value of the guide's channel: 256 entries, or empty to add nothing :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: empty
+
+opaqueOffsets: List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]
+    The amounts of a texel whose own alpha is 128 or more, in place of 'offsets': 256 entries, or empty for 'offsets' on every texel.
+    For a guide whose value names two materials and a texture whose alpha says which of them a texel is :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: empty
     )doc")
         .def(py::init([](std::string guide, int channel, std::vector<std::array<double, 3>> factors,
-                         AGRC::ChannelMapFilter::Read read, bool linear) {
+                         AGRC::ChannelMapFilter::Read read, bool linear, std::vector<std::array<double, 4>> offsets,
+                         std::vector<std::array<double, 4>> opaqueOffsets) {
             AGRC::GuidedScaleFilter filter;
             filter.guide = std::move(guide);
             filter.channel = channel;
             filter.factors = std::move(factors);
             filter.read = read;
             filter.linear = linear;
+            filter.offsets = std::move(offsets);
+            filter.opaqueOffsets = std::move(opaqueOffsets);
             return filter;
         }), py::arg("guide") = "", py::arg("channel") = 0, py::arg("factors") = std::vector<std::array<double, 3>>{},
-            py::arg("read") = AGRC::ChannelMapFilter::Read::Raw, py::arg("linear") = false)
+            py::arg("read") = AGRC::ChannelMapFilter::Read::Raw, py::arg("linear") = false,
+            py::arg("offsets") = std::vector<std::array<double, 4>>{}, py::arg("opaqueOffsets") = std::vector<std::array<double, 4>>{})
         .def_readwrite("guide", &AGRC::GuidedScaleFilter::guide, py::doc(":class:`str`: The guide texture's file"))
         .def_readwrite("channel", &AGRC::GuidedScaleFilter::channel,
             py::doc(":class:`int`: The guide's channel that chooses the factor: 0 (R) to 3 (A)"))
@@ -257,6 +273,10 @@ linear: :class:`bool`
             py::doc(":class:`ChannelMapFilter.Read`: How the guide's channel is read"))
         .def_readwrite("linear", &AGRC::GuidedScaleFilter::linear,
             py::doc(":class:`bool`: Whether to scale the colour decoded from sRGB, for a texture stored sRGB"))
+        .def_readwrite("offsets", &AGRC::GuidedScaleFilter::offsets,
+            py::doc("List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]: The RGBA amount added after the factor, in 255ths, for each value of the guide's channel: 256 entries, or empty to add nothing"))
+        .def_readwrite("opaqueOffsets", &AGRC::GuidedScaleFilter::opaqueOffsets,
+            py::doc("List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]: The amounts of a texel whose own alpha is 128 or more, in place of :attr:`offsets`: 256 entries, or empty for :attr:`offsets` on every texel"))
         .def("transform", [](AGRC::GuidedScaleFilter &self, py::object texFileObj) {
             AGRC::TextureFile &texFile = syncTextureFileFromImg(texFileObj);
             self.transform(texFile);

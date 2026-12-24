@@ -7830,6 +7830,23 @@ there; her metals keep their numbers.
 * **Then rewrite the code map live**, one column per candidate table, before changing any code: five candidates in one game turn.
 * The price of a number past the table is its highlight: it gets none.
 
+### AND IT CARRIES A METALNESS OF ITS OWN (Mornye's belly, 2026-12-24)
+
+Each material number in a WuWa cloth shader has two constants of its own: an amount added to the mask's green (metalness)
+and one added to the normal map's alpha (roughness). They are compiled into each part's shader, so the same number means
+something else on the other character. Mornye's coat shader adds -0.5 to material 3 and the skin's adds nothing: Mornye8's bare
+belly, painted as material 3, came out glossy white on the skin.
+
+* **Read the constants out of both shaders** (the per-material `if` chain before the mask is used), and file them as
+  `<role>.metalness.<number>` rows of `MaterialCodes`, in 255ths.
+* **The fix adds the difference** to the mask, texel by texel, with the code map as the guide: `GuidedScaleFilter`'s `offsets`
+  (and `opaqueOffsets` for texels whose own alpha picks the map's second material). The mask and the code map must be the
+  ones bound under the same condition of the mod.
+* **Test it live before building it.** Edit the staged mask, reload, compare. The roughness amounts made no visible difference
+  there, so they are not applied.
+* **Find the texel first.** Two wrong leads came from guessing which component drew the belly; its triangles' UVs said it in one
+  step.
+
 ### THE REFERENCE PICTURE CAN BE THE WRONG ONE: CHECK WHICH SLOTS THE ORIGINAL READS (2026-12-23)
 
 After a rehash, an original mod is a reference only once its texture overrides fire again, and a twin of each old hash is not

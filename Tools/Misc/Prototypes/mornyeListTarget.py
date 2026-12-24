@@ -74,10 +74,11 @@ GAME_LEFT = ["bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap",
 
 # the texture edits: her role -> the edit's name, which its file carries (one file of a mod can play two roles that are edited
 # differently). Her face mask is packed the skin's way; her upper body's code map is numbered the skin's way (her cloth is the skin's
-# fur), and so is her coat's (her plain cloth is the skin's leather) and her accessories'; her diffuses' alpha is capped, since past her normal band it
+# fur), and so is her coat's (her plain cloth is the skin's leather) and her accessories'; the metalness her body shaders add by material goes into her masks; her diffuses' alpha is capped, since past her normal band it
 # glows on the skin, where Mornye's own shaders glow only where her glow map says so -- but not on its coat, and her veil's alpha means the same on
 # both
-EDITS = {"faceMask": "FaceMaskRepack", "upperDetail": "MaterialCodes", "lowerDetail": "CoatCodes", "propsDetail": "PropsCodes", "upperDiffuse": "AlphaClamp", "propsDiffuse": "AlphaClamp"}
+EDITS = {"faceMask": "FaceMaskRepack", "upperDetail": "MaterialCodes", "lowerDetail": "CoatCodes", "propsDetail": "PropsCodes", "upperMask": "UpperMetalness", "lowerMask": "CoatMetalness",
+         "upperDiffuse": "AlphaClamp", "propsDiffuse": "AlphaClamp"}
 ALPHA_MAX = 111     # the top of the band both characters' body diffuses fill -- NO TABLE YET
 
 # the influences a vertex the skin's draws read (both write 8) -- NO TABLE YET; the blend remap's stride is two bytes each
@@ -401,7 +402,28 @@ def makeFixer(parser, toModName, modTypeId):
     # grey for each number it has: they take one it has not. Every other number stays
     COAT_METAL = S.getMaterialCode("component5", "lowerDetail.material.metal", FROM, required = True)
     COAT_PLAIN = T.getMaterialCode("component5", "coatDetail.material.plain", TO, required = True)
-    COAT_CODES = FRB.ChannelMapFilter.codeMap([COAT_PLAIN if material < COAT_METAL else material for material in range(16)])
+    COAT_MATERIALS = [COAT_PLAIN if material < COAT_METAL else material for material in range(16)]
+    COAT_CODES = FRB.ChannelMapFilter.codeMap(COAT_MATERIALS)
+
+    def metalness(component, mask, codes, onSkin, renumber):
+        """a mask's metalness (green), by the materials of the code map the mod binds beside it: what her shader adds to it for
+        each, less what the skin's adds for the material's new number. A texel is its second material where the mask's alpha says so"""
+        added = [(S.getMaterialCode(component, f"{codes}.metalness.{material}", FROM) or 0) - (T.getMaterialCode(component, f"{onSkin}.metalness.{renumber[material]}", TO) or 0)
+                 for material in range(16)]
+        filter = FRB.GuidedScaleFilter(read = FRB.ChannelMapFilter.Read.ShaderCode, offsets = [(0, added[code & 15], 0, 0) for code in range(256)],
+                                       opaqueOffsets = [(0, added[code >> 4 or code & 15], 0, 0) for code in range(256)])
+        # each mask file's code map: the one bound under the mask's own condition
+        fileKey = lambda path: os.path.normcase(os.path.abspath(path))
+        codesOf = {}
+        for row in found["bindings"][(component, mask)]:
+            file, guide = iniFile.resourcePath(row.value), iniFile.resourcePath(C.valueUnder(found["bindings"][(component, codes)], "", row.condition, z3))
+            if file is not None and guide is not None:
+                codesOf.setdefault(fileKey(file), guide)
+
+        def edit(tex):
+            filter.guide = codesOf.get(fileKey(tex.src), "")
+            filter.transform(tex)
+        return edit
     # her accessories', on the skin's boots: her gold and silver are its metal, a number past her last material is kept (matte on
     # both, as on her coat), whatever else is its cloth
     PROPS_LAST, *PROPS_METALS = (S.getMaterialCode("component7", "propsDetail.material" + part, FROM, required = True) for part in (".last", ".gold", ".silver"))
@@ -409,7 +431,10 @@ def makeFixer(parser, toModName, modTypeId):
     PROPS_CODES = FRB.ChannelMapFilter.codeMap([BOOT_METAL if material in PROPS_METALS else material if material > PROPS_LAST else BOOT_CLOTH for material in range(16)])
     ALPHA = FRB.ChannelMapFilter()
     ALPHA.setChannel(3, 3, [min(v, ALPHA_MAX) for v in range(256)])
-    FILTER = {"FaceMaskRepack": FACE_MASK, "MaterialCodes": CODES, "CoatCodes": COAT_CODES, "PropsCodes": PROPS_CODES, "AlphaClamp": ALPHA}
+    FILTER = {"FaceMaskRepack": FACE_MASK, "MaterialCodes": CODES, "CoatCodes": COAT_CODES, "PropsCodes": PROPS_CODES, "AlphaClamp": ALPHA,
+              # (her cloth's new number, and an unmarked map's, adds nothing on the skin, as its old one)
+              "UpperMetalness": metalness("component3", "upperMask", "upperDetail", "upperDetail", range(16)),
+              "CoatMetalness": metalness("component5", "lowerMask", "lowerDetail", "coatDetail", COAT_MATERIALS)}
     # where each edited role is bound: the lists' lines, and the mod's own that bind a file there
     EDIT_REGS = {edited: {**{(0, "list" + kind, c): regs for c, kind in LISTS for regs in [[reg for c2, kind2, reg, role in found["lines"] if (c2, kind2, role) == (c, kind, edited)]] if regs},
                           **{(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == edited]] if regs}} for edited in EDITS}

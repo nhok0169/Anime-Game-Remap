@@ -25,11 +25,12 @@
 namespace AGRemapCore {
 
     void GuidedScaleFilter::transform(TextureFile &texFile) {
-        if (guide.empty() || factors.empty()) {
+        if (guide.empty() || (factors.empty() && offsets.empty() && opaqueOffsets.empty())) {
             return;
         }
-        if (factors.size() != 256 || channel < 0 || channel > 3) {
-            throw std::invalid_argument("GuidedScaleFilter: 'factors' must hold 256 entries and 'channel' be 0 to 3");
+        const auto fits = [](const auto& table) { return table.empty() || table.size() == 256; };
+        if (!fits(factors) || !fits(offsets) || !fits(opaqueOffsets) || channel < 0 || channel > 3) {
+            throw std::invalid_argument("GuidedScaleFilter: 'factors', 'offsets' and 'opaqueOffsets' must hold 256 entries each and 'channel' be 0 to 3");
         }
 
         TextureFile guideTex(guide);
@@ -83,14 +84,18 @@ namespace AGRemapCore {
                     continue;
                 }
 
-                const std::array<double, 3>& factor = factors[values[g]];
-                if (factor[0] == 1.0 && factor[1] == 1.0 && factor[2] == 1.0 && !decode) {
-                    continue;
+                const std::uint8_t v = values[g];
+                const auto& added = px[i + 3] >= 128 && !opaqueOffsets.empty() ? opaqueOffsets : offsets;
+                if (!factors.empty() && (decode || factors[v] != std::array<double, 3>{1.0, 1.0, 1.0})) {
+                    const auto& table = tableOf(v);
+                    for (int k = 0; k < 3; ++k) {
+                        px[i + k] = table[k][px[i + k]];
+                    }
                 }
-
-                const auto& table = tableOf(values[g]);
-                for (int k = 0; k < 3; ++k) {
-                    px[i + k] = table[k][px[i + k]];
+                if (!added.empty()) {
+                    for (int k = 0; k < 4; ++k) {
+                        px[i + k] = static_cast<std::uint8_t>(std::floor(std::min(255.0, std::max(0.0, px[i + k] + added[v][k])) + 0.5));
+                    }
                 }
             }
         }

@@ -71,6 +71,41 @@
         </inbodydescription>
         <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="67" column="25" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="67" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_guided_scale_filter_1adc43941a57691b766eafe5675f74fa10" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::array&lt; double, 4 &gt; &gt;</type>
+        <definition>std::vector&lt;std::array&lt;double, 4&gt; &gt; AGRemapCore::GuidedScaleFilter::offsets</definition>
+        <argsstring></argsstring>
+        <name>offsets</name>
+        <qualifiedname>AGRemapCore::GuidedScaleFilter::offsets</qualifiedname>
+        <briefdescription>
+<para>The RGBA amount added after the factor, in 255ths, for each value of the guide&apos;s channel: 256 entries, or empty to add nothing. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><bold>Default</bold>: empty </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="72" column="25" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_guided_scale_filter_1a4014e6fad84628b201d7c5f18e30368d" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::array&lt; double, 4 &gt; &gt;</type>
+        <definition>std::vector&lt;std::array&lt;double, 4&gt; &gt; AGRemapCore::GuidedScaleFilter::opaqueOffsets</definition>
+        <argsstring></argsstring>
+        <name>opaqueOffsets</name>
+        <qualifiedname>AGRemapCore::GuidedScaleFilter::opaqueOffsets</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The amounts of a texel whose own alpha is 128 or more, in place of #offsets: 256 entries, or empty for #offsets on
+every texel. For a guide whose value names two materials and a texture whose alpha says which of them a texel
+is. **Default**: empty
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="82" column="25" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="82" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_guided_scale_filter_1abcc42cd06c66f1eaf8710f31a6b1df81" prot="public" static="no" mutable="no">
         <type>bool</type>
         <definition>bool AGRemapCore::GuidedScaleFilter::linear</definition>
@@ -86,7 +121,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="72" column="18" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="72" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="87" column="18" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="87" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -139,7 +174,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="74" column="18" bodyfile="src/model/strategies/texEditors/texFilters/GuidedScaleFilter.cpp" bodystart="27" bodyend="99"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="89" column="18" bodyfile="src/model/strategies/texEditors/texFilters/GuidedScaleFilter.cpp" bodystart="27" bodyend="104"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_tex_filter_1a7380f6c35e0b7641018c1b8e9b82ed1f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -184,8 +219,8 @@ paints, a normal map&apos;s alpha which shading band it sits in :raw-html:`&lt;b
 
 With #linear the factor applies to the colour decoded from sRGB (2.2) when the texture is stored sRGB (one
 :cpp:func:`TextureFile::getGamma` is set for), and the result is encoded back. Results are rounded and clamped
-to 0-255. Alpha is untouched. A guide that is not there (#guide empty, or a file that does not open) leaves the
-texture as it is
+to 0-255. #offsets then adds to each channel of the stored value, alpha included. A guide that is not there (#guide
+empty, or a file that does not open) leaves the texture as it is
 </verbatim> </para>
     </detaileddescription>
     <inheritancegraph>
@@ -212,12 +247,14 @@ texture as it is
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="42" column="5" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="42" bodyend="75"/>
+    <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="42" column="5" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="42" bodyend="90"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a99268be530b6bf275e985c8a66cfcb0a" prot="public" virt="non-virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>channel</name></member>
       <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1aac2b416be0749c0fa2b45ed4a6fab1f9" prot="public" virt="non-virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>factors</name></member>
       <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1afb2894a2be88d0d741b903e4ac328423" prot="public" virt="non-virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>guide</name></member>
       <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1abcc42cd06c66f1eaf8710f31a6b1df81" prot="public" virt="non-virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>linear</name></member>
+      <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1adc43941a57691b766eafe5675f74fa10" prot="public" virt="non-virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>offsets</name></member>
+      <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a4014e6fad84628b201d7c5f18e30368d" prot="public" virt="non-virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>opaqueOffsets</name></member>
       <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a7380f6c35e0b7641018c1b8e9b82ed1f" prot="public" virt="non-virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>operator()</name></member>
       <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a038a922c3c469224160b019697951a7d" prot="public" virt="non-virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>read</name></member>
       <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a7e8430fd635ba7ff78f28db016c4decb" prot="public" virt="virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>setGuide</name></member>

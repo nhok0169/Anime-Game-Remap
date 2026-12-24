@@ -31,6 +31,16 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getMaterial
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerDetail.material.metal"}, "2"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "coatDetail.material.cloth"}, "1"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "coatDetail.material.plain"}, "15"},
+        // what each body shader adds to the metalness its mask holds, by material, in 255ths (a material with no row: nothing;
+        // the skin's coat shader adds nothing to any)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.metalness.2"}, "-51"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.metalness.3"}, "77"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.metalness.4"}, "26"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component3", "upperDetail.metalness.4"}, "77"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerDetail.metalness.1"}, "13"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerDetail.metalness.2"}, "179"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerDetail.metalness.3"}, "-128"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerDetail.metalness.4"}, "153"},
         // her accessories, and the skin's boots and gloves, where they go
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "propsDetail.material.gold"}, "2"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "propsDetail.material.silver"}, "3"},

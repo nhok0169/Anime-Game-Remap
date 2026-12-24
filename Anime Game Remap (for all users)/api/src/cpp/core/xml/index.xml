@@ -3049,6 +3049,8 @@
     <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a99268be530b6bf275e985c8a66cfcb0a" kind="variable"><name>channel</name></member>
     <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a038a922c3c469224160b019697951a7d" kind="variable"><name>read</name></member>
     <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1aac2b416be0749c0fa2b45ed4a6fab1f9" kind="variable"><name>factors</name></member>
+    <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1adc43941a57691b766eafe5675f74fa10" kind="variable"><name>offsets</name></member>
+    <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a4014e6fad84628b201d7c5f18e30368d" kind="variable"><name>opaqueOffsets</name></member>
     <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1abcc42cd06c66f1eaf8710f31a6b1df81" kind="variable"><name>linear</name></member>
     <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a7e8430fd635ba7ff78f28db016c4decb" kind="function"><name>setGuide</name></member>
     <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a47006b831e6c538314a32e9debfc64a5" kind="function"><name>transform</name></member>
@@ -11426,6 +11428,8 @@
   <compound refid="_cool_glow_filter_8h" kind="file"><name>CoolGlowFilter.h</name>
   </compound>
   <compound refid="_gamma_filter_8h" kind="file"><name>GammaFilter.h</name>
+  </compound>
+  <compound refid="_guided_scale_filter_8h" kind="file"><name>GuidedScaleFilter.h</name>
   </compound>
   <compound refid="_hue_adjust_8h" kind="file"><name>HueAdjust.h</name>
   </compound>

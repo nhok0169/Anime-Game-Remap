@@ -609,12 +609,12 @@ Grading
        | Mornye has no part for, are drawn as a second section on the body slot. Mornye's own see-through accessories
        | take nothing and are hidden.
        |
-       | - Her body, her boots and gloves and her coat are drawn by her OWN game shaders, and the outlines of the
-       | first two by a copy of Mornye's that leaves the fur out. Their fur is made of loose cards those shaders cut into strands, where Mornye's draw the whole
+       | - Her body, her boots and gloves and her coat are drawn by her OWN game shaders, and the outlines of all
+       | three by a copy of Mornye's that leaves the fur out. Their fur is made of loose cards those shaders cut into strands, where Mornye's draw the whole
        | cards, and Mornye's coat shader shades her brown leather grey.
        |
        | - **Update risk:** four shaders ship with the fix (her body, her boots and gloves, her coat, and the outline
-       | of the first two). A game update that rewrites those shader families can miscolour those parts, or show the fur as flat
+       | of all three). A game update that rewrites those shader families can miscolour those parts, or show the fur as flat
        | cards, until the fix is updated.
    * - | **Neuvillette --> NeuvilletteMelusent**
      - | :greenBold:`4.5`

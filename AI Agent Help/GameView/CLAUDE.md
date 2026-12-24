@@ -487,6 +487,9 @@ driving it:
   number keys for CharlotteHurlock4) and the master PERSISTS the variable: press it until you are back
   where you started. A parked master's persisted value is dropped from `d3dx_user.ini` at the next
   save (the reload says so in a NOTICE) -- restoring the folder brings the mod back, not the variant.
+  **Putting the file back takes TWO reloads (2026-12-24):** F10 first saves the values 3DMigoto holds in memory over the file, so a
+  backup copied in before a single F10 is lost, and with it every toggle of the parked mods. Load the folders, F10, copy the backup
+  in, F10 again, then compare the file with the backup.
 
 ### Five more things the shop and the character screen do (2026-10-07)
 

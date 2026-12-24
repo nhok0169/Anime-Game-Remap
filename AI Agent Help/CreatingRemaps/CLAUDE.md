@@ -7958,6 +7958,12 @@ questioned that rule's ignoring of registers; kept, for the reason given under "
 Mornye12 uses; they do now. The reverse twin parked the game's bone data where the C++ does not (one drawn component). One finding was
 wrong, and came from a wrong sentence here: RabbitFX's `Cutoutmap` does not stand in for the skin's glow map either.
 
+**Epoch 10 (2026-12-24), two missing `DrawPasses` rows.** The skin's coat has the same outline pass as her body and boots and was the one
+part without the shader that cuts it by the vertex colour (`other.gameShader`). Mornye's see-through accessories have no outline of their
+own and got one from the skin's boots slot (`other.remapDraw = none` now). **For every part, compare what each pass of its slot DOES on both
+characters, not only whether a row exists.** Open: the line over a hidden slot says "the skin's own geometry" in both directions, in every
+WWMI pair; it is comment text, shared by about a dozen twins.
+
 **A REFERENCE COPY CAN BE THE ONE THAT IS WRONG (2026-12-24).** Mornye2's bracelet was gold on the "original" and silver on the
 remap. The mod ships two files for that texture, under two old hashes, and only the newer one is recoloured; the script that gave
 the original its current hash had taken the untouched one. The remap was right. Before calling a colour a remap fault, look at
@@ -7990,6 +7996,10 @@ over a shader's assembly and names each sample it replaces: only the first reads
 coat. On the skin's coat the `Cutoutmap` replaces the second reads of the sparkle and foil maps (`t2`, `t3`), her glow map neither.
 The lists then bind a mod's RabbitFX maps, and a copied shader still needs RabbitFX's GLOW (`GlowMap`, and `FXMap`'s cut-out), or
 it is lost: `wwmiShaderData.py --rabbitfx glow` writes it in (Mornye12 uses both; `--texcoord` is the UV's input register). A fix that makes one mod look right is not evidence for the rule behind it.
+
+**A DASHED OUTLINE IS ONE UNDER A PIXEL WIDE (2026-12-24).** Mornye12's legs have a broken dark line on Plush Dream. The vertex colour's
+green is the outline's width: 26 there, 54 to 150 on the mods whose line is whole. The two characters' outline vertex shaders compute
+the width alike, so nothing in the remap thins it.
 
 **PARTS MISSING ON THE ORIGINAL AND PRESENT ON THE REMAP CAN BE THE ORIGINAL'S FAULT (2026-12-24).** Mornye12's veil and halo and Mornye2's
 hair bow never show on Mornye. In Mornye12 every part that is missing is weighted mostly to bones OUTSIDE its component's window (the

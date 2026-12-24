@@ -1558,6 +1558,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "other"}, "469ae380b205a472"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "other.ps"}, "f1431f66daad6e60"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "other.tags"}, "3381.659"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "other.remapDraw"}, "none"},     // her see-through accessories have no outline; the skin's boots slot does
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "other2"}, "c6167a0cab8258a8,1281305c3240ca1f,b87a98b79c2c3745"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "other2.ps"}, "4902fb9e6136004f,11a633440b1a32b0,ba039a4e7d6f9c39"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "other2.tags"}, "3381.657,3381.661,3381.662"},
@@ -1615,6 +1616,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "other"}, "231efe666184aaac,886e95f4262399e7"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "other.ps"}, "bfa370f40f0996d7"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "other.tags"}, "3381.715,3381.618"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "other.gameShader"}, "MornyePlushOutline"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component6", "main"}, "946a2c58555c43fa"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component6", "main.ps"}, "a0a4bd7bf3ebbc86"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component6", "main.tags"}, "3381.653"},

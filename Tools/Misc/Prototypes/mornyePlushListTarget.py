@@ -8,7 +8,7 @@
 # Mornye's merged skeleton is past 256 bones too. The skin draws three opaque parts where Mornye draws two, so her boots and
 # gloves are a second section on Mornye's body slot; her stockings go through Mornye's see-through veil slot. Her body, her
 # boots and gloves and her coat are drawn with her own shaders (`<pass>.gameShader`): their fur is loose cards her shader cuts
-# into strands, their gold glows, and Mornye's coat shader shades the brown leather grey. The outline pass of the first two is
+# into strands, their gold glows, and Mornye's coat shader shades the brown leather grey. The outline pass of all three is
 # Mornye's own shader with the fur cards left out.
 #
 #   py -3 mornyePlushListTarget.py <mod folder> [--fromVersion X] [--version Y] [--download normal]

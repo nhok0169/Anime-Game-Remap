@@ -192,6 +192,16 @@ class GuidedScaleFilterTest(BaseUnitTest):
         with self.assertRaises(ValueError):
             FRB.GuidedScaleFilter.byMaterial(amounts[:3])
 
+    def test_byMaterial_withAnOpacityTexture_readsItsAlphaInstead(self):
+        guide = self.guide([(0x32, 0, 0, 255), (0x32, 0, 0, 255)])
+        opacity = os.path.join(self._folder.name, "opacity.dds")
+        texOf([(0, 0, 0, 255), (0, 0, 0, 0)], opacity).save(compress = False)
+        filter = FRB.GuidedScaleFilter.byMaterial([(0.0, 0.0, 0.0, float(material)) for material in range(16)])
+        filter.guide, filter.opacity = guide, opacity
+        tf = texOf([(10, 10, 10, 0), (10, 10, 10, 200)])
+        filter.transform(tf)
+        self.assertEqual(pixelsOf(tf), [(10, 10, 10, 3), (10, 10, 10, 202)])
+
     def test_offsetsOfAnotherLength_raise(self):
         with self.assertRaises(ValueError):
             FRB.GuidedScaleFilter(self.guide([(1, 0, 0, 255)]), 0, offsets = [(1.0, 0.0, 0.0, 0.0)]).transform(texOf([(1, 1, 1, 1)]))

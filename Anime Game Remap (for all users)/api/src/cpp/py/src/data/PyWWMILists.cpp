@@ -116,7 +116,9 @@ on texels of ``codeRole``'s code map carrying ``flag`` (``MaterialCodes``)
         .def_property_readonly("target", [](const L::FixerRun& run) { return const_cast<AGRC::ModType*>(run.target); }, py::return_value_policy::reference, ":class:`CppModType`: the target character")
         .def_property_readonly("fromVersion", [](const L::FixerRun& run) { return run.from; }, "Optional[:class:`Version`]: the game version the mod is read at")
         .def_property_readonly("toVersion", [](const L::FixerRun& run) { return run.to; }, "Optional[:class:`Version`]: the game version the fix is made for")
-        .def("besides", &L::FixerRun::besides, py::arg("component"), py::arg("role"), py::arg("other"), R"doc(
+        .def("besides", [](const L::FixerRun& run, const std::string& component, const std::string& role, const std::string& other) {
+                return py::cpp_function(run.besides(component, role, other), py::arg("file"));
+            }, py::arg("component"), py::arg("role"), py::arg("other"), R"doc(
 For an edit of role 'role' of component 'component' that reads another of its textures: what gives, for the file being edited,
 the file of role 'other' drawn beside it -- the mod's (its own or a linked .ini's) under the same condition, else her game texture
 the fix fetches; empty where neither is there. A file drawn beside several takes the first
@@ -125,6 +127,103 @@ Returns
 -------
 Callable[[:class:`str`], :class:`str`]
     The file beside a file
+        )doc")
+        .def("carryMetalness", [](const L::FixerRun& run, const std::string& component, const std::string& mask, const std::string& codes, const std::vector<std::uint8_t>& numbers) {
+                return py::cpp_function([filter = run.carryMetalness(component, mask, codes, numbers)](AGRC::TextureFile& texture) { filter(texture); }, py::arg("texture"));
+            }, py::arg("component"), py::arg("mask"), py::arg("codes"), py::arg("numbers"), R"doc(
+For an edit of a mask whose green is metalness: what gives each texel the metalness the source's shader adds to it for its material
+(``<codes>.metalness.<material>`` in ``MaterialCodes``; no row: nothing), less what the target's shader adds for the material's new number
+
+Parameters
+----------
+component: :class:`str`
+    The source's component
+
+mask: :class:`str`
+    The mask's role
+
+codes: :class:`str`
+    The role of the code map drawn beside it
+
+numbers: List[:class:`int`]
+    The target's number of each of the 16 materials
+
+Raises
+------
+:class:`ValueError`
+    If the main pass's list of 'component' binds no 'codes'
+
+Returns
+-------
+Callable[[:class:`CppTextureFile`], None]
+    The filter
+        )doc")
+        .def("carryRoughness", [](const L::FixerRun& run, const std::string& component, const std::string& normal, const std::string& mask, const std::string& codes,
+                                  const std::vector<std::uint8_t>& numbers) {
+                return py::cpp_function([filter = run.carryRoughness(component, normal, mask, codes, numbers)](AGRC::TextureFile& texture) { filter(texture); }, py::arg("texture"));
+            }, py::arg("component"), py::arg("normal"), py::arg("mask"), py::arg("codes"), py::arg("numbers"), R"doc(
+For an edit of a normal map whose alpha is roughness: what gives each texel the roughness the source's shader adds to it for its material
+(``<codes>.roughness.<material>`` in ``MaterialCodes``; no row: nothing), less what the target's shader adds for the material's new number
+
+Parameters
+----------
+component: :class:`str`
+    The source's component
+
+normal: :class:`str`
+    The normal map's role
+
+mask: :class:`str`
+    The role of the mask drawn beside it, whose alpha says which of the code map's two materials a texel is
+
+codes: :class:`str`
+    The role of the code map drawn beside it
+
+numbers: List[:class:`int`]
+    The target's number of each of the 16 materials
+
+Raises
+------
+:class:`ValueError`
+    If the main pass's list of 'component' binds no 'codes'
+
+Returns
+-------
+Callable[[:class:`CppTextureFile`], None]
+    The filter
+        )doc")
+        .def("carryShade", [](const L::FixerRun& run, const std::string& component, const std::string& codes, long long material, long long number) {
+                return py::cpp_function([filter = run.carryShade(component, codes, material, number)](AGRC::TextureFile& texture) { filter(texture); }, py::arg("texture"));
+            }, py::arg("component"), py::arg("codes"), py::arg("material"), py::arg("number"), R"doc(
+For an edit of the shade ramp drawn beside a code map: what makes the target's shader shade a material as the source's does
+
+A body shader shades cloth by a colour of its own (``<codes>.shade`` in ``MaterialColours``) mixed with one of the ramp's five rows:
+``<codes>.ramp.<material>`` in ``MaterialCodes`` is the row, ``<codes>.ramp.<material>.percent`` how much of it. The row the target's
+shader reads for 'number' becomes the one that mixes to the source's shade, as near as a colour can: 0 to 255
+
+Parameters
+----------
+component: :class:`str`
+    The source's component
+
+codes: :class:`str`
+    The role of the code map drawn beside the ramp
+
+material: :class:`int`
+    The source's material
+
+number: :class:`int`
+    The target's number of it
+
+Raises
+------
+:class:`ValueError`
+    If the main pass's list of 'component' binds no 'codes'
+
+Returns
+-------
+Callable[[:class:`CppTextureFile`], None]
+    The filter
         )doc");
 
     py::class_<L::TexEdit>(list, "TexEdit", R"doc(
@@ -133,13 +232,20 @@ An edit of one of her textures, wherever a list or a line of the mod's binds it
 Parameters
 ----------
 name: :class:`str`
-    The edit's name, in its resource and its file: a file two roles share is edited once for each
+    The edit's name, in its resource and its file: a file two edits share is edited once for each
 
 filter: Callable[[:class:`WWMIList.FixerRun`], Callable[[:class:`CppTextureFile`], None]]
     Builds the edit's filter from the run's tables
+
+component: :class:`str`
+    The one component whose binding of the role it edits; empty: every one
+
+    **Default**: ``""``
     )doc")
-        .def(py::init([](std::string name, const py::object& filter) { return L::TexEdit{std::move(name), filterBuilder(filter)}; }), py::arg("name"), py::arg("filter"))
+        .def(py::init([](std::string name, const py::object& filter, std::string component) { return L::TexEdit{std::move(name), filterBuilder(filter), std::move(component)}; }),
+             py::arg("name"), py::arg("filter"), py::arg("component") = "")
         .def_readwrite("name", &L::TexEdit::name, ":class:`str`: the edit's name")
+        .def_readwrite("component", &L::TexEdit::component, ":class:`str`: the one component whose binding of the role it edits; empty: every one")
         .def_property("filter", [](const L::TexEdit& edit) {
                 return py::cpp_function([build = edit.filter](const L::FixerRun& run) {
                     return py::cpp_function([filter = build(run)](AGRC::TextureFile& texture) { filter(texture); });

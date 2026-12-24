@@ -51,7 +51,7 @@ MAIN = {"component0": [(role, role) for role in ("bangsMask", "bangsDiffuse", "b
                        ("matcap", "matcap"), ("NoGlow", "coatGlow"), ("ramp", "ramp")],
         "component6": [(role, role) for role in ("eyeIris", "eyeMask", "eyeDiffuse")],
         "component7": [("propsNormal", "lowerNormal"), ("propsMask", "lowerMask"), ("propsDetail", "lowerDetail"), ("propsDiffuse", "lowerDiffuse"),
-                       ("matcap", "matcap"), ("ramp", "ramp")]}
+                       ("matcap", "matcap")]}     # the boots' own shade ramp stays
 
 # ...and its lists for the skin's other passes of the slot: the outline pass (other; the eyes' is their highlight), her face's
 # shadow pass (other2); the see-through slot's velocity pass (other) and its depth and light passes (other2)
@@ -72,13 +72,16 @@ CREATED = {"NoSnow": (16, 16, "component6", "stockingSnow.none"), "NoGlow": (16,
 # a role the mod has no texture for is her game texture, downloaded -- but these, the same textures on both skins
 GAME_LEFT = ["bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"]
 
-# the texture edits: her role -> the edit's name, which its file carries (one file of a mod can play two roles that are edited
-# differently). Her face mask is packed the skin's way; her upper body's code map is numbered the skin's way (her cloth is the skin's
-# fur), and so is her coat's (her plain cloth is the skin's leather) and her accessories'; the metalness her body shaders add by material goes into her masks; her diffuses' alpha is capped, since past her normal band it
+# the texture edits: (her role, the edit's name, which its file carries -- one file of a mod can play two roles that are edited
+# differently --, the one component whose binding it edits, or ""). Her face mask is packed the skin's way; her upper body's code map is numbered the skin's way (her cloth is the skin's
+# fur), and so is her coat's (her plain cloth is the skin's leather) and her accessories'; the metalness and roughness her body shaders add by material go into her
+# masks and normal maps, and the glow her coat's adds into its diffuse; the row of her shade ramp the skin's shaders read is made what shades cloth as hers do; her diffuses' alpha is capped, since past her normal band it
 # glows on the skin, where Mornye's own shaders glow only where her glow map says so -- but not on its coat, and her veil's alpha means the same on
 # both
-EDITS = {"faceMask": "FaceMaskRepack", "upperDetail": "MaterialCodes", "lowerDetail": "CoatCodes", "propsDetail": "PropsCodes", "upperMask": "UpperMetalness", "lowerMask": "CoatMetalness",
-         "upperDiffuse": "AlphaClamp", "propsDiffuse": "AlphaClamp"}
+EDITS = [("faceMask", "FaceMaskRepack", ""), ("upperDetail", "MaterialCodes", ""), ("lowerDetail", "CoatCodes", ""), ("propsDetail", "PropsCodes", ""),
+         ("upperMask", "UpperMetalness", ""), ("lowerMask", "CoatMetalness", ""), ("lowerDiffuse", "CoatGlow", ""),
+         ("upperNormal", "UpperRoughness", ""), ("lowerNormal", "CoatRoughness", ""),
+         ("upperDiffuse", "AlphaClamp", ""), ("propsDiffuse", "AlphaClamp", ""), ("ramp", "UpperRamp", "component3"), ("ramp", "CoatRamp", "component5")]
 ALPHA_MAX = 111     # the top of the band both characters' body diffuses fill -- NO TABLE YET
 
 # the influences a vertex the skin's draws read (both write 8) -- NO TABLE YET; the blend remap's stride is two bytes each
@@ -366,7 +369,7 @@ def makeFixer(parser, toModName, modTypeId):
     # the graphs the remap writes into every file, and those a game texture may be bound in
     FIX_GRAPHS = [(0, "", "fixSections"), (0, "", "skeleton"), (0, "", "blendRemap"), *FILE_GRAPHS, *[(0, "list" + kind, c) for c, kind in LISTS],
                   *[(0, "download", role) for role in HASH], *[(0, "created", role) for role in CREATED], *dict.fromkeys((0, "ref", role) for _, role in ROLES),
-                  *[(0, "", "texEdit" + role) for role in EDITS], (0, "", "shapeKeyFiles")]
+                  *[(0, "", "texEdit" + role + component) for role, _, component in EDITS], (0, "", "shapeKeyFiles")]
     BOUND_GRAPHS = [*[(0, "list" + kind, c) for c, kind in LISTS], *[(0, "", c) for c in SLOTS]]
     UNDO = W.removedLines()
 
@@ -389,21 +392,21 @@ def makeFixer(parser, toModName, modTypeId):
     FACE_MASK = FRB.ChannelMapFilter(data = True)
     for channel, (skin, other) in enumerate(zip(SKIN.getTuple(), OTHER_SKIN.getTuple())):
         FACE_MASK.setChannel(channel, MARKS, [round(other + (skin - other) * red / 255) for red in range(256)])
-    # her upper body's code map: a cloth texel is the skin's cloth, and so is every texel of a map with no material but skin:
-    # its author marked nothing, and the skin's shader warms cloth of its skin code. Any other map keeps
-    # its skin: as cloth, skin shines where the mod's normal map is smooth. Every other material keeps its number: one neither
-    # character has gets no highlight from either shader, so it stays matte
-    BARE, CLOTH = (S.getMaterialCode("component3", "upperDetail.material" + part, FROM, required = True) for part in (".skin", ".cloth"))
-    TARGET_CLOTH = T.getMaterialCode("component3", "upperDetail.material.cloth", TO, required = True)
-    UPPER_MATERIALS = [TARGET_CLOTH if material == CLOTH else material for material in range(16)]
+    # her upper body's code map: her skin keeps its number; every other material is the skin's plain cloth, whose shade the ramp's edit
+    # makes hers. A map with no material but skin is all cloth: its author marked nothing, and the skin's shader warms cloth of its
+    # skin code
+    BARE = S.getMaterialCode("component3", "upperDetail.material.skin", FROM, required = True)
+    CLOTH = T.getMaterialCode("component3", "upperDetail.material.cloth", TO, required = True)
+    UPPER_MATERIALS = [material if material == BARE else CLOTH for material in range(16)]
     MARKED = FRB.ChannelMapFilter.codeMap(UPPER_MATERIALS)
-    UNMARKED = FRB.ChannelMapFilter.codeMap([TARGET_CLOTH] * 16)
-    CODES = lambda tex: (UNMARKED if all(code == BARE for code in set(tex.shaderChannel(0))) else MARKED).transform(tex)
-    # her coat's: her cloths, every number below her metal, reflect the matcap's rainbow, where the skin's coat reflects the matcap's
-    # grey for each number it has: they take one it has not. Every other number stays
+    ALL_CLOTH = [CLOTH] * 16
+    UNMARKED = FRB.ChannelMapFilter.codeMap(ALL_CLOTH)
+    isUnmarked = lambda tex: all(code == BARE for code in set(tex.shaderChannel(0)))
+    CODES = lambda tex: (UNMARKED if isUnmarked(tex) else MARKED).transform(tex)
+    # her coat's: her cloths, every number below her metal, are the skin's (its 0 is leather). Every other number stays
     COAT_METAL = S.getMaterialCode("component5", "lowerDetail.material.metal", FROM, required = True)
-    COAT_PLAIN = T.getMaterialCode("component5", "coatDetail.material.plain", TO, required = True)
-    COAT_MATERIALS = [COAT_PLAIN if material < COAT_METAL else material for material in range(16)]
+    COAT_CLOTH = T.getMaterialCode("component5", "coatDetail.material.cloth", TO, required = True)
+    COAT_MATERIALS = [COAT_CLOTH if material < COAT_METAL else material for material in range(16)]
     COAT_CODES = FRB.ChannelMapFilter.codeMap(COAT_MATERIALS)
 
     def besides(component, role, other):
@@ -426,31 +429,84 @@ def makeFixer(parser, toModName, modTypeId):
             files.setdefault(fileKey(gameFile(role)), beside(None))
         return lambda file: files.get(fileKey(file), "")
 
-    def metalness(component, mask, codes, slot, onTarget, renumber):
-        """a mask's metalness (green): each texel gets what her shader adds to it for its material, less what the target's adds for
-        the material's new number"""
-        filter = FRB.GuidedScaleFilter.byMaterial([(0, (S.getMaterialCode(component, f"{codes}.metalness.{material}", FROM) or 0)
-                                                    - (T.getMaterialCode(slot, f"{onTarget}.metalness.{renumber[material]}", TO) or 0), 0, 0) for material in range(16)])
-        codesOf = besides(component, mask, codes)
+    def carried(component, role, codes, renumber, what, channel, mask = ""):
+        """an amount a body shader adds to a texture's channel by the material the code map drawn beside it names (metalness: a mask's
+        green, roughness: a normal map's alpha): each texel gets what her shader adds for its material, less what the target's adds
+        for the material's new number. 'mask': whose alpha says which of the code map's two materials a texel is, where not its own"""
+        slot, onTarget = next(onDraw for c, kind, onDraw, role in LINES if (c, kind, role) == (component, "", codes))
+        amounts = [(S.getMaterialCode(component, f"{codes}.{what}.{material}", FROM) or 0) - (T.getMaterialCode(slot, f"{onTarget}.{what}.{renumber[material]}", TO) or 0)
+                   for material in range(16)]
+        filter = FRB.GuidedScaleFilter.byMaterial([[amount if k == channel else 0 for k in range(4)] for amount in amounts])
+        codesOf, maskOf = besides(component, role, codes), besides(component, role, mask) if mask else lambda file: ""
 
         def edit(tex):
-            filter.guide = codesOf(tex.src)
+            filter.guide, filter.opacity = codesOf(tex.src), maskOf(tex.src)
             filter.transform(tex)
         return edit
+
+    def shade(component, codes, material, number):
+        """the shade ramp drawn beside a code map: a body shader shades cloth by a colour of its own mixed with one of the ramp's five
+        rows, and the row the skin's reads for 'number' becomes the one that mixes to the shade her own shader gives 'material'"""
+        slot, onTarget = next(onDraw for c, kind, onDraw, role in LINES if (c, kind, role) == (component, "", codes))
+
+        def ofShader(mod, component, codes, number, version):
+            row, percent = (mod.getMaterialCode(component, f"{codes}.ramp.{number}{part}", version, required = True) for part in ("", ".percent"))
+            return [v / 255 for v in mod.getMaterialColour(component, codes + ".shade", version, required = True).getTuple()[:3]], row, percent / 100
+        (tint, row, share), (onTint, onRow, onShare) = ofShader(S, component, codes, material, FROM), ofShader(T, slot, onTarget, number, TO)
+
+        def edit(tex):
+            w, h, px, power = tex.width, tex.height, bytearray(tex.getPixels()), 2.2 if tex.gamma is not None else 1
+            middle = (2 * row + 1) * h // 10
+            line = bytearray(px[middle * w * 4:(middle + 1) * w * 4])
+            for i, v in enumerate(line):
+                if i % 4 != 3:
+                    mixed = (1 - share) * tint[i % 4] + share * (v / 255) ** power
+                    needed = min(1, max(0, (mixed - (1 - onShare) * onTint[i % 4]) / onShare))
+                    line[i] = int(needed ** (1 / power) * 255 + 0.5)
+            for y in range(onRow * h // 5, (onRow + 1) * h // 5):
+                colours = bytearray(line)
+                colours[3::4] = px[y * w * 4 + 3:(y + 1) * w * 4:4]
+                px[y * w * 4:(y + 1) * w * 4] = colours
+            tex.setPixels(bytes(px), w, h)
+        return edit
+    OWN_CLOTH, OWN_COAT_CLOTH = (S.getMaterialCode(c, codes + ".material.cloth", FROM, required = True) for c, codes in (("component3", "upperDetail"), ("component5", "lowerDetail")))
     # her accessories', on the skin's boots: her gold and silver are its metal, a number past her last material is kept (matte on
     # both, as on her coat), whatever else is its cloth
     PROPS_LAST, *PROPS_METALS = (S.getMaterialCode("component7", "propsDetail.material" + part, FROM, required = True) for part in (".last", ".gold", ".silver"))
     BOOT_CLOTH, BOOT_METAL = (T.getMaterialCode("component4", "lowerDetail.material" + part, TO, required = True) for part in (".cloth", ".metal"))
     PROPS_CODES = FRB.ChannelMapFilter.codeMap([BOOT_METAL if material in PROPS_METALS else material if material > PROPS_LAST else BOOT_CLOTH for material in range(16)])
+    # her coat's shader adds a violet glow where its diffuse's alpha is near full, which the skin's does not: it goes into the colour
+    GLOW = S.getMaterialColour("component5", "lowerDiffuse.glow", FROM, required = True).getTuple()[:3]
+    GLOW_FROM, GLOW_PERCENT = (S.getMaterialCode("component5", "lowerDiffuse.glow" + part, FROM, required = True) for part in (".from", ".percent"))
+    COAT_GLOW = FRB.GuidedScaleFilter()
+    COAT_GLOW.channel, COAT_GLOW.linear = 3, True
+    COAT_GLOW.factors = [[1 + GLOW_PERCENT / 100 / 255 * max(0, (alpha - GLOW_FROM) / (255 - GLOW_FROM)) * v for v in GLOW] for alpha in range(256)]
+
+    def coatGlow(tex):
+        COAT_GLOW.guide = tex.src
+        COAT_GLOW.transform(tex)
     ALPHA = FRB.ChannelMapFilter()
     ALPHA.setChannel(3, 3, [min(v, ALPHA_MAX) for v in range(256)])
+    # her body shaders make cloth matte by material where the skin's do not, and an unmarked map's cloth too
+    ROUGH, ROUGH_UNMARKED = (carried("component3", "upperNormal", "upperDetail", numbers, "roughness", 3, "upperMask") for numbers in (UPPER_MATERIALS, ALL_CLOTH))
+    upperCodesOf = besides("component3", "upperNormal", "upperDetail")
+
+    def upperRoughness(tex):
+        codes = FRB.TextureFile(upperCodesOf(tex.src))
+        codes.open()
+        (ROUGH_UNMARKED if codes.hasImage() and isUnmarked(codes) else ROUGH)(tex)
     FILTER = {"FaceMaskRepack": FACE_MASK, "MaterialCodes": CODES, "CoatCodes": COAT_CODES, "PropsCodes": PROPS_CODES, "AlphaClamp": ALPHA,
-              "UpperMetalness": metalness("component3", "upperMask", "upperDetail", "component3", "upperDetail", UPPER_MATERIALS),
-              "CoatMetalness": metalness("component5", "lowerMask", "lowerDetail", "component5", "coatDetail", COAT_MATERIALS)}
+              "UpperMetalness": carried("component3", "upperMask", "upperDetail", UPPER_MATERIALS, "metalness", 1),
+              "CoatMetalness": carried("component5", "lowerMask", "lowerDetail", COAT_MATERIALS, "metalness", 1), "CoatGlow": coatGlow,
+              "UpperRoughness": upperRoughness, "CoatRoughness": carried("component5", "lowerNormal", "lowerDetail", COAT_MATERIALS, "roughness", 3, "lowerMask"),
+              "UpperRamp": shade("component3", "upperDetail", OWN_CLOTH, CLOTH), "CoatRamp": shade("component5", "lowerDetail", OWN_COAT_CLOTH, COAT_CLOTH)}
     # where each edited role is bound: the lists' lines, and the mod's own that bind a file there
-    EDIT_REGS = {edited: {**{(0, "list" + kind, c): regs for c, kind in LISTS for regs in [[reg for c2, kind2, reg, role in found["lines"] if (c2, kind2, role) == (c, kind, edited)]] if regs},
-                          **{(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == edited]] if regs}} for edited in EDITS}
-    OWN_EDITED = {(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] in EDITS]] if regs}
+    EDIT_REGS = {edit: {**{(0, "list" + kind, c): regs for c, kind in LISTS if c == (edit[2] or c)
+                           for regs in [[reg for c2, kind2, reg, role in found["lines"] if (c2, kind2, role) == (c, kind, edit[0])]] if regs},
+                        **{(0, "", c): regs for c in SLOTS if c == (edit[2] or c)
+                           for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == edit[0]]] if regs}} for edit in EDITS}
+    EDITED = {role for role, *_ in EDITS}
+    OWN_EDITED = {(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] in EDITED]] if regs}
     # her shape keys are reordered where the mod's buffers are ones the order applies to; else its own stay
     KEY_ORDER = S.getShapeKeyRemap(TARGET, FROM, TO, required = True)
     KEY_FILES = FRB.WWMIShapeKeys.Files(*[iniFile.resourcePath(K.Resource + n + "Buffer") or "" for n in ("ShapeKeyOffset", "ShapeKeyVertexId", "ShapeKeyVertexOffset")])
@@ -563,9 +619,9 @@ def makeFixer(parser, toModName, modTypeId):
                                                                                for reg in regs})]
                                                    for graph, regs in OWN_EDITED.items()}])),
         *[named("texEdits", FRB.ResRegCollect(regs,
-            {"texEdit": FRB.TexReplace((0, "", "texEdit" + edited), FRB.TexEditor(filters = [FILTER[EDITS[edited]]]), resSubType = EDITS[edited], modObj = EDITS[edited])},
+            {"texEdit": FRB.TexReplace((0, "", "texEdit" + role + component), FRB.TexEditor(filters = [FILTER[name]]), resSubType = name, modObj = name)},
             resPredicates = {graph: SKIPS if graph[1] else lambda reg, value, d: namesFile(value) for graph in regs}))
-          for edited, regs in EDIT_REGS.items() if regs],
+          for (role, name, component), regs in EDIT_REGS.items() if regs],
         named("shapeKeys", FRB.GraphGroupEdit([{("", "shapekeyOffsets"): [FRB.RegNewVals({reg: K.Resource + N.getRemapFixName(name + "Buffer", TARGET)
                                                                                          for name, *_, reg in SHAPE_KEYS})]}], onlyWhen = "shapeKeysReordered")),
         named("shapeKeys", FRB.ResRegCollect({(0, "", "shapekeyOffsets"): [reg for *_, reg in SHAPE_KEYS]},

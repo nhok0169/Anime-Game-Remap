@@ -244,14 +244,20 @@ offsets: List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`floa
     **Default**: empty
 
 opaqueOffsets: List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]
-    The amounts of a texel whose own alpha is 128 or more, in place of 'offsets': 256 entries, or empty for 'offsets' on every texel.
+    The amounts of a texel whose alpha ('opacity's) is 128 or more, in place of 'offsets': 256 entries, or empty for 'offsets' on every texel.
     For a guide whose value names two materials and a texture whose alpha says which of them a texel is :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: empty
+
+opacity: :class:`str`
+    The file of the texture whose alpha chooses between 'offsets' and 'opaqueOffsets', at the same UV. Empty, or a file that does
+    not open: the edited texture's own :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
     )doc")
         .def(py::init([](std::string guide, int channel, std::vector<std::array<double, 3>> factors,
                          AGRC::ChannelMapFilter::Read read, bool linear, std::vector<std::array<double, 4>> offsets,
-                         std::vector<std::array<double, 4>> opaqueOffsets) {
+                         std::vector<std::array<double, 4>> opaqueOffsets, std::string opacity) {
             AGRC::GuidedScaleFilter filter;
             filter.guide = std::move(guide);
             filter.channel = channel;
@@ -260,13 +266,15 @@ opaqueOffsets: List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class
             filter.linear = linear;
             filter.offsets = std::move(offsets);
             filter.opaqueOffsets = std::move(opaqueOffsets);
+            filter.opacity = std::move(opacity);
             return filter;
         }), py::arg("guide") = "", py::arg("channel") = 0, py::arg("factors") = std::vector<std::array<double, 3>>{},
             py::arg("read") = AGRC::ChannelMapFilter::Read::Raw, py::arg("linear") = false,
-            py::arg("offsets") = std::vector<std::array<double, 4>>{}, py::arg("opaqueOffsets") = std::vector<std::array<double, 4>>{})
+            py::arg("offsets") = std::vector<std::array<double, 4>>{}, py::arg("opaqueOffsets") = std::vector<std::array<double, 4>>{},
+            py::arg("opacity") = "")
         .def_static("byMaterial", &AGRC::GuidedScaleFilter::byMaterial, py::arg("amounts"), py::doc(R"doc(
 A filter whose guide is a WuWa material code map (:meth:`ChannelMapFilter.codeMap`): each texel gets the amount of its
-material, the map's second one where the texel's own alpha says so and the map has one
+material, the map's second one where the texel's alpha (:attr:`opacity`'s) says so and the map has one
 
 Parameters
 ----------
@@ -290,7 +298,9 @@ Returns
         .def_readwrite("offsets", &AGRC::GuidedScaleFilter::offsets,
             py::doc("List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]: The RGBA amount added after the factor, in 255ths, for each value of the guide's channel: 256 entries, or empty to add nothing"))
         .def_readwrite("opaqueOffsets", &AGRC::GuidedScaleFilter::opaqueOffsets,
-            py::doc("List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]: The amounts of a texel whose own alpha is 128 or more, in place of :attr:`offsets`: 256 entries, or empty for :attr:`offsets` on every texel"))
+            py::doc("List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]: The amounts of a texel whose alpha (:attr:`opacity`'s) is 128 or more, in place of :attr:`offsets`: 256 entries, or empty for :attr:`offsets` on every texel"))
+        .def_readwrite("opacity", &AGRC::GuidedScaleFilter::opacity,
+            py::doc(":class:`str`: The file of the texture whose alpha chooses between :attr:`offsets` and :attr:`opaqueOffsets`; empty: the edited texture's own"))
         .def("transform", [](AGRC::GuidedScaleFilter &self, py::object texFileObj) {
             AGRC::TextureFile &texFile = syncTextureFileFromImg(texFileObj);
             self.transform(texFile);

@@ -66,6 +66,20 @@ namespace AGRemapCore {
             values = guideTex.shaderChannel(static_cast<std::size_t>(channel), read == ChannelMapFilter::Read::ShaderCode);
         }
 
+        // where a texel's alpha is another texture's: that one's
+        std::vector<std::uint8_t> alphas;
+        int aw = 0, ah = 0;
+        if (!opacity.empty() && !opaqueOffsets.empty()) {
+            TextureFile opacityTex(opacity);
+            opacityTex.open();
+            if (opacityTex.hasImage()) {
+                alphas = opacityTex.shaderChannel(3);
+                aw = opacityTex.getWidth();
+                ah = opacityTex.getHeight();
+            }
+        }
+        const auto nearest = [](int at, int size, int other) { return std::min(other - 1, static_cast<int>((static_cast<long long>(at) * other) / size)); };
+
         // per guide value, each channel's 256 results -- built the first time that value is met
         const bool decode = linear && texFile.getGamma().has_value();
         std::vector<std::optional<std::array<std::array<std::uint8_t, 256>, 3>>> tables(256);
@@ -91,17 +105,18 @@ namespace AGRemapCore {
         const int gh = guideTex.getHeight();
         std::vector<std::uint8_t> px = texFile.getPixels();
         for (int y = 0; y < h; ++y) {
-            const int gy = std::min(gh - 1, static_cast<int>((static_cast<long long>(y) * gh) / h));
+            const int gy = nearest(y, h, gh);
             for (int x = 0; x < w; ++x) {
                 const std::size_t i = (static_cast<std::size_t>(y) * w + x) * 4;
-                const int gx = std::min(gw - 1, static_cast<int>((static_cast<long long>(x) * gw) / w));
+                const int gx = nearest(x, w, gw);
                 const std::size_t g = static_cast<std::size_t>(gy) * gw + gx;
                 if (i + 3 >= px.size() || g >= values.size()) {
                     continue;
                 }
 
                 const std::uint8_t v = values[g];
-                const auto& added = px[i + 3] >= 128 && !opaqueOffsets.empty() ? opaqueOffsets : offsets;
+                const std::uint8_t alpha = alphas.empty() ? px[i + 3] : alphas[static_cast<std::size_t>(nearest(y, h, ah)) * aw + nearest(x, w, aw)];
+                const auto& added = alpha >= 128 && !opaqueOffsets.empty() ? opaqueOffsets : offsets;
                 if (!factors.empty() && (decode || factors[v] != std::array<double, 3>{1.0, 1.0, 1.0})) {
                     const auto& table = tableOf(v);
                     for (int k = 0; k < 3; ++k) {

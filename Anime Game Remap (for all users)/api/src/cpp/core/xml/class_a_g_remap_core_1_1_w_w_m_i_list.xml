@@ -371,7 +371,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="144" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="144" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="145" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="145" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -396,7 +396,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="332" column="34" bodyfile="src/data/IniFixData/WWMIList.cpp" bodystart="177" bodyend="183"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="379" column="34" bodyfile="src/data/IniFixData/WWMIList.cpp" bodystart="181" bodyend="187"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a16a8f9f568c8ee3f7cf7964b21b04b2d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -420,7 +420,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="337" column="45" bodyfile="src/data/IniFixData/WWMIList.cpp" bodystart="303" bodyend="969"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="384" column="45" bodyfile="src/data/IniFixData/WWMIList.cpp" bodystart="419" bodyend="1085"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_list_1abcb44eada94e26e3642b68b4fda1b663" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -444,7 +444,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="342" column="43" bodyfile="src/data/IniFixData/WWMIList.cpp" bodystart="972" bodyend="2254"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="389" column="43" bodyfile="src/data/IniFixData/WWMIList.cpp" bodystart="1088" bodyend="2371"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -458,7 +458,7 @@ switch in the shared list. Every hash, register, pass, shader and vertex group i
 tables at the run&apos;s versions. ``Tools/Misc/Prototypes/*ListTarget.py`` are the same lists in Python
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="54" column="5" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="54" bodyend="343"/>
+    <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="54" column="5" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="54" bodyend="390"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a5020e8f09e7e59834818225236d88332" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>Bindings</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aac96253f6aa46a1b30669518201ac59e" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>ByComponent</name></member>

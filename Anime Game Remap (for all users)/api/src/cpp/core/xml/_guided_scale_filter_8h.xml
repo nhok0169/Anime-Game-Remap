@@ -8,6 +8,8 @@
     <includes refid="_base_tex_filter_8h" local="yes">AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h</includes>
     <includes refid="_channel_map_filter_8h" local="yes">AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h</includes>
     <includedby refid="_mornye_list_8cpp" local="yes">src/data/IniFixData/Mornye/MornyeList.cpp</includedby>
+    <includedby refid="_mornye_plush_list_8cpp" local="yes">src/data/IniFixData/MornyePlush/MornyePlushList.cpp</includedby>
+    <includedby refid="_w_w_m_i_list_8cpp" local="yes">src/data/IniFixData/WWMIList.cpp</includedby>
     <includedby refid="_guided_scale_filter_8cpp" local="yes">src/model/strategies/texEditors/texFilters/GuidedScaleFilter.cpp</includedby>
     <incdepgraph>
       <node id="5">
@@ -63,12 +65,24 @@
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
       </node>
       <node id="2">
         <label>src/data/IniFixData/Mornye/MornyeList.cpp</label>
         <link refid="_mornye_list_8cpp"/>
       </node>
       <node id="3">
+        <label>src/data/IniFixData/MornyePlush/MornyePlushList.cpp</label>
+        <link refid="_mornye_plush_list_8cpp"/>
+      </node>
+      <node id="4">
+        <label>src/data/IniFixData/WWMIList.cpp</label>
+        <link refid="_w_w_m_i_list_8cpp"/>
+      </node>
+      <node id="5">
         <label>src/model/strategies/texEditors/texFilters/GuidedScaleFilter.cpp</label>
         <link refid="_guided_scale_filter_8cpp"/>
       </node>

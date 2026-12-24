@@ -1,7 +1,10 @@
 import os
+import re
 import sys
 import tempfile
 import unittest
+
+from PIL import Image
 
 from ..src.Config import Configs
 from ..src.constants.ConfigKeys import ConfigKeys
@@ -394,7 +397,8 @@ class PythonParityTest(unittest.TestCase):
 
     def test_wwmiListTable_textureEdits_readAndReplaced(self):
         table = FRB.MornyePlushList.table()
-        self.assertEqual([(role, edit.name) for role, edit in table.texEdits], [("faceMask", "FaceMaskRepack"), ("coatDetail", "CoatCodes"), ("coatMask", "CoatMetalness")])
+        self.assertEqual([(role, edit.name) for role, edit in table.texEdits], [("faceMask", "FaceMaskRepack"), ("coatDetail", "CoatCodes"), ("coatMask", "CoatMetalness"), ("coatNormal", "CoatRoughness"), ("coatDiffuse", "CoatWarmth"), ("ramp", "CoatRamp")])
+        self.assertEqual([edit.component for _, edit in table.texEdits], ["", "", "", "", "component5"])
         self.assertTrue(table.shapeKeysReordered)
 
         table.texEdits = [("faceMask", FRB.WWMIList.TexEdit("Blue", lambda run: lambda texture: None))]
@@ -402,6 +406,71 @@ class PythonParityTest(unittest.TestCase):
         self.assertIsInstance(FRB.WWMIList.fixer(table), FRB.CppIniFixFactory)
         with self.assertRaises(TypeError):
             FRB.WWMIList.TexEdit("Blue", 5)
+
+    def test_wwmiFixerRun_theFileDrawnBesideAMask_andItsMetalnessCarried(self):
+        # a mod with a mask per variant, and a code map for one of them alone: the other variant is drawn with her game's
+        mornye = FRB.ModTypes["Mornye"].value
+        folder = tempfile.mkdtemp(prefix = "AGRemapBeside")
+        inFolder = lambda name: os.path.normcase(os.path.abspath(os.path.join(folder, name)))
+        for name, colour in (("MaskA", (9, 100, 9, 0)), ("MaskB", (9, 100, 9, 0)), ("CodesA", (2, 2, 2, 255))):
+            image = Image.new("RGBA", (4, 4), colour)
+            image.putpixel((0, 0), (0, 0, 0, 0))
+            image.save(os.path.join(folder, name + ".dds"))
+        with open(os.path.join(folder, "Position.buf"), "wb") as file:
+            file.write(bytes(36))
+        hashOf = lambda role: mornye.hashes.get(["Mornye", role])
+        with open(os.path.join(folder, "mod.ini"), "w", encoding = "utf-8") as file:
+            file.write("[Constants]\nglobal $v = 0\n\n"
+                       "[TextureOverrideComponent5]\nhash = 691e4f5f\nmatch_first_index = 173493\nmatch_index_count = 77604\nhandling = skip\n"
+                       "CheckTextureOverride = ps-t1\nCheckTextureOverride = ps-t2\ndrawindexed = 3, 0, 0\n\n"
+                       "[ResourcePositionBuffer]\ntype = Buffer\nstride = 12\nfilename = Position.buf\n\n"
+                       f"[TextureOverrideMask]\nhash = {hashOf('lowerMask')}\nif $v == 0\n    this = ResourceMaskA\nelse\n    this = ResourceMaskB\nendif\n\n"
+                       f"[TextureOverrideCodes]\nhash = {hashOf('lowerDetail')}\nif $v == 0\n    this = ResourceCodesA\nendif\n\n"
+                       + "".join(f"[Resource{name}]\nfilename = {name}.dds\n\n" for name in ("MaskA", "MaskB", "CodesA")))
+        seen = {}
+        ramp = FRB.CppTextureFile(os.path.join(folder, "Ramp.dds"))      # one grey a row
+        ramp.setPixels(b"".join(bytes([50 * row, 50 * row, 50 * row, row]) for row in range(5)), 1, 5)
+
+        def edit(run):
+            fileOf = run.besides("component5", "lowerMask", "lowerDetail")
+            for name in ("MaskA", "MaskB", "Other"):
+                seen[name] = os.path.normcase(fileOf(os.path.join(folder, name + ".dds")))
+            with self.assertRaises(ValueError):
+                run.carryMetalness("component5", "lowerMask", "noSuchMap", list(range(16)))
+            with self.assertRaises(ValueError):
+                run.carryRoughness("component5", "lowerNormal", "lowerMask", "noSuchMap", list(range(16)))
+            with self.assertRaises(ValueError):
+                run.carryShade("component5", "noSuchMap", 0, 1)
+            run.carryShade("component5", "lowerDetail", 0, 1)(ramp)
+            return run.carryMetalness("component5", "lowerMask", "lowerDetail", [15] * 16)
+
+        table = FRB.MornyeList.table()
+        table.texEdits = [("lowerMask", FRB.WWMIList.TexEdit("Metal", edit))]
+        FRB.CppStrategyOverrides.setFixer("Mornye", "MornyePlush", FRB.WWMIList.fixer(table))
+        try:
+            service = FRB.RemapService(path = folder, downloadMode = FRB.DownloadMode.Disabled, toModTypeIds = {FRB.ModTypeId.MornyePlush})
+            service.fix()
+        finally:
+            FRB.CppStrategyOverrides.clear()
+
+        self.assertEqual({k: str(v) for k, v in dict(service.stats.ini.skipped).items()}, {})
+        self.assertEqual(seen["MaskA"], inFolder("CodesA.dds"))
+        self.assertEqual(os.path.basename(seen["MaskB"]), "mornyelowerdetailremapdl.dds")
+        self.assertEqual(seen["Other"], "")
+        # her cloth's shade is 80% her shader's colour and 20% the ramp's row 1; the skin's shader mixes its own colour with row 2,
+        # half and half
+        plush = FRB.ModTypes["MornyePlush"].value
+        hers, its = (mod.getMaterialColour("component5", name + ".shade", None).getTuple()[:3] for mod, name in ((mornye, "lowerDetail"), (plush, "coatDetail")))
+        needed = [round(2 * (0.8 * a + 0.2 * 50) - b) for a, b in zip(hers, its)]
+        pixels = ramp.getPixels()
+        self.assertEqual([list(pixels[row * 4:row * 4 + 4]) for row in range(5)], [[0, 0, 0, 0], [50, 50, 50, 1], needed + [2], [150, 150, 150, 3], [200, 200, 200, 4]])
+        added = int(mornye.getMaterialCode("component5", "lowerDetail.metalness.2", None))
+        with open(os.path.join(folder, "mod.ini"), encoding = "utf-8") as file:
+            fixed = file.read()
+        section = fixed[fixed.index("[ResourceMaskAMornyePlushMetalRemapTex]"):]
+        with Image.open(os.path.join(folder, re.search(r"filename = (.*)", section)[1].strip())) as image:
+            green = image.convert("RGBA").getpixel((1, 1))[1]
+        self.assertEqual(green, min(255, 100 + int(mornye.getMaterialCode("component5", "lowerDetail.metalness.2", None))))
 
     def test_steps_aGraphVarApplyIsNamedAfterItsVariable_withListTakesOnlyBoundEdits(self):
         apply = FRB.GraphVarApply(["a"], lambda a: a, "b")

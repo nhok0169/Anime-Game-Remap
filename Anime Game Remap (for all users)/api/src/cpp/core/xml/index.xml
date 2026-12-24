@@ -1875,6 +1875,8 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a8cb4c5f3724a10c99a1b5656f9a52cec" kind="function"><name>found</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a2afdeb938b60601a76a3a055269fd404" kind="function"><name>afterSharedList</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1af10ee4b5383b295dec66de165f7b5ced" kind="function"><name>besides</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1aa47f6a83bc6969453f75363a04f6934f" kind="function"><name>carryMetalness</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ade3fd51a5e5852940fbd438394625f1d" kind="function"><name>carryShade</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ab33692f2c6a0c0a1964b77acd78f673e" kind="function"><name>named</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1aa6afddc0b938697a5ad57e4e4b18139b" kind="function"><name>keep</name></member>
   </compound>
@@ -5742,7 +5744,6 @@
   <compound refid="class_a_g_remap_core_1_1_mornye_list" kind="class"><name>AGRemapCore::MornyeList</name>
     <member refid="class_a_g_remap_core_1_1_mornye_list_1a7d3db3b77805aa91b24e93ddce92a1ed" kind="function"><name>table</name></member>
     <member refid="class_a_g_remap_core_1_1_mornye_list_1a47b6afa33f176d46cb391dfef2b2ec0d" kind="function"><name>faceMaskRepack</name></member>
-    <member refid="class_a_g_remap_core_1_1_mornye_list_1aecd962d6e4c8f97b9f99af0ac7a648dc" kind="function"><name>metalness</name></member>
     <member refid="class_a_g_remap_core_1_1_mornye_list_1a684668ee99bf2a07ce55ec162c946b1d" kind="function"><name>parser</name></member>
     <member refid="class_a_g_remap_core_1_1_mornye_list_1a59d9ca1bde9fee1169ddb9d86a8c76c3" kind="function"><name>fixer</name></member>
   </compound>
@@ -8756,6 +8757,7 @@
   <compound refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_tex_edit" kind="struct"><name>AGRemapCore::WWMIList::TexEdit</name>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_tex_edit_1a49c00cd52bc210548e729da467517590" kind="variable"><name>name</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_tex_edit_1a37d6d3e1c41f7d204afb30d46d2dc797" kind="variable"><name>filter</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_tex_edit_1ab838799901b913d189824145c353efcf" kind="variable"><name>component</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_tex_editor" kind="class"><name>AGRemapCore::TexEditor</name>
     <member refid="class_a_g_remap_core_1_1_tex_editor_1a81755987b8dddf6b962bc89ede342f01" kind="typedef"><name>Filter</name></member>

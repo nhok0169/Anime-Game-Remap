@@ -79,7 +79,8 @@ GAME_LEFT = ["bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap",
 
 # the texture edits: her role -> the edit's name in the file it writes. Her face mask is packed Mornye's way; the code map of her
 # coat is numbered Mornye's way
-EDITS = {"faceMask": "FaceMaskRepack", "coatDetail": "CoatCodes", "coatMask": "CoatMetalness"}
+EDITS = [("faceMask", "FaceMaskRepack", ""), ("coatDetail", "CoatCodes", ""), ("coatMask", "CoatMetalness", ""), ("coatNormal", "CoatRoughness", ""),
+         ("coatDiffuse", "CoatWarmth", ""), ("ramp", "CoatRamp", "component5")]
 
 # the influences a vertex the skin's draws read (both write 8) -- NO TABLE YET; the blend remap's stride is two bytes each
 INFLUENCES = 8
@@ -383,7 +384,7 @@ def makeFixer(parser, toModName, modTypeId):
     # the graphs the remap writes into every file, and those a game texture may be bound in
     FIX_GRAPHS = [(0, "", "fixSections"), (0, "", "skeleton"), (0, "", "blendRemap"), *FILE_GRAPHS, *[(0, "list" + kind, c) for c, kind in LISTS],
                   *[(0, "download", role) for role in HASH], *[(0, "created", role) for role in CREATED], *dict.fromkeys((0, "ref", role) for _, role in ROLES),
-                  *([(0, "", "ownShader"), (0, "", "ownShaderBuffers")] if OWN_BUFFERS else []), *[(0, "", "texEdit" + role) for role in EDITS], (0, "", "shapeKeyFiles")]
+                  *([(0, "", "ownShader"), (0, "", "ownShaderBuffers")] if OWN_BUFFERS else []), *[(0, "", "texEdit" + role + component) for role, _, component in EDITS], (0, "", "shapeKeyFiles")]
     BOUND_GRAPHS = [*[(0, "list" + kind, c) for c, kind in LISTS], *[(0, "", c) for c in SLOTS]]
     UNDO = W.removedLines()
 
@@ -557,23 +558,72 @@ def makeFixer(parser, toModName, modTypeId):
             files.setdefault(fileKey(gameFile(role)), beside(None))
         return lambda file: files.get(fileKey(file), "")
 
-    def metalness(component, mask, codes, slot, onTarget, renumber):
-        """a mask's metalness (green): each texel gets what her shader adds to it for its material, less what the target's adds for
-        the material's new number"""
-        filter = FRB.GuidedScaleFilter.byMaterial([(0, (S.getMaterialCode(component, f"{codes}.metalness.{material}", FROM) or 0)
-                                                    - (T.getMaterialCode(slot, f"{onTarget}.metalness.{renumber[material]}", TO) or 0), 0, 0) for material in range(16)])
-        codesOf = besides(component, mask, codes)
+    def carried(component, role, codes, renumber, what, channel, mask = ""):
+        """an amount a body shader adds to a texture's channel by the material the code map drawn beside it names (metalness: a mask's
+        green, roughness: a normal map's alpha): each texel gets what her shader adds for its material, less what the target's adds
+        for the material's new number. 'mask': whose alpha says which of the code map's two materials a texel is, where not its own"""
+        slot, onTarget = next(onDraw for c, kind, onDraw, role in LINES if (c, kind, role) == (component, "", codes))
+        amounts = [(S.getMaterialCode(component, f"{codes}.{what}.{material}", FROM) or 0) - (T.getMaterialCode(slot, f"{onTarget}.{what}.{renumber[material]}", TO) or 0)
+                   for material in range(16)]
+        filter = FRB.GuidedScaleFilter.byMaterial([[amount if k == channel else 0 for k in range(4)] for amount in amounts])
+        codesOf, maskOf = besides(component, role, codes), besides(component, role, mask) if mask else lambda file: ""
 
         def edit(tex):
-            filter.guide = codesOf(tex.src)
+            filter.guide, filter.opacity = codesOf(tex.src), maskOf(tex.src)
             filter.transform(tex)
         return edit
-    # (Mornye's coat shader adds a metalness of its own by material; the skin's adds none)
-    FILTER["CoatMetalness"] = metalness("component5", "coatMask", "coatDetail", "component5", "lowerDetail", COAT_MATERIALS)
+    # (Mornye's coat shader adds a metalness and a roughness of its own by material; the skin's adds none)
+    FILTER["CoatMetalness"] = carried("component5", "coatMask", "coatDetail", COAT_MATERIALS, "metalness", 1)
+    FILTER["CoatRoughness"] = carried("component5", "coatNormal", "coatDetail", COAT_MATERIALS, "roughness", 3, "coatMask")
+    # her coat's shader warms its leather by a colour overlaid on the diffuse, stronger to its edges, which Mornye's does not: the
+    # overlay's average goes into the colour. Every channel of it is over a half, where an overlay is a screen
+    LEATHER = S.getMaterialCode("component5", "coatDetail.material.leather", FROM, required = True)
+    SCREENED = [2 * v / 255 - 1 for v in S.getMaterialColour("component5", "coatDiffuse.leather", FROM, required = True).getTuple()[:3]]
+    COAT_WARMTH = FRB.GuidedScaleFilter()
+    COAT_WARMTH.read, COAT_WARMTH.linear = FRB.ChannelMapFilter.Read.ShaderCode, True
+    COAT_WARMTH.factors = [[1 - v for v in SCREENED] if code & 15 == LEATHER else [1, 1, 1] for code in range(256)]
+    COAT_WARMTH.offsets = [[255 * v for v in SCREENED] + [0] if code & 15 == LEATHER else [0, 0, 0, 0] for code in range(256)]
+    coatCodesOf = besides("component5", "coatDiffuse", "coatDetail")
+
+    def coatWarmth(tex):
+        COAT_WARMTH.guide = coatCodesOf(tex.src)
+        COAT_WARMTH.transform(tex)
+    FILTER["CoatWarmth"] = coatWarmth
+
+    def shade(component, codes, material, number):
+        """the shade ramp drawn beside a code map: a body shader shades cloth by a colour of its own mixed with one of the ramp's five
+        rows, and the row the skin's reads for 'number' becomes the one that mixes to the shade her own shader gives 'material'"""
+        slot, onTarget = next(onDraw for c, kind, onDraw, role in LINES if (c, kind, role) == (component, "", codes))
+
+        def ofShader(mod, component, codes, number, version):
+            row, percent = (mod.getMaterialCode(component, f"{codes}.ramp.{number}{part}", version, required = True) for part in ("", ".percent"))
+            return [v / 255 for v in mod.getMaterialColour(component, codes + ".shade", version, required = True).getTuple()[:3]], row, percent / 100
+        (tint, row, share), (onTint, onRow, onShare) = ofShader(S, component, codes, material, FROM), ofShader(T, slot, onTarget, number, TO)
+
+        def edit(tex):
+            w, h, px, power = tex.width, tex.height, bytearray(tex.getPixels()), 2.2 if tex.gamma is not None else 1
+            middle = (2 * row + 1) * h // 10
+            line = bytearray(px[middle * w * 4:(middle + 1) * w * 4])
+            for i, v in enumerate(line):
+                if i % 4 != 3:
+                    mixed = (1 - share) * tint[i % 4] + share * (v / 255) ** power
+                    needed = min(1, max(0, (mixed - (1 - onShare) * onTint[i % 4]) / onShare))
+                    line[i] = int(needed ** (1 / power) * 255 + 0.5)
+            for y in range(onRow * h // 5, (onRow + 1) * h // 5):
+                colours = bytearray(line)
+                colours[3::4] = px[y * w * 4 + 3:(y + 1) * w * 4:4]
+                px[y * w * 4:(y + 1) * w * 4] = colours
+            tex.setPixels(bytes(px), w, h)
+        return edit
+    # Mornye's coat shader shades cloth mid grey where hers shades it dark brown: the row of her ramp it reads darkens it
+    FILTER["CoatRamp"] = shade("component5", "coatDetail", LEATHER, COAT_MATERIALS[LEATHER])
     # where each edited role is bound: the lists' lines, and the mod's own that bind a file there
-    EDIT_REGS = {edited: {**{(0, "list" + kind, c): regs for c, kind in LISTS for regs in [[reg for c2, kind2, reg, role in found["lines"] if (c2, kind2, role) == (c, kind, edited)]] if regs},
-                          **{(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == edited]] if regs}} for edited in EDITS}
-    OWN_EDITED = {(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] in EDITS]] if regs}
+    EDIT_REGS = {edit: {**{(0, "list" + kind, c): regs for c, kind in LISTS if c == (edit[2] or c)
+                           for regs in [[reg for c2, kind2, reg, role in found["lines"] if (c2, kind2, role) == (c, kind, edit[0])]] if regs},
+                        **{(0, "", c): regs for c in SLOTS if c == (edit[2] or c)
+                           for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == edit[0]]] if regs}} for edit in EDITS}
+    EDITED = {role for role, *_ in EDITS}
+    OWN_EDITED = {(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] in EDITED]] if regs}
     # her shape keys are reordered where the mod's buffers are ones the order applies to; else its own stay
     KEY_ORDER = S.getShapeKeyRemap(TARGET, FROM, TO, required = True)
     KEY_FILES = FRB.WWMIShapeKeys.Files(*[iniFile.resourcePath(K.Resource + n + "Buffer") or "" for n in ("ShapeKeyOffset", "ShapeKeyVertexId", "ShapeKeyVertexOffset")])
@@ -706,9 +756,9 @@ def makeFixer(parser, toModName, modTypeId):
                                                                                for reg in regs})]
                                                    for graph, regs in OWN_EDITED.items()}])),
         *[named("texEdits", FRB.ResRegCollect(regs,
-            {"texEdit": FRB.TexReplace((0, "", "texEdit" + edited), FRB.TexEditor(filters = [FILTER[EDITS[edited]]]), resSubType = EDITS[edited], modObj = EDITS[edited])},
+            {"texEdit": FRB.TexReplace((0, "", "texEdit" + role + component), FRB.TexEditor(filters = [FILTER[name]]), resSubType = name, modObj = name)},
             resPredicates = {graph: SKIPS if graph[1] else lambda reg, value, d: namesFile(value) for graph in regs}))
-          for edited, regs in EDIT_REGS.items() if regs],
+          for (role, name, component), regs in EDIT_REGS.items() if regs],
         named("shapeKeys", FRB.GraphGroupEdit([{("", "shapekeyOffsets"): [FRB.RegNewVals({reg: K.Resource + N.getRemapFixName(name + "Buffer", TARGET)
                                                                                          for name, *_, reg in SHAPE_KEYS})]}], onlyWhen = "shapeKeysReordered")),
         named("shapeKeys", FRB.ResRegCollect({(0, "", "shapekeyOffsets"): [reg for *_, reg in SHAPE_KEYS]},

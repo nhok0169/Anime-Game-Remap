@@ -107,7 +107,7 @@ namespace AGRemapCore {
              @rst
              A filter for a material-code map: each texel's code -- the red channel as a shader reads it
              (:cpp:enumerator:`Read::ShaderCode`) -- through 'table', written to R, G and B as data. A single-channel
-             map comes in as ``(v, v, v, 255)`` and is written the same way
+             map comes in as ``(v, v, v, 255)`` and is written the same way.
              A code may hold TWO numbers: the low four bits one material, the high four a second one that a mask blends in, 0
              being none. A table of 16 entries maps both, and leaves a missing second number missing
              @endrst

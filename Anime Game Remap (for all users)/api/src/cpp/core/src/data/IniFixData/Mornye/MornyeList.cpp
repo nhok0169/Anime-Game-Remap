@@ -17,8 +17,8 @@
 #include <array>
 #include <cmath>
 #include <cstdlib>
-#include <map>
-#include <memory>
+#include <functional>
+#include <optional>
 #include <string>
 #include <tuple>
 #include <utility>
@@ -40,72 +40,118 @@ namespace AGRemapCore {
             return [filter](TextureFile& tex) mutable { filter.transform(tex); };
         }
 
-        // a material's number on the skin, from its number on her
-        using Renumber = std::function<long long(long long)>;
+        // a character's code of a material of a code map, by part ("upperDetail.material" + ".metal")
+        long long code(const ModType* mod, const std::string& component, const std::string& name, const std::optional<Version>& version) {
+            return mod->required(&ModType::getMaterialCode, "getMaterialCode", component, name, version);
+        }
 
-        // a code map's filter: both of a texel's materials renumbered
-        std::function<void(TextureFile&)> codeMap(const Renumber& rule) {
+        // the number on the skin of each of a code map's 16 materials, from its number on her
+        std::vector<std::uint8_t> numbers(const std::function<long long(long long)>& rule) {
             std::vector<std::uint8_t> table;
             for (long long material = 0; material < 16; ++material) {
                 table.push_back(static_cast<std::uint8_t>(rule(material)));
             }
-            return run(ChannelMapFilter::codeMap(std::move(table)));
+            return table;
         }
 
-        // her upper body's: her cloth is the skin's fur, so it takes the number of the skin's cloth. Every other number stays: one
-        // neither character has gets no highlight from either shader, so it stays matte
-        Renumber upperMaterials(const L::FixerRun& fix) {
-            const long long cloth = fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component3", "upperDetail.material.cloth", fix.from);
-            const long long targetCloth = fix.target->required(&ModType::getMaterialCode, "getMaterialCode", "component3", "upperDetail.material.cloth", fix.to);
-            return [=](long long material) { return material == cloth ? targetCloth : material; };
+        // her upper body's: her skin keeps its number; every other material is the skin's plain cloth, whose shade upperRamp makes hers
+        std::vector<std::uint8_t> upperMaterials(const L::FixerRun& fix) {
+            const long long skin = code(fix.source, "component3", "upperDetail.material.skin", fix.from), cloth = code(fix.target, "component3", "upperDetail.material.cloth", fix.to);
+            return numbers([=](long long material) { return material == skin ? material : cloth; });
         }
 
-        // a map with no material but skin is all the skin's cloth: its author marked nothing, and the skin's shader warms cloth of
-        // its skin code. Any other map keeps its skin: as cloth, skin shines where the mod's normal map is smooth
-        std::function<void(TextureFile&)> upperCodes(const L::FixerRun& fix) {
-            const long long skin = fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component3", "upperDetail.material.skin", fix.from);
-            const long long targetCloth = fix.target->required(&ModType::getMaterialCode, "getMaterialCode", "component3", "upperDetail.material.cloth", fix.to);
-            const auto unmarked = codeMap([=](long long) { return targetCloth; });
-            const auto marked = codeMap(upperMaterials(fix));
-            return [=](TextureFile& tex) {
+        // a map with no material but skin is all cloth: its author marked nothing, and the skin's shader warms cloth of its
+        // skin code
+        std::vector<std::uint8_t> allCloth(const L::FixerRun& fix) {
+            return numbers([cloth = code(fix.target, "component3", "upperDetail.material.cloth", fix.to)](long long) { return cloth; });
+        }
+
+        std::function<bool(TextureFile&)> unmarkedMap(const L::FixerRun& fix) {
+            return [skin = code(fix.source, "component3", "upperDetail.material.skin", fix.from)](TextureFile& tex) {
                 const std::vector<std::uint8_t> codes = tex.shaderChannel(0);
-                (std::all_of(codes.begin(), codes.end(), [=](std::uint8_t code) { return code == skin; }) ? unmarked : marked)(tex);
+                return std::all_of(codes.begin(), codes.end(), [skin](std::uint8_t code) { return code == skin; });
             };
         }
 
-        // her coat's: her cloths, every number below her metal, reflect the matcap's rainbow, where the skin's coat reflects the
-        // matcap's grey for each number it has: they take one it has not. Every other number stays
-        Renumber coatMaterials(const L::FixerRun& fix) {
-            const auto code = [&fix](const std::string& part) {
-                return fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "lowerDetail.material" + part, fix.from); };
-            const long long metal = code(".metal");
-            const long long plain = fix.target->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "coatDetail.material.plain", fix.to);
-            return [=](long long material) { return material < metal ? plain : material; };
+        std::function<void(TextureFile&)> upperCodes(const L::FixerRun& fix) {
+            const auto unmarked = run(ChannelMapFilter::codeMap(allCloth(fix)));
+            const auto marked = run(ChannelMapFilter::codeMap(upperMaterials(fix)));
+            return [=, isUnmarked = unmarkedMap(fix)](TextureFile& tex) { (isUnmarked(tex) ? unmarked : marked)(tex); };
+        }
+
+        // her coat's: her cloths, every number below her metal, are the skin's (its 0 is leather). Every other number stays
+        std::vector<std::uint8_t> coatMaterials(const L::FixerRun& fix) {
+            const long long metal = code(fix.source, "component5", "lowerDetail.material.metal", fix.from), cloth = code(fix.target, "component5", "coatDetail.material.cloth", fix.to);
+            return numbers([=](long long material) { return material < metal ? cloth : material; });
+        }
+
+        // the skin's shaders shade cloth dark brown, lightened by its own ramp, where hers shade it near white: the row of her ramp
+        // they read is made what shades it as hers do
+        std::function<void(TextureFile&)> upperRamp(const L::FixerRun& fix) {
+            const long long cloth = code(fix.source, "component3", "upperDetail.material.cloth", fix.from);
+            return fix.carryShade("component3", "upperDetail", cloth, code(fix.target, "component3", "upperDetail.material.cloth", fix.to));
+        }
+
+        std::function<void(TextureFile&)> coatRamp(const L::FixerRun& fix) {
+            const long long cloth = code(fix.source, "component5", "lowerDetail.material.cloth", fix.from);
+            return fix.carryShade("component5", "lowerDetail", cloth, code(fix.target, "component5", "coatDetail.material.cloth", fix.to));
         }
 
         std::function<void(TextureFile&)> coatCodes(const L::FixerRun& fix) {
-            return codeMap(coatMaterials(fix));
+            return run(ChannelMapFilter::codeMap(coatMaterials(fix)));
         }
 
         std::function<void(TextureFile&)> coatMetalness(const L::FixerRun& fix) {
-            return MornyeList::metalness(fix, "component5", "lowerMask", "lowerDetail", "component5", "coatDetail", coatMaterials(fix));
+            return fix.carryMetalness("component5", "lowerMask", "lowerDetail", coatMaterials(fix));
         }
 
+        // (a map upperCodes finds unmarked is all skin here: her shader adds nothing to skin, nor the skin's to cloth)
         std::function<void(TextureFile&)> upperMetalness(const L::FixerRun& fix) {
-            return MornyeList::metalness(fix, "component3", "upperMask", "upperDetail", "component3", "upperDetail", upperMaterials(fix));
+            return fix.carryMetalness("component3", "upperMask", "upperDetail", upperMaterials(fix));
+        }
+
+        // her body shaders make cloth matte by material where the skin's do not, and an unmarked map's cloth too
+        std::function<void(TextureFile&)> upperRoughness(const L::FixerRun& fix) {
+            const auto carried = [&fix](const std::vector<std::uint8_t>& numbers) { return fix.carryRoughness("component3", "upperNormal", "upperMask", "upperDetail", numbers); };
+            return [marked = carried(upperMaterials(fix)), unmarked = carried(allCloth(fix)), isUnmarked = unmarkedMap(fix),
+                    codesOf = fix.besides("component3", "upperNormal", "upperDetail")](TextureFile& tex) {
+                TextureFile codes(codesOf(tex.getSrc()));
+                codes.open();
+                (codes.hasImage() && isUnmarked(codes) ? unmarked : marked)(tex);
+            };
+        }
+
+        std::function<void(TextureFile&)> coatRoughness(const L::FixerRun& fix) {
+            return fix.carryRoughness("component5", "lowerNormal", "lowerMask", "lowerDetail", coatMaterials(fix));
+        }
+
+        // her coat's shader adds a violet glow where its diffuse's alpha is near full, which the skin's does not: it goes into the colour
+        std::function<void(TextureFile&)> coatGlow(const L::FixerRun& fix) {
+            const auto [r, g, b, a] = fix.source->required(&ModType::getMaterialColour, "getMaterialColour", "component5", "lowerDiffuse.glow", fix.from).getTuple();
+            const double from = static_cast<double>(code(fix.source, "component5", "lowerDiffuse.glow.from", fix.from));
+            const double strength = code(fix.source, "component5", "lowerDiffuse.glow.percent", fix.from) / 100.0 / 255.0;
+            GuidedScaleFilter filter;
+            filter.channel = 3;
+            filter.linear = true;
+            for (int alpha = 0; alpha < 256; ++alpha) {
+                const double lit = strength * std::max(0.0, (alpha - from) / (255 - from));
+                filter.factors.push_back({1 + lit * r, 1 + lit * g, 1 + lit * b});
+            }
+            return [filter](TextureFile& tex) mutable {
+                filter.guide = tex.getSrc();
+                filter.transform(tex);
+            };
         }
 
         // her accessories', on the skin's boots: her gold and silver are its metal, a number past her last material is kept (matte
         // on both, as on her coat), whatever else is its cloth
         std::function<void(TextureFile&)> propsCodes(const L::FixerRun& fix) {
-            const auto code = [&fix](const std::string& part) {
-                return fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component7", "propsDetail.material" + part, fix.from); };
-            const auto onSkin = [&fix](const std::string& part) {
-                return fix.target->required(&ModType::getMaterialCode, "getMaterialCode", "component4", "lowerDetail.material" + part, fix.to); };
-            const long long gold = code(".gold"), silver = code(".silver"), last = code(".last"), metal = onSkin(".metal"), cloth = onSkin(".cloth");
-            return codeMap([=](long long material) {
+            const auto hers = [&fix](const std::string& part) { return code(fix.source, "component7", "propsDetail.material" + part, fix.from); };
+            const long long gold = hers(".gold"), silver = hers(".silver"), last = hers(".last");
+            const long long metal = code(fix.target, "component4", "lowerDetail.material.metal", fix.to), cloth = code(fix.target, "component4", "lowerDetail.material.cloth", fix.to);
+            return run(ChannelMapFilter::codeMap(numbers([=](long long material) {
                 return material == gold || material == silver ? metal : material > last ? material : cloth;
-            });
+            })));
         }
 
         std::function<void(TextureFile&)> alphaClamp(const L::FixerRun&) {
@@ -164,7 +210,7 @@ namespace AGRemapCore {
                                                     {"lowerDiffuse", "coatDiffuse"}, "matcap", {"NoGlow", "coatGlow"}, "ramp"}}},
                   {"component6", {T, "component7", {"eyeIris", "eyeMask", "eyeDiffuse"}}},
                   {"component7", {T, "component4", {{"propsNormal", "lowerNormal"}, {"propsMask", "lowerMask"}, {"propsDetail", "lowerDetail"},
-                                                    {"propsDiffuse", "lowerDiffuse"}, "matcap", "ramp"}}}};
+                                                    {"propsDiffuse", "lowerDiffuse"}, "matcap"}}}};     // the boots' own shade ramp stays
         // the outline pass (other; the eyes' is their highlight), the face's shadow pass (other2); the see-through
         // slot's velocity pass (other) and its depth and light passes (other2)
         t.other = {{"component0", {{"other", {"bangsDiffuse"}}}},
@@ -185,8 +231,10 @@ namespace AGRemapCore {
         t.texEdits = {{"faceMask", {"FaceMaskRepack", faceMaskRepack}},
                       {"upperDetail", {"MaterialCodes", upperCodes}}, {"lowerDetail", {"CoatCodes", coatCodes}},
                       {"propsDetail", {"PropsCodes", propsCodes}},
-                      {"upperMask", {"UpperMetalness", upperMetalness}}, {"lowerMask", {"CoatMetalness", coatMetalness}},
-                      {"upperDiffuse", {"AlphaClamp", alphaClamp}}, {"propsDiffuse", {"AlphaClamp", alphaClamp}}};
+                      {"upperMask", {"UpperMetalness", upperMetalness}}, {"lowerMask", {"CoatMetalness", coatMetalness}}, {"lowerDiffuse", {"CoatGlow", coatGlow}},
+                      {"upperNormal", {"UpperRoughness", upperRoughness}}, {"lowerNormal", {"CoatRoughness", coatRoughness}},
+                      {"upperDiffuse", {"AlphaClamp", alphaClamp}}, {"propsDiffuse", {"AlphaClamp", alphaClamp}},
+                      {"ramp", {"UpperRamp", upperRamp, "component3"}}, {"ramp", {"CoatRamp", coatRamp, "component5"}}};
         t.shapeKeysReordered = true;
         // the influences a vertex the skin's draws read (both write 8) -- no table yet
         t.influences = 8;
@@ -195,20 +243,6 @@ namespace AGRemapCore {
         t.targetLabels = {{"component0", "bangs"}, {"component1", "hair"}, {"component2", "face"}, {"component3", "upper body"}, {"component4", "boots and gloves"},
                           {"component5", "coat"}, {"component6", "stockings"}, {"component7", "eyes"}};
         return t;
-    }
-
-
-    std::function<void(TextureFile&)> MornyeList::metalness(const L::FixerRun& run, const std::string& component, const std::string& mask, const std::string& codes,
-                                                            const std::string& slot, const std::string& onTarget, const std::function<long long(long long)>& renumber) {
-        std::vector<std::array<double, 4>> amounts;
-        for (long long material = 0; material < 16; ++material) {
-            amounts.push_back({0, static_cast<double>(run.source->getMaterialCode(component, codes + ".metalness." + std::to_string(material), run.from).value_or(0)
-                - run.target->getMaterialCode(slot, onTarget + ".metalness." + std::to_string(renumber(material)), run.to).value_or(0)), 0, 0});
-        }
-        return [filter = GuidedScaleFilter::byMaterial(amounts), codesOf = run.besides(component, mask, codes)](TextureFile& tex) mutable {
-            filter.guide = codesOf(tex.getSrc());
-            filter.transform(tex);
-        };
     }
 
 

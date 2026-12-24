@@ -38726,7 +38726,7 @@ class WWMIList:
         """
         What a step of the fixer list is built from: the run and its two characters
         """
-        def besides(self, component: str, role: str, other: str) -> ...:
+        def besides(self, component: str, role: str, other: str) -> collections.abc.Callable:
             """
             For an edit of role 'role' of component 'component' that reads another of its textures: what gives, for the file being edited,
             the file of role 'other' drawn beside it -- the mod's (its own or a linked .ini's) under the same condition, else her game texture
@@ -38736,6 +38736,67 @@ class WWMIList:
             -------
             Callable[[:class:`str`], :class:`str`]
                 The file beside a file
+            """
+        def carryMetalness(self, component: str, mask: str, codes: str, numbers: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> collections.abc.Callable:
+            """
+            For an edit of a mask whose green is metalness: what gives each texel the metalness the source's shader adds to it for its material
+            (``<codes>.metalness.<material>`` in ``MaterialCodes``; no row: nothing), less what the target's shader adds for the material's new number
+            
+            Parameters
+            ----------
+            component: :class:`str`
+                The source's component
+            
+            mask: :class:`str`
+                The mask's role
+            
+            codes: :class:`str`
+                The role of the code map drawn beside it
+            
+            numbers: List[:class:`int`]
+                The target's number of each of the 16 materials
+            
+            Raises
+            ------
+            :class:`ValueError`
+                If the main pass's list of 'component' binds no 'codes'
+            
+            Returns
+            -------
+            Callable[[:class:`CppTextureFile`], None]
+                The filter
+            """
+        def carryShade(self, component: str, codes: str, material: typing.SupportsInt | typing.SupportsIndex, number: typing.SupportsInt | typing.SupportsIndex) -> collections.abc.Callable:
+            """
+            For an edit of the shade ramp drawn beside a code map: what makes the target's shader shade a material as the source's does
+            
+            A body shader shades cloth by a colour of its own (``<codes>.shade`` in ``MaterialColours``) mixed with one of the ramp's five rows:
+            ``<codes>.ramp.<material>`` in ``MaterialCodes`` is the row, ``<codes>.ramp.<material>.percent`` how much of it. The row the target's
+            shader reads for 'number' becomes the one that mixes to the source's shade, as near as a colour can: 0 to 255
+            
+            Parameters
+            ----------
+            component: :class:`str`
+                The source's component
+            
+            codes: :class:`str`
+                The role of the code map drawn beside the ramp
+            
+            material: :class:`int`
+                The source's material
+            
+            number: :class:`int`
+                The target's number of it
+            
+            Raises
+            ------
+            :class:`ValueError`
+                If the main pass's list of 'component' binds no 'codes'
+            
+            Returns
+            -------
+            Callable[[:class:`CppTextureFile`], None]
+                The filter
             """
         @property
         def fromVersion(self) -> FixRaidenBoss2.core.Version | None:
@@ -39060,13 +39121,26 @@ class WWMIList:
         Parameters
         ----------
         name: :class:`str`
-            The edit's name, in its resource and its file: a file two roles share is edited once for each
+            The edit's name, in its resource and its file: a file two edits share is edited once for each
         
         filter: Callable[[:class:`WWMIList.FixerRun`], Callable[[:class:`CppTextureFile`], None]]
             Builds the edit's filter from the run's tables
+        
+        component: :class:`str`
+            The one component whose binding of the role it edits; empty: every one
+        
+            **Default**: ``""``
             
         """
-        def __init__(self, name: str, filter: typing.Any) -> None:
+        def __init__(self, name: str, filter: typing.Any, component: str = '') -> None:
+            ...
+        @property
+        def component(self) -> str:
+            """
+            :class:`str`: the one component whose binding of the role it edits; empty: every one
+            """
+        @component.setter
+        def component(self, arg0: str) -> None:
             ...
         @property
         def filter(self) -> collections.abc.Callable:

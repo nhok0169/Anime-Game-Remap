@@ -35,6 +35,14 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getMaterial
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component6", "stockingSnow.none"}, MaterialColours::valueOf(Colour(18, 18, 18, 255))},
         // ...her coat's glow map where nothing glows
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "coatGlow.none"}, MaterialColours::valueOf(Colour(0, 0, 0, 255))},
+        // the colour Mornye's coat glows in, and the average of the one the skin's coat overlays on its leather
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerDiffuse.glow"}, MaterialColours::valueOf(Colour(110, 106, 255, 255))},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "coatDiffuse.leather"}, MaterialColours::valueOf(Colour(143, 137, 130, 255))},
+        // the colour each body and coat shader gives cloth in shade (linear, before the shade ramp's row is mixed in)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.shade"}, MaterialColours::valueOf(Colour(229, 222, 230, 255))},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component3", "upperDetail.shade"}, MaterialColours::valueOf(Colour(74, 38, 24, 255))},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerDetail.shade"}, MaterialColours::valueOf(Colour(111, 108, 112, 255))},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "coatDetail.shade"}, MaterialColours::valueOf(Colour(74, 38, 24, 255))},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component2", "faceMask.skin"}, MaterialColours::valueOf(Colour(255, 0, 129, 255))},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component2", "faceMask.cloth"}, MaterialColours::valueOf(Colour(255, 0, 129, 0))},
         {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component2", "faceMask.skin"}, MaterialColours::valueOf(Colour(255, 26, 0, 255))},

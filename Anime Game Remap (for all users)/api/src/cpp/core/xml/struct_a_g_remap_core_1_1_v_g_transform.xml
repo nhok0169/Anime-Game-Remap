@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_v_g_transform" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::VGTransform</compoundname>
+    <includes refid="_v_g_transform_group_resource_8h" local="no">VGTransformGroupResource.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_v_g_transform_1a4564b4bc1e5f787389d587dedbe91950" prot="public" static="no" mutable="no">
+        <type>std::array&lt; std::array&lt; double, 3 &gt;, 3 &gt;</type>
+        <definition>std::array&lt;std::array&lt;double, 3&gt;, 3&gt; AGRemapCore::VGTransform::rotation</definition>
+        <argsstring></argsstring>
+        <name>rotation</name>
+        <qualifiedname>AGRemapCore::VGTransform::rotation</qualifiedname>
+        <initializer>= {{{1.0, 0.0, 0.0}, {0.0, 1.0, 0.0}, {0.0, 0.0, 1.0}}}</initializer>
+        <briefdescription>
+<para>The turn, a 3 x 3 rotation matrix by rows. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><bold>Default</bold>: none </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/iniresources/VGTransformGroupResource.h" line="36" column="20" bodyfile="include/AGRemapCore/model/iniresources/VGTransformGroupResource.h" bodystart="36" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_v_g_transform_1aa9cb8e73ebbc29e78388c2b0ecc9dab5" prot="public" static="no" mutable="no">
+        <type>std::array&lt; double, 3 &gt;</type>
+        <definition>std::array&lt;double, 3&gt; AGRemapCore::VGTransform::translation</definition>
+        <argsstring></argsstring>
+        <name>translation</name>
+        <qualifiedname>AGRemapCore::VGTransform::translation</qualifiedname>
+        <initializer>= {0.0, 0.0, 0.0}</initializer>
+        <briefdescription>
+<para>The move after the turn, in the units of the position buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><bold>Default</bold>: none </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/iniresources/VGTransformGroupResource.h" line="41" column="20" bodyfile="include/AGRemapCore/model/iniresources/VGTransformGroupResource.h" bodystart="41" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_v_g_transform_1a4944a646ac9f2fb8d57f8afe2350f65e" prot="public" static="no" mutable="no">
+        <type>std::array&lt; std::array&lt; double, 4 &gt;, 3 &gt;</type>
+        <definition>std::array&lt;std::array&lt;double, 4&gt;, 3&gt; AGRemapCore::VGTransform::pose</definition>
+        <argsstring></argsstring>
+        <name>pose</name>
+        <qualifiedname>AGRemapCore::VGTransform::pose</qualifiedname>
+        <initializer>= {{{1.0, 0.0, 0.0, 0.0}, {0.0, 1.0, 0.0, 0.0}, {0.0, 0.0, 1.0, 0.0}}}</initializer>
+        <briefdescription>
+<para>The pose of the bone the group goes to, at one moment: a 3 x 4 matrix by rows, all groups&apos; in one space. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><bold>Default</bold>: the identity</para>
+<para>Only the poses of the groups a vertex shares matter, and only against each other: with every pose the same, a shared vertex takes the weighted mean of its transforms </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/iniresources/VGTransformGroupResource.h" line="49" column="20" bodyfile="include/AGRemapCore/model/iniresources/VGTransformGroupResource.h" bodystart="49" bodyend="49"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A rigid transform of a mesh&apos;s rest pose: a turn, then a move. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/model/iniresources/VGTransformGroupResource.h" line="32" column="5" bodyfile="include/AGRemapCore/model/iniresources/VGTransformGroupResource.h" bodystart="32" bodyend="50"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_v_g_transform_1a4944a646ac9f2fb8d57f8afe2350f65e" prot="public" virt="non-virtual"><scope>AGRemapCore::VGTransform</scope><name>pose</name></member>
+      <member refid="struct_a_g_remap_core_1_1_v_g_transform_1a4564b4bc1e5f787389d587dedbe91950" prot="public" virt="non-virtual"><scope>AGRemapCore::VGTransform</scope><name>rotation</name></member>
+      <member refid="struct_a_g_remap_core_1_1_v_g_transform_1aa9cb8e73ebbc29e78388c2b0ecc9dab5" prot="public" virt="non-virtual"><scope>AGRemapCore::VGTransform</scope><name>translation</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -58,12 +58,14 @@ own, and so is its skin: each source component lands on one target component, so
         .def_readwrite("indexCount", &L::Slot::indexCount, ":class:`int`: the target's index count");
 
     py::class_<L::Extra>(list, "Extra", "An object the source's game draws for its own outfit only, which the target never draws")
-        .def(py::init([](std::string name, std::string ib, std::size_t vertices, std::size_t indices) { return L::Extra{std::move(name), std::move(ib), vertices, indices}; }),
-             py::arg("name"), py::arg("ib"), py::arg("vertices"), py::arg("indices"))
+        .def(py::init([](std::string name, std::string ib, std::size_t vertices, std::size_t indices, std::vector<std::string> buffers) {
+                 return L::Extra{std::move(name), std::move(ib), vertices, indices, std::move(buffers)};
+             }), py::arg("name"), py::arg("ib"), py::arg("vertices"), py::arg("indices"), py::arg("buffers") = std::vector<std::string>{})
         .def_readwrite("name", &L::Extra::name, ":class:`str`: its name in the download folder, after the source's")
-        .def_readwrite("ib", &L::Extra::ib, ":class:`str`: the ib the game draws it with: the hash a mod skips it by")
+        .def_readwrite("ib", &L::Extra::ib, ":class:`str`: the ib the game draws it with")
         .def_readwrite("vertices", &L::Extra::vertices, ":class:`int`: its vertex count")
-        .def_readwrite("indices", &L::Extra::indices, ":class:`int`: its index count");
+        .def_readwrite("indices", &L::Extra::indices, ":class:`int`: its index count")
+        .def_readwrite("buffers", &L::Extra::buffers, "List[:class:`str`]: the hashes of its vertex buffers (drawn, position, texcoord, blend): a mod skips it by any of them, or by its ib");
 
     py::class_<L::Frozen>(list, "Frozen", "A register bound to a frozen copy of the source's, one per pass, taken at each of the given game versions")
         .def(py::init([](std::string reg, std::vector<L::Pair> perPass, std::vector<std::string> versions) {
@@ -73,6 +75,24 @@ own, and so is its skin: each source component lands on one target component, so
         .def_readwrite("reg", &L::Frozen::reg, ":class:`str`: the register, eg. ``ps-cb3``")
         .def_readwrite("perPass", &L::Frozen::perPass, "List[Tuple[:class:`str`, :class:`str`]]: per pass: its ``filter_index`` and the file's name")
         .def_readwrite("versions", &L::Frozen::versions, "List[:class:`str`]: the game versions a copy was taken at, each in its own download folder: a run takes the newest at or below its target version");
+
+    py::class_<L::Merged>(list, "Merged", R"doc(
+A table the game animates in one pass: one of the source's :class:`ZZMIList.Frozen` copies, with the rows the game animates taken from
+the table the target's draw has in the register. A compute shader the fix writes beside the ``.ini`` file merges the two; where the copy
+is missing, the target's table is used whole
+
+.. note::
+    A compute shader because 3DMigoto copies no part of a buffer: a copy between buffers of two sizes is dropped
+    )doc")
+        .def(py::init([](std::string reg, std::string drawPass, std::string file, std::vector<int> liveRows, int rows) {
+                 return L::Merged{std::move(reg), std::move(drawPass), std::move(file), std::move(liveRows), rows};
+             }),
+             py::arg("reg"), py::arg("drawPass"), py::arg("file"), py::arg("liveRows"), py::arg("rows"))
+        .def_readwrite("reg", &L::Merged::reg, ":class:`str`: the register, eg. ``ps-cb3``")
+        .def_readwrite("drawPass", &L::Merged::drawPass, ":class:`str`: the pass (a :class:`ZZMIList.Pass`'s ``drawPass``), eg. ``fade``")
+        .def_readwrite("file", &L::Merged::file, ":class:`str`: the frozen copy, eg. ``LegsMainCb3``")
+        .def_readwrite("liveRows", &L::Merged::liveRows, "List[:class:`int`]: the rows (four floats each) the game animates")
+        .def_readwrite("rows", &L::Merged::rows, ":class:`int`: how many rows the table has");
 
     py::class_<L::GameTexture>(list, "GameTexture", "A game texture of the source's that every draw of hers reads (her matcap), bound at its register in each drawn copy of a component from her download ``<source><Role>.dds``")
         .def(py::init([](std::string role, std::string reg) { return L::GameTexture{std::move(role), std::move(reg)}; }),
@@ -90,6 +110,15 @@ own, and so is its skin: each source component lands on one target component, so
         .def_readwrite("drawPass", &L::Pass::drawPass, ":class:`str`: which of that draw's passes, eg. ``main`` or ``outline``")
         .def_readwrite("filterIndex", &L::Pass::filterIndex, ":class:`str`: the ``filter_index`` the fix gives it");
 
+    py::class_<L::Head>(list, "Head", R"doc(
+The vertex groups of a component that its own target's skeleton lacks, and the component whose target's has them: the triangles on
+them are skinned with that one's target, and drawn right after each draw of the rest
+    )doc")
+        .def(py::init([](std::string component, std::set<long long> groups) { return L::Head{std::move(component), std::move(groups)}; }),
+             py::arg("component") = "", py::arg("groups") = std::set<long long>{})
+        .def_readwrite("component", &L::Head::component, ":class:`str`: the source component whose target draw has the bones")
+        .def_readwrite("groups", &L::Head::groups, "Set[:class:`int`]: the vertex groups");
+
     py::class_<L::Table>(list, "Table", R"doc(
 The pair's own data: what it decides. The fields marked NO TABLE YET are game data waiting for a versioned table
     )doc")
@@ -97,15 +126,19 @@ The pair's own data: what it decides. The fields marked NO TABLE YET are game da
         .def_readwrite("source", &L::Table::source, ":class:`ModTypeId`: the source character")
         .def_readwrite("target", &L::Table::target, ":class:`ModTypeId`: the target skin")
         .def_readwrite("routes", &L::Table::routes, "List[Tuple[:class:`str`, :class:`str`]]: each source component's target component")
-        .def_readwrite("cross", &L::Table::cross, "List[Tuple[:class:`str`, :class:`str`]]: (first, second): a first-component mesh the mod draws from the second's slot goes back to the first's")
+        .def_readwrite("cross", &L::Table::cross, "List[Tuple[:class:`str`, :class:`str`]]: (first, second): a first-component mesh the mod draws from the second's slot goes back to the first's, drawn after its own draws")
+        .def_readwrite("heads", &L::Table::heads, "List[Tuple[:class:`str`, :class:`ZZMIList.Head`]]: the vertex groups a component's target lacks, and which component's target has them")
+        .def_readwrite("restTransforms", &L::Table::restTransforms, "Dict[:class:`str`, Dict[:class:`int`, :class:`VGTransform`]]: a component's vertex groups whose rest pose is moved to fit the bone their ``VGRemapData`` row names")
         .def_readwrite("bandMoves", &L::Table::bandMoves, "Dict[:class:`str`, Dict[:class:`int`, :class:`int`]]: a component's light map bands onto the target's")
         .def_readwrite("textures", &L::Table::textures, "List[Tuple[:class:`str`, List[:class:`ZZMIList.Texture`]]]: the texture roles each component carries")
         .def_readwrite("slots", &L::Table::slots, "List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`ZZMIList.Slot`]]]]: each component's draw slots -- NO TABLE YET")
         .def_readwrite("texcoordStrides", &L::Table::texcoordStrides, "Dict[:class:`str`, Tuple[:class:`int`, :class:`int`]]: each component's (source, target) texcoord stride -- NO TABLE YET")
-        .def_readwrite("roleRegs", &L::Table::roleRegs, "Dict[:class:`str`, :class:`str`]: each role's register on the main shader -- NO TABLE YET")
+        .def_readwrite("roleRegs", &L::Table::roleRegs, "Dict[:class:`str`, Dict[:class:`str`, :class:`str`]]: each pass's register of each role it reads (``main`` lists every role) -- NO TABLE YET")
         .def_readwrite("passes", &L::Table::passes, "List[:class:`ZZMIList.Pass`]: the passes extras and frozen registers are drawn in: their shaders are ``DrawPasses`` rows")
+        .def_readwrite("projectedPasses", &L::Table::projectedPasses, "List[:class:`str`]: the passes (their ``drawPass``) that tint a surface through ``TEXCOORD2``: a texcoord narrowed to 20 bytes keeps it for them")
         .def_readwrite("extras", &L::Table::extras, "List[Tuple[:class:`str`, List[:class:`ZZMIList.Extra`]]]: each component's extra objects -- NO TABLE YET")
         .def_readwrite("frozen", &L::Table::frozen, "List[Tuple[:class:`str`, List[:class:`ZZMIList.Frozen`]]]: each component's frozen registers, per game version -- NO TABLE YET")
+        .def_readwrite("merged", &L::Table::merged, "List[Tuple[:class:`str`, List[:class:`ZZMIList.Merged`]]]: each component's tables the game animates in one pass -- NO TABLE YET")
         .def_readwrite("gameTextures", &L::Table::gameTextures, "List[Tuple[:class:`str`, List[:class:`ZZMIList.GameTexture`]]]: each component's game textures of hers, by register -- NO TABLE YET")
         .def_readwrite("downloads", &L::Table::downloads, "List[:class:`str`]: the download folders: game, character, version -- NO TABLE YET");
 

@@ -18,6 +18,7 @@
 #include <cstdint>
 #include <string>
 #include <optional>
+#include <set>
 #include <utility>
 #include <vector>
 
@@ -68,6 +69,26 @@ namespace AGRemapCore {
          * @brief The channel's values, each an inclusive range, that TAKE a triangle
          */
         std::vector<std::pair<std::uint8_t, std::uint8_t>> ranges;
+
+        /**
+         * @brief
+         @rst
+         The vertex groups that TAKE a triangle, when given: one with any corner weighted to any of them, by more than
+         :cpp:member:`minWeight`, in the member of :cpp:member:`blendType`. No texture is read then. **Default**: none, which
+         tests the texture
+         @endrst
+         */
+        std::set<long long> groups;
+
+        /**
+         * @brief The :cpp:member:`IniResource::type` of the member #groups are looked up in: the mesh's blend. **Default**: ``"blend"``
+         */
+        std::string blendType = "blend";
+
+        /**
+         * @brief The weight a corner's #groups have to exceed together. **Default**: ``0.001``
+         */
+        double minWeight = 0.001;
     };
 
     /**
@@ -75,7 +96,12 @@ namespace AGRemapCore {
      @rst
      This class inherits from :cpp:class:`AGRemapCore::RemapIniGroupedResource`
 
-     A group that SPLITS an index buffer by a texture: a triangle is TAKEN when its centroid's UV lands on a texel whose
+     A group that SPLITS an index buffer, by a texture or by vertex groups. By vertex groups (:cpp:member:`IbSplitConfig::groups`),
+     a triangle is TAKEN when any of its corners is weighted to one of them -- so a corner both halves share carries none of
+     their weight, and stays where it is in both. A part of a mesh on a bone its target's skeleton lacks is the case: Miyabi's
+     hats and masks ride her head, a bone only another draw of MiyabiBlossom has :raw-html:`<br />` :raw-html:`<br />`
+
+     By a texture, a triangle is TAKEN when its centroid's UV lands on a texel whose
      :cpp:member:`IbSplitConfig::channel` is in one of :cpp:member:`IbSplitConfig::ranges`, and the group writes its index buffer
      member with only the taken triangles (:cpp:member:`IbSplitConfig::taken`), or only the others, drawn -- the member the fix writes (an
      :cpp:class:`IniFixResource` with a :cpp:member:`IniFixResource::fixedPath`), read from its
@@ -92,8 +118,8 @@ namespace AGRemapCore {
      The UVs are the first of :cpp:member:`IbSplitConfig::uvElement` in the member of :cpp:member:`IbSplitConfig::texcoordType`,
      read through :cpp:member:`IbSplitConfig::texcoordLayout`, and the texels those of the member of
      :cpp:member:`IbSplitConfig::textureType` -- both inputs (:cpp:member:`ResGroupCollect::inputResTypes`), collected in the
-     same state of the mod as the index buffer. A group whose texture or texcoord cannot be read, or whose triangle reaches past
-     the texcoord's vertices, leaves that triangle (or every triangle) to the rest
+     same state of the mod as the index buffer. A group whose texture or texcoord (or blend) cannot be read, or whose triangle reaches past
+     its vertices, leaves that triangle (or every triangle) to the rest
      @endrst
      */
     class IbSplitGroupResource: public RemapIniGroupedResource {

@@ -2571,6 +2571,39 @@ IbSplitGroupResource
 
 :raw-html:`<br />`
 
+VGTransform
+===========
+
+.. attributetable:: FixRaidenBoss2.VGTransform
+
+.. autoclass:: FixRaidenBoss2.VGTransform
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+VGTransformConfig
+=================
+
+.. attributetable:: FixRaidenBoss2.VGTransformConfig
+
+.. autoclass:: FixRaidenBoss2.VGTransformConfig
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+VGTransformGroupResource
+========================
+
+.. attributetable:: FixRaidenBoss2.VGTransformGroupResource
+
+.. autoclass:: FixRaidenBoss2.VGTransformGroupResource
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 ResCreate
 =========
 

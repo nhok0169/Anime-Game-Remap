@@ -70,6 +70,13 @@ class GameDataTablesTest(BaseUnitTest):
                             tags.setdefault(shader, {}).setdefault(tag, f"{name} component{c} {drawPass}")
         self.assertEqual({s: t for s, t in tags.items() if len(t) > 1}, {})
 
+    def test_drawPasses_theFadeInIsItsOwnPassFrom34(self):
+        # ZZZ draws an outfit's main pass with another pixel shader while it fades in; no dump of 3.2 has it
+        skin = self.modType("MiyabiBlossom")
+        self.assertIsNone(skin.getDrawPass("DressA", "fade.ps", FRB.Version.parse("3.2")))
+        self.assertEqual(skin.getDrawPass("DressA", "fade.ps", FRB.Version.parse("3.4")), "445765fd7e41d5dd")
+        self.assertEqual(self.modType("Miyabi").getDrawPass("LegsA", "fade.cull", FRB.Version.parse("3.4")), "back")
+
     def test_textureRegisters_changlisUpperBodyMovedAt40(self):
         target = self.modType("Changli")
         at = lambda version: [target.getTextureRegister("component3", role, version) for role in ("upperDiffuse", "upperShared", "upperDetail", "upperRamp", "upperSubsurface")]

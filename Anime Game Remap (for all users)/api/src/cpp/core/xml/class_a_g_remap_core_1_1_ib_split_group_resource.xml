@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="113" column="27" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="113" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="139" column="27" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="139" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_grouped_resource_1a428e831585c4e6a1d66c149631a230a9" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -162,7 +162,7 @@ than a ``fix`` parameter; the reasoning is the same, and #fixFunc is the same ob
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="108" column="13" bodyfile="src/model/iniresources/IbSplitGroupResource.cpp" bodystart="64" bodyend="66"/>
+        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="134" column="13" bodyfile="src/model/iniresources/IbSplitGroupResource.cpp" bodystart="55" bodyend="57"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_ini_grouped_resource_1ad9484a31db82da19d581cae76f33ce3d" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
@@ -661,7 +661,7 @@ Splits the source index buffer of &apos;members&apos; by &apos;config&apos; -- s
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="127" column="34" bodyfile="src/model/iniresources/IbSplitGroupResource.cpp" bodystart="69" bodyend="140"/>
+        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="153" column="34" bodyfile="src/model/iniresources/IbSplitGroupResource.cpp" bodystart="60" bodyend="157"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -682,7 +682,7 @@ Splits the source index buffer of &apos;members&apos; by &apos;config&apos; -- s
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="135" column="18" bodyfile="src/model/iniresources/IbSplitGroupResource.cpp" bodystart="143" bodyend="145"/>
+        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="161" column="18" bodyfile="src/model/iniresources/IbSplitGroupResource.cpp" bodystart="160" bodyend="162"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -691,7 +691,12 @@ Splits the source index buffer of &apos;members&apos; by &apos;config&apos; -- s
 <para><verbatim>embed:rst 
 This class inherits from :cpp:class:`AGRemapCore::RemapIniGroupedResource`
 
-A group that SPLITS an index buffer by a texture: a triangle is TAKEN when its centroid&apos;s UV lands on a texel whose
+A group that SPLITS an index buffer, by a texture or by vertex groups. By vertex groups (:cpp:member:`IbSplitConfig::groups`),
+a triangle is TAKEN when any of its corners is weighted to one of them -- so a corner both halves share carries none of
+their weight, and stays where it is in both. A part of a mesh on a bone its target&apos;s skeleton lacks is the case: Miyabi&apos;s
+hats and masks ride her head, a bone only another draw of MiyabiBlossom has :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+By a texture, a triangle is TAKEN when its centroid&apos;s UV lands on a texel whose
 :cpp:member:`IbSplitConfig::channel` is in one of :cpp:member:`IbSplitConfig::ranges`, and the group writes its index buffer
 member with only the taken triangles (:cpp:member:`IbSplitConfig::taken`), or only the others, drawn -- the member the fix writes (an
 :cpp:class:`IniFixResource` with a :cpp:member:`IniFixResource::fixedPath`), read from its
@@ -708,8 +713,8 @@ draws nothing), so each half holds as many indices as the source and a draw rang
 The UVs are the first of :cpp:member:`IbSplitConfig::uvElement` in the member of :cpp:member:`IbSplitConfig::texcoordType`,
 read through :cpp:member:`IbSplitConfig::texcoordLayout`, and the texels those of the member of
 :cpp:member:`IbSplitConfig::textureType` -- both inputs (:cpp:member:`ResGroupCollect::inputResTypes`), collected in the
-same state of the mod as the index buffer. A group whose texture or texcoord cannot be read, or whose triangle reaches past
-the texcoord&apos;s vertices, leaves that triangle (or every triangle) to the rest
+same state of the mod as the index buffer. A group whose texture or texcoord (or blend) cannot be read, or whose triangle reaches past
+its vertices, leaves that triangle (or every triangle) to the rest
 </verbatim> </para>
     </detaileddescription>
     <inheritancegraph>
@@ -767,7 +772,7 @@ the texcoord&apos;s vertices, leaves that triangle (or every triangle) to the re
         <link refid="class_a_g_remap_core_1_1_remap_ini_resource_mixin"/>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="99" column="5" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="99" bodyend="136"/>
+    <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="125" column="5" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="125" bodyend="162"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_ib_split_group_resource_1a181e949594f62e83e50141f6370ab2b3" prot="protected" virt="virtual"><scope>AGRemapCore::IbSplitGroupResource</scope><name>_fix</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_grouped_resource_1af7289275d3ea094ccf2b704821c036ac" prot="public" virt="non-virtual"><scope>AGRemapCore::IbSplitGroupResource</scope><name>addResource</name></member>

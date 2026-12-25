@@ -295,6 +295,14 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             A resource `section`_'s size in bytes, in place of its file's or of what is copied into it, eg. ``byte_width = 2128``
+             @endrst
+             */
+            static inline const std::string ByteWidth = "byte_width";
+
+            /**
+             * @brief
+             @rst
              A resource `section`_'s element format, eg. ``format = R32_UINT``
              @endrst
              */
@@ -948,6 +956,22 @@ namespace AGRemapCore {
              @endrst
              */
             static inline const std::string Vs = "vs";
+
+            /**
+             * @brief
+             @rst
+             A `section`_'s compute shader file (in a ``[CustomShader...]``)
+             @endrst
+             */
+            static inline const std::string Cs = "cs";
+
+            /**
+             * @brief
+             @rst
+             Runs a ``[CustomShader...]``'s compute shader over a number of thread groups, eg. ``Dispatch = 1, 1, 1``
+             @endrst
+             */
+            static inline const std::string Dispatch = "Dispatch";
 
             /**
              * @brief

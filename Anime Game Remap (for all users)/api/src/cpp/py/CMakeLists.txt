@@ -253,6 +253,7 @@ pybind11_add_module(core
     src/model/iniresources/PyVGSplitGroupResource.cpp
     src/model/iniresources/PyVGMergeGroupResource.cpp
     src/model/iniresources/PyIbSplitGroupResource.cpp
+    src/model/iniresources/PyVGTransformGroupResource.cpp
     src/model/iniresources/PyRemapBlendResource.cpp
     src/model/iniresources/PyRemapTexResource.cpp
     src/model/iniresources/PyRemapFileResource.cpp

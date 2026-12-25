@@ -2326,36 +2326,63 @@ const std::vector<std::pair<std::vector<std::string>, VGRemap>>& getVGRemapDataR
         // same order). Inside a pair, a mutual-nearest group within 1 cm is exact (the limbs and hands are one
         // rig); the rest is Tools/VGRemapFinder's proposal against that one component, and the skin's torso
         // groups go to the Legs twin of the outfit bone they are nearest. PROPOSED, not confirmed in game.
-        // Six groups (Body 13 / 14 / 25 / 90, Legs 9 / 79) were moved off the finder's nearest bone, which is turned 35-71 deg from
-        // them in both posed dumps: the normals then point the wrong way and Body 13 shaded a dark disc on her shoulder (2026-12-20).
+        // The torso, jacket, shoulder and sleeve groups of both rows were re-chosen on the posed bones themselves (2026-12-22), with
+        // the skin's Dress taken into her Body's space through both draws' world matrices (the two are turned 8 deg apart). The
+        // finder's nearest bone had put Miyabi's chest (Body 12) on the skin's left breast (21) with her upper torso (2) unused, and
+        // her jacket on the kimono's sleeve and skirt chains. The two outfits share one rig: a group both of Miyabi's components carry
+        // goes to the same bone of the skin in both rows (Dress 2 is Body 20, Dress 25 is Body 52, ...), or their seam opens.
+        // Her jacket's side panels (Body 4, 5, 19) go to the torso and its back (Body 6, 7, 20) to the skin's upper back cloth (Dress 27):
+        // over eight moments of the idle no other bone of the Dress follows them as closely (0.2 to 0.6 cm, where a hanging cloth bone of
+        // the hip swung them by up to 4). These bones rest turned from hers, so their rest pose is moved to fit (MiyabiList's
+        // `restTransforms`), as Legs 48's is (the elbow guard alone, on the forearm)
+        // The gold tassel at her waist (Body 86, 87) hangs from its knot's bone (85): on two cloth bones of the skin's skirt it folded
         {{"1.0", ModTypeIdTools::getName(ModTypeId::Miyabi), "Body",
           "3.2", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "Dress"},
          VGRemap({
-            {0, 0}, {1, 1}, {2, 62}, {3, 64}, {4, 15}, {5, 15}, {6, 36}, {7, 37}, {8, 10}, {9, 11},
-            {10, 30}, {11, 55}, {12, 21}, {13, 25}, {14, 55}, {15, 24}, {16, 53}, {17, 53}, {18, 30}, {19, 31},
-            {20, 36}, {21, 35}, {22, 36}, {23, 37}, {24, 33}, {25, 55}, {26, 47}, {27, 52}, {28, 51}, {29, 48},
+            {0, 2}, {1, 2}, {2, 2}, {3, 2}, {4, 1}, {5, 1}, {6, 27}, {7, 27}, {8, 30}, {9, 30},
+            {10, 30}, {11, 19}, {12, 2}, {13, 25}, {14, 29}, {15, 29}, {16, 53}, {17, 53}, {18, 30}, {19, 1},
+            {20, 27}, {21, 25}, {22, 36}, {23, 2}, {24, 34}, {25, 2}, {26, 47}, {27, 52}, {28, 51}, {29, 48},
             {30, 49}, {31, 43}, {32, 50}, {33, 41}, {34, 42}, {35, 44}, {36, 46}, {37, 45}, {38, 37}, {39, 38},
             {40, 39}, {41, 40}, {42, 21}, {43, 1}, {44, 25}, {45, 0}, {46, 17}, {47, 62}, {48, 4}, {49, 56},
             {50, 57}, {51, 58}, {52, 59}, {53, 61}, {54, 60}, {55, 67}, {56, 66}, {57, 68}, {58, 69}, {59, 71},
             {60, 8}, {61, 14}, {62, 7}, {63, 6}, {64, 9}, {65, 70}, {66, 12}, {67, 13}, {68, 3}, {69, 18},
             {70, 16}, {71, 18}, {72, 63}, {73, 65}, {74, 64}, {75, 72}, {76, 73}, {77, 74}, {78, 15}, {79, 16},
-            {80, 11}, {81, 10}, {82, 5}, {83, 5}, {84, 0}, {85, 1}, {86, 3}, {87, 4}, {88, 21}, {89, 21},
-            {90, 1}
+            {80, 11}, {81, 10}, {82, 5}, {83, 5}, {84, 0}, {85, 1}, {86, 1}, {87, 1}, {88, 2}, {89, 2},
+            {90, 2}
+         })},
+
+        // her Body again, on the skin's BODY palette: only the triangles her head (16) moves are drawn from it, for the skin's
+        // Dress has no head bone (its nearest, the neck, is 3.5 cm off: a mask cut into her face, a hat sat off her head). Every
+        // other group is the Body twin of its Dress bone above, so the two halves meet; the Dress's cloth chains have no twin and
+        // no vertex carries both, so theirs is only a stand-in (the torso)
+        {{"1.0", ModTypeIdTools::getName(ModTypeId::Miyabi), "Body",
+          "3.2", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "Body"},
+         VGRemap({
+            {0, 20}, {1, 20}, {2, 20}, {3, 20}, {4, 29}, {5, 29}, {6, 55}, {7, 55}, {8, 25}, {9, 25},
+            {10, 25}, {11, 22}, {12, 20}, {13, 52}, {14, 21}, {15, 21}, {16, 18}, {17, 19}, {18, 25}, {19, 29},
+            {20, 55}, {21, 52}, {22, 47}, {23, 20}, {24, 70}, {25, 20}, {26, 40}, {27, 38}, {28, 51}, {29, 49},
+            {30, 49}, {31, 36}, {32, 1}, {33, 41}, {34, 42}, {35, 37}, {36, 50}, {37, 20}, {38, 48}, {39, 44},
+            {40, 45}, {41, 46}, {42, 27}, {43, 29}, {44, 52}, {45, 65}, {46, 35}, {47, 20}, {48, 33}, {49, 20},
+            {50, 20}, {51, 20}, {52, 20}, {53, 20}, {54, 20}, {55, 20}, {56, 20}, {57, 20}, {58, 20}, {59, 20},
+            {60, 20}, {61, 20}, {62, 20}, {63, 20}, {64, 20}, {65, 20}, {66, 20}, {67, 20}, {68, 20}, {69, 20},
+            {70, 20}, {71, 20}, {72, 20}, {73, 20}, {74, 20}, {75, 20}, {76, 20}, {77, 20}, {78, 32}, {79, 20},
+            {80, 31}, {81, 30}, {82, 34}, {83, 34}, {84, 65}, {85, 29}, {86, 29}, {87, 29}, {88, 20}, {89, 20},
+            {90, 20}
          })},
 
         {{"1.0", ModTypeIdTools::getName(ModTypeId::Miyabi), "Legs",
           "3.2", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "Body"},
          VGRemap({
-            {0, 19}, {1, 19}, {2, 20}, {3, 58}, {4, 98}, {5, 100}, {6, 53}, {7, 102}, {8, 53}, {9, 20},
-            {10, 61}, {11, 78}, {12, 65}, {13, 87}, {14, 86}, {15, 85}, {16, 84}, {17, 88}, {18, 65}, {19, 91},
+            {0, 18}, {1, 19}, {2, 20}, {3, 58}, {4, 98}, {5, 100}, {6, 52}, {7, 102}, {8, 52}, {9, 21},
+            {10, 61}, {11, 78}, {12, 65}, {13, 87}, {14, 86}, {15, 85}, {16, 84}, {17, 88}, {18, 29}, {19, 91},
             {20, 92}, {21, 63}, {22, 62}, {23, 59}, {24, 83}, {25, 81}, {26, 80}, {27, 79}, {28, 82}, {29, 89},
-            {30, 90}, {31, 45}, {32, 45}, {33, 46}, {34, 36}, {35, 37}, {36, 38}, {37, 38}, {38, 36}, {39, 37},
-            {40, 1}, {41, 0}, {42, 1}, {43, 1}, {44, 56}, {45, 2}, {46, 3}, {47, 27}, {48, 102}, {49, 45},
+            {30, 90}, {31, 44}, {32, 45}, {33, 46}, {34, 36}, {35, 37}, {36, 40}, {37, 38}, {38, 41}, {39, 42},
+            {40, 1}, {41, 0}, {42, 51}, {43, 50}, {44, 70}, {45, 2}, {46, 3}, {47, 27}, {48, 53}, {49, 48},
             {50, 7}, {51, 9}, {52, 10}, {53, 11}, {54, 12}, {55, 6}, {56, 8}, {57, 13}, {58, 14}, {59, 4},
             {60, 17}, {61, 15}, {62, 16}, {63, 5}, {64, 99}, {65, 101}, {66, 104}, {67, 105}, {68, 107}, {69, 112},
             {70, 106}, {71, 108}, {72, 111}, {73, 110}, {74, 113}, {75, 103}, {76, 114}, {77, 115}, {78, 109}, {79, 22},
-            {80, 57}, {81, 57}, {82, 57}, {83, 84}, {84, 57}, {85, 84}, {86, 54}, {87, 83}, {88, 54}, {89, 55},
-            {90, 60}, {91, 77}, {92, 76}, {93, 57}, {94, 84}, {95, 82}, {96, 83}
+            {80, 29}, {81, 29}, {82, 20}, {83, 20}, {84, 25}, {85, 29}, {86, 20}, {87, 20}, {88, 55}, {89, 55},
+            {90, 60}, {91, 77}, {92, 76}, {93, 25}, {94, 20}, {95, 20}, {96, 55}
          })},
 
         {{"1.0", ModTypeIdTools::getName(ModTypeId::Miyabi), "Hair",

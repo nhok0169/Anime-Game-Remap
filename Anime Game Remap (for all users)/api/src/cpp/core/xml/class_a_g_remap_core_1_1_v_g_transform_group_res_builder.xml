@@ -1,0 +1,428 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_v_g_transform_group_res_builder" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>AGRemapCore::VGTransformGroupResBuilder</compoundname>
+    <basecompoundref refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder" prot="public" virt="non-virtual">AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;::GroupedResBuilder</basecompoundref>
+    <includes refid="_v_g_transform_group_res_builder_8h" local="no">VGTransformGroupResBuilder.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a92300b355583d8dae38ced6702241888" prot="public" static="no">
+        <type><ref refid="class_a_g_remap_core_1_1_res_group_collect" kindref="compound">ResGroupCollect</ref>&lt;&gt;::GraphId</type>
+        <definition>using AGRemapCore::VGTransformGroupResBuilder::GraphId = ResGroupCollect&lt;&gt;::GraphId</definition>
+        <argsstring></argsstring>
+        <name>GraphId</name>
+        <qualifiedname>AGRemapCore::VGTransformGroupResBuilder::GraphId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" line="48" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" bodystart="48" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a53085b97e7f4e97492ef3c340b17c97b" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::VGTransformGroupResBuilder::name_</definition>
+        <argsstring></argsstring>
+        <name>name_</name>
+        <qualifiedname>AGRemapCore::VGTransformGroupResBuilder::name_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" line="69" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a8a244f5f14c640838f6aaed4a9986718" prot="private" static="no" mutable="no">
+        <type><ref refid="struct_a_g_remap_core_1_1_v_g_transform_config" kindref="compound">VGTransformConfig</ref></type>
+        <definition>VGTransformConfig AGRemapCore::VGTransformGroupResBuilder::config_</definition>
+        <argsstring></argsstring>
+        <name>config_</name>
+        <qualifiedname>AGRemapCore::VGTransformGroupResBuilder::config_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" line="70" column="31" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1ad10254934258e896a5c2e78648102ebe" prot="private" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> *</type>
+        <definition>IniFile* AGRemapCore::VGTransformGroupResBuilder::iniFile_</definition>
+        <argsstring></argsstring>
+        <name>iniFile_</name>
+        <qualifiedname>AGRemapCore::VGTransformGroupResBuilder::iniFile_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" line="71" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1ae2966017aa9c50e36b78770e6a690779" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_v_g_transform_group_resource" kindref="compound">VGTransformGroupResource</ref> &gt; &gt;</type>
+        <definition>std::vector&lt;std::shared_ptr&lt;VGTransformGroupResource&gt; &gt; AGRemapCore::VGTransformGroupResBuilder::groups_</definition>
+        <argsstring></argsstring>
+        <name>groups_</name>
+        <qualifiedname>AGRemapCore::VGTransformGroupResBuilder::groups_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" line="72" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" bodystart="72" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a436e4a3b6f0baf8aaf9bd044f0d93642" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AGRemapCore::VGTransformGroupResBuilder::VGTransformGroupResBuilder</definition>
+        <argsstring>(std::string name, VGTransformConfig config, IniFile *iniFile)</argsstring>
+        <name>VGTransformGroupResBuilder</name>
+        <qualifiedname>AGRemapCore::VGTransformGroupResBuilder::VGTransformGroupResBuilder</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type><ref refid="struct_a_g_remap_core_1_1_v_g_transform_config" kindref="compound">VGTransformConfig</ref></type>
+          <declname>config</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> *</type>
+          <declname>iniFile</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a builder of moved position buffers. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>What every built group is called </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>How each group moves its vertices (see :cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_v_g_transform_group_resource" kindref="compound">VGTransformGroupResource</ref></computeroutput>) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>iniFile</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <computeroutput>.ini</computeroutput> file the built groups are stored into <ndash/> borrowed, may be <computeroutput>nullptr</computeroutput> (then nothing is stored) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" line="57" column="13" bodyfile="src/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.cpp" bodystart="23" bodyend="24"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a4630d81ee544bca72819921731d12150" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_grouped_resource" kindref="compound">IniGroupedResource</ref> *</type>
+        <definition>IniGroupedResource * AGRemapCore::VGTransformGroupResBuilder::build</definition>
+        <argsstring>() override</argsstring>
+        <name>build</name>
+        <qualifiedname>AGRemapCore::VGTransformGroupResBuilder::build</qualifiedname>
+        <reimplements refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a39ab0721dbc274ae70e51ee9bca589c5">build</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Builds a fresh grouped resource that is **not** yet marked built
+:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The implementation keeps ownership; the returned pointer must stay valid until
+the edit finishes
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" line="59" column="32" bodyfile="src/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.cpp" bodystart="27" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a5b7c73baef381134b7dab9a6bbb3dcaa" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AGRemapCore::VGTransformGroupResBuilder::store</definition>
+        <argsstring>(IniGroupedResource &amp;resource) override</argsstring>
+        <name>store</name>
+        <qualifiedname>AGRemapCore::VGTransformGroupResBuilder::store</qualifiedname>
+        <reimplements refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a29ab622c29be739e620ecc3118a3463e">store</reimplements>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_grouped_resource" kindref="compound">IniGroupedResource</ref> &amp;</type>
+          <declname>resource</declname>
+        </param>
+        <briefdescription>
+<para>Hands a finished grouped resource to the <computeroutput>.ini</computeroutput> file it belongs to. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resource</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The grouped resource, already marked built and fully populated </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" line="60" column="18" bodyfile="src/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.cpp" bodystart="34" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1aa2115a6a74fec21b3cbfa8e5d296be75" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AGRemapCore::VGTransformGroupResBuilder::addResource</definition>
+        <argsstring>(IniGroupedResource &amp;group, const GraphId &amp;resType, IniResource &amp;resource) override</argsstring>
+        <name>addResource</name>
+        <qualifiedname>AGRemapCore::VGTransformGroupResBuilder::addResource</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_grouped_resource" kindref="compound">IniGroupedResource</ref> &amp;</type>
+          <declname>group</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a92300b355583d8dae38ced6702241888" kindref="member">GraphId</ref> &amp;</type>
+          <declname>resType</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_resource" kindref="compound">IniResource</ref> &amp;</type>
+          <declname>resource</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" line="61" column="18" bodyfile="src/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.cpp" bodystart="48" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a45e018747234e7c4d6f2a11a2a7d56d5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::vector&lt; std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_v_g_transform_group_resource" kindref="compound">VGTransformGroupResource</ref> &gt; &gt; &amp;</type>
+        <definition>const std::vector&lt; std::shared_ptr&lt; VGTransformGroupResource &gt; &gt; &amp; AGRemapCore::VGTransformGroupResBuilder::groups</definition>
+        <argsstring>() const</argsstring>
+        <name>groups</name>
+        <qualifiedname>AGRemapCore::VGTransformGroupResBuilder::groups</qualifiedname>
+        <briefdescription>
+<para>The groups built so far <ndash/> owned here, shared with the <computeroutput>.ini</computeroutput> file once stored. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" line="66" column="31" bodyfile="src/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.cpp" bodystart="68" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a92cc4e94f7fd4d50f0ee13a498158de6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;::GroupedResBuilder::beginGroup</definition>
+        <argsstring>(const std::optional&lt; Z3Predicate &gt; &amp;query)</argsstring>
+        <name>beginGroup</name>
+        <qualifiedname>AGRemapCore::ResGroupCollect::GroupedResBuilder::beginGroup</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_v_g_merge_group_res_builder_1af8a961bdef496884d9d7f4285f47698e">beginGroup</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_v_g_split_group_res_builder_1ac4003ce25d6d5fb26669841e930b8261">beginGroup</reimplementedby>
+        <param>
+          <type>const std::optional&lt; <ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref> &gt; &amp;</type>
+          <declname>query</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Announces which group #build is about to be called for, as the query every
+resource in it co-occurs under :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+A group is one SATISFIABLE STATE of the mod -- one ``$swapvar`` branch of a
+merged master, one combination of independent toggles -- and this is what
+identifies it. A builder whose output depends on which state it is looking at
+needs this: the alternative is to count calls and index into a list, which is
+only correct when the caller&apos;s own ordering of the states happens to match the
+order they are collected in, and conditions in an ``.ini`` are not ordered.
+
+Test a candidate against it with #combineQueries followed by
+:cpp:func:`Z3Predicate::isSatisfiable`; reparent it into the candidates&apos; own
+:cpp:class:`Z3Context` ONCE rather than per candidate, since combining across
+contexts is a full render/re-parse round trip
+
+.. note::
+   Empty when the group carries no query at all, which is a group of one
+   unconditional resource. Default: does nothing
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>query</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The query every resource in the group co-occurs under </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="227" column="34" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="227" bodyend="227"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a826316b4f5b2e90beff9381ac9c884e9" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;::GroupedResBuilder::addResource</definition>
+        <argsstring>(IniGroupedResource &amp;group, const GraphId &amp;resType, IniResource &amp;resource)=0</argsstring>
+        <name>addResource</name>
+        <qualifiedname>AGRemapCore::ResGroupCollect::GroupedResBuilder::addResource</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_grouped_resource" kindref="compound">IniGroupedResource</ref> &amp;</type>
+          <declname>group</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a92300b355583d8dae38ced6702241888" kindref="member">GraphId</ref> &amp;</type>
+          <declname>resType</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_resource" kindref="compound">IniResource</ref> &amp;</type>
+          <declname>resource</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Files one built model into a grouped resource, under the resource type it
+belongs to :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+Not :cpp:func:`IniGroupedResource::addResource` directly: that keys by a plain
+``std::string`` resource-type name, while a group here is keyed by a whole mod
+object -- and the `Python`_-facing grouped resource stores these somewhere
+entirely different from the C++ one (see ``PyIniGroupedResource``). Both are
+the implementation&apos;s business
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>group</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The grouped resource to file into </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>resType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod object for the type of resource </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>resource</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The built model. Ownership stays wherever it already was </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="253" column="34"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+This class inherits from :cpp:class:`ResGroupCollect::GroupedResBuilder`
+
+The plain-C++ builder of an :cpp:class:`VGTransformGroupResource` for a :cpp:class:`ResGroupCollect` -- a mesh&apos;s
+positions moved by the vertex groups of the same state of the mod -- the same three steps as :cpp:class:`TexGuideGroupResBuilder`:
+:cpp:func:`build` makes a fresh, not-yet-built group, :cpp:func:`addResource` files each member the collect built into
+it, and :cpp:func:`store` hands the finished group to the ``.ini`` file&apos;s :cpp:func:`IniFile::getGroupedResources`
+:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+.. note::
+   **The member is COPIED into the group**, for the reason :cpp:class:`VGSplitGroupResBuilder`&apos;s note gives: the
+   collect&apos;s member lives only as long as the edit. The position buffer the group writes is copied as an
+   :cpp:class:`IniFixResource`, an input it only reads as a plain :cpp:class:`IniResource` of its type and path
+</verbatim> </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;::GroupedResBuilder</label>
+        <link refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder"/>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::VGTransformGroupResBuilder</label>
+        <link refid="class_a_g_remap_core_1_1_v_g_transform_group_res_builder"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="5">
+        <label>AGRemapCore::BaseIniClassifier</label>
+        <link refid="class_a_g_remap_core_1_1_base_ini_classifier"/>
+      </node>
+      <node id="4">
+        <label>AGRemapCore::IniFile</label>
+        <link refid="class_a_g_remap_core_1_1_ini_file"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>iniClassifier_</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>z3Ctx_</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;::GroupedResBuilder</label>
+        <link refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder"/>
+      </node>
+      <node id="3">
+        <label>AGRemapCore::VGTransformConfig</label>
+        <link refid="struct_a_g_remap_core_1_1_v_g_transform_config"/>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::VGTransformGroupResBuilder</label>
+        <link refid="class_a_g_remap_core_1_1_v_g_transform_group_res_builder"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>config_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>iniFile_</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>AGRemapCore::Z3Context</label>
+        <link refid="class_a_g_remap_core_1_1_z3_context"/>
+      </node>
+    </collaborationgraph>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" line="46" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.h" bodystart="46" bodyend="73"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1aa2115a6a74fec21b3cbfa8e5d296be75" prot="public" virt="non-virtual"><scope>AGRemapCore::VGTransformGroupResBuilder</scope><name>addResource</name></member>
+      <member refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a826316b4f5b2e90beff9381ac9c884e9" prot="public" virt="pure-virtual" ambiguityscope="AGRemapCore::ResGroupCollect::GroupedResBuilder::"><scope>AGRemapCore::VGTransformGroupResBuilder</scope><name>addResource</name></member>
+      <member refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a92cc4e94f7fd4d50f0ee13a498158de6" prot="public" virt="virtual"><scope>AGRemapCore::VGTransformGroupResBuilder</scope><name>beginGroup</name></member>
+      <member refid="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a4630d81ee544bca72819921731d12150" prot="public" virt="virtual"><scope>AGRemapCore::VGTransformGroupResBuilder</scope><name>build</name></member>
+      <member refid="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a8a244f5f14c640838f6aaed4a9986718" prot="private" virt="non-virtual"><scope>AGRemapCore::VGTransformGroupResBuilder</scope><name>config_</name></member>
+      <member refid="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a92300b355583d8dae38ced6702241888" prot="public" virt="non-virtual"><scope>AGRemapCore::VGTransformGroupResBuilder</scope><name>GraphId</name></member>
+      <member refid="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a45e018747234e7c4d6f2a11a2a7d56d5" prot="public" virt="non-virtual"><scope>AGRemapCore::VGTransformGroupResBuilder</scope><name>groups</name></member>
+      <member refid="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1ae2966017aa9c50e36b78770e6a690779" prot="private" virt="non-virtual"><scope>AGRemapCore::VGTransformGroupResBuilder</scope><name>groups_</name></member>
+      <member refid="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1ad10254934258e896a5c2e78648102ebe" prot="private" virt="non-virtual"><scope>AGRemapCore::VGTransformGroupResBuilder</scope><name>iniFile_</name></member>
+      <member refid="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a53085b97e7f4e97492ef3c340b17c97b" prot="private" virt="non-virtual"><scope>AGRemapCore::VGTransformGroupResBuilder</scope><name>name_</name></member>
+      <member refid="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a5b7c73baef381134b7dab9a6bbb3dcaa" prot="public" virt="virtual"><scope>AGRemapCore::VGTransformGroupResBuilder</scope><name>store</name></member>
+      <member refid="class_a_g_remap_core_1_1_v_g_transform_group_res_builder_1a436e4a3b6f0baf8aaf9bd044f0d93642" prot="public" virt="non-virtual"><scope>AGRemapCore::VGTransformGroupResBuilder</scope><name>VGTransformGroupResBuilder</name></member>
+      <member refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a2086e068e6e5148293c3b7033f84b100" prot="public" virt="virtual"><scope>AGRemapCore::VGTransformGroupResBuilder</scope><name>~GroupedResBuilder</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -201,6 +201,15 @@ namespace AGRemapCore {
             };
 
             /**
+             * @brief The table a draw's vertex shader reads its world matrices from, and the rows of it that turn the normals
+             */
+            struct World {
+                std::string reg;                                    //!< the register, eg. ``vs-cb1``
+                int rows = 0;                                       //!< how many rows (four floats each) the table has
+                std::vector<int> normalRows;                        //!< the rows that turn the normals
+            };
+
+            /**
              * @brief
              @rst
              A game texture of the source's that every draw of hers reads and that the target's draws read their own of (her
@@ -269,6 +278,8 @@ namespace AGRemapCore {
                 // ---- the pair's choices over versioned tables
                 std::vector<Pass> passes;                       //!< the passes extras and frozen registers are drawn in: their shaders are DrawPasses rows
                 std::vector<std::string> projectedPasses;       //!< the passes (their ``drawPass``) that tint a surface through ``TEXCOORD2``: a texcoord narrowed to 20 bytes keeps it for them
+                std::string insideFront;                       //!< the winding (3dmigoto's ``front``) that makes the game's back faces front ones, for drawing the inside of cloth in those passes
+                World insideWorld;                             //!< the table whose normal rows are negated for that draw, as the game turns the normal of a back face round
             };
 
             // ---- the types of the parser's decisions, which the fixer reads

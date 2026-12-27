@@ -457,6 +457,30 @@ namespace AGRemapCore {
                 }
                 return strides;
             }, "strides")));
+            //      ... and the texcoords each component's own sections bind, whichever of them does
+            steps.push_back(apply(Apply::of<L::Names, L::Values, L::Hashes>({"own", "firstValue", "sourceHashes"}, [&T, iniFile](const L::Names& own, const L::Values& first, const L::Hashes& hashes) {
+                L::ByComponent texcoords;
+                for (const auto& [c, t] : T.routes) {
+                    auto& names = texcoords[c];
+                    for (const std::string& n : own) {
+                        bool ofComponent = false;
+                        for (const auto& [kind, obj] : hashKinds()) {
+                            ofComponent = ofComponent || isHash(firstOf(first, n, K::Hash), hashes.at({c, kind}));
+                        }
+                        if (!ofComponent) {
+                            continue;
+                        }
+                        auto graph = iniFile->sectionGraph(n);
+                        for (const Row& r : C::rowsOf(graph, K::Vb1)) {
+                            const std::string name = N::removeRefPrefix(r.value);
+                            if (!contains(names, name)) {
+                                names.push_back(name);
+                            }
+                        }
+                    }
+                }
+                return texcoords;
+            }, "texcoords")));
 
             // ---- a mesh two components' sections both draw: the index ranges each component's sections draw, by ib resource -- a
             //      section binding no ib draws the one its hash's other sections bind, when they bind exactly one
@@ -862,7 +886,9 @@ namespace AGRemapCore {
                                                                                 toModName, SOURCE + c, FROM, TO));
 
             // ---- her game texture for each role the mod recolours by no hash: an override of the fix's own on the target's hash --
-            //      or, where the mod recolours it (maybe only under a toggle), bound FIRST in each copy that recolours it
+            //      or, where the mod recolours it (maybe only under a toggle), bound FIRST in each copy that recolours it.
+            //      The override runs before every other on its hash (3DMigoto: the lowest match_priority first, the last `this`
+            //      wins), so a recolour in an .ini not linked to this one still wins
             struct Fallback { std::string role, Role, src, dst; };
             std::vector<Fallback> fallbacks;
             for (const Texture& tex : at(T.textures, c)) {
@@ -880,7 +906,7 @@ namespace AGRemapCore {
                 if (recolouredHashes.count(lower(fb.src))) {
                     recoloured.emplace_back(fb.role, fb.Role);
                 } else {
-                    overrides.push_back({K::TextureOverride + dl(fb.Role), {{K::Hash, fb.dst}, {K::This, K::Resource + dl(fb.Role)}}});
+                    overrides.push_back({K::TextureOverride + dl(fb.Role), {{K::Hash, fb.dst}, {K::MatchPriority, "-100"}, {K::This, K::Resource + dl(fb.Role)}}});
                 }
                 FileDownloadCreate<>::File file;
                 file.file = dl(fb.Role) + ".dds";
@@ -957,6 +983,16 @@ namespace AGRemapCore {
                 for (const Pass& pass : passes) {
                     if (const std::optional<std::string> cull = S.getDrawPass(second + TextTools::capitalize(slot), pass.drawPass + ".cull", FROM)) {
                         crossCulls.push_back({slot, pass.label, pass.filterIndex, *cull, graph("crossCull_" + slot + pass.label)});
+                    }
+                }
+            }
+            // ... and one her own draw culls and the draw this component goes to culls otherwise: every draw of it runs in such a section too
+            std::vector<Pair> ownCulls;                 // (the pass's filter_index, its cull)
+            for (const auto& [slot, s] : at(T.slots, c)) {
+                for (const Pass& pass : passes) {
+                    const std::optional<std::string> cull = S.getDrawPass(c + TextTools::capitalize(slot), pass.drawPass + ".cull", FROM);
+                    if (cull.has_value() && cull != TT.getDrawPass(t + TextTools::capitalize(slot), pass.drawPass + ".cull", TO)) {
+                        ownCulls.emplace_back(pass.filterIndex, *cull);
                     }
                 }
             }
@@ -1276,7 +1312,8 @@ namespace AGRemapCore {
             }
 
             // ---- 2d. a narrowed texcoord keeps TEXCOORD3 where the target's draw reads TEXCOORD2 too: for the passes that read that one,
-            //          the copy that keeps it, its lines as lists the texcoord section runs
+            //          the copy that keeps it, in a list per texcoord the component's sections bind, run right after each line that
+            //          binds it (a mod may bind it again in the section that draws)
             std::vector<std::string> projected;
             if (fromStride > toStride) {
                 for (const Pass& pass : passes) {
@@ -1289,33 +1326,47 @@ namespace AGRemapCore {
             //         section); the texcoord where the two strides differ, and one a section borrows from another component
             steps.push_back(named_("blend", collect({{graph("blend"), "vb2"}, {graph("position"), "vb2"}}, K::Blend, blend)));
             const std::vector<GraphId> holders = [&slots, &graph]() { auto all = slots; all.push_back(graph("blend")); all.push_back(graph("position")); return all; }();
+            std::string projectedWhen;
+            for (const std::string& pass : projected) {
+                projectedWhen += (projectedWhen.empty() ? "" : " || ") + pass;
+            }
+            const std::string insideName = toModName + K::Remap + "Inside", insideRes = K::Resource + insideName;
+            std::set<std::string> texcoords;
             if (!projected.empty()) {
-                steps.push_back(named_("projected", std::make_unique<GraphCopy<>>(graph("texcoord"), graph("projected"), [iniFile](const Section&, const ContentPart& part, std::size_t i) {
-                    const auto line = part.getByInd(static_cast<long long>(i));
-                    const std::string key = lower(stripped(line.first));
-                    return key == K::Vb1 || (key == K::Run && iniFile->getIfTemplates().count(stripped(line.second)) > 0);
-                })));
+                const std::string fadeList = "CommandList" + toModName + K::Remap + "Projected";
+                std::vector<Section*> lists;
+                for (const std::string& n : found<ByComponent>(parser, "texcoords").at(c)) {
+                    const auto declared = strides.find(n);
+                    if ((declared == strides.end() ? fromStride : declared->second) == fromStride) {
+                        texcoords.insert(n);
+                        lists.push_back(section(SectionText(*z3, fadeList + n).open(projectedWhen).key(insideRes + "Texcoord", n).key(K::Vb1, n).close().build()));
+                    }
+                }
+                auto create = std::make_unique<GraphCreate<>>(graph("projected"), nullptr);
+                create->z3 = z3;
+                create->sectionsOf = [lists](std::size_t group) { return group == 0 ? lists : std::vector<Section*>{}; };
+                steps.push_back(named_("projected", std::move(create)));
                 auto* restride = keep(f, std::make_unique<BufRestrideReplace<>>(graph("RemapProjectedTexcoord"), TemplateFixer::resEditConfig(), "texcoord",
                                                                                 texcoordLayout(fromStride), texcoordLayout(toStride), texcoordFill(), "Projected"));
-                steps.push_back(named_("projected", collect({{graph("projected"), K::Vb1}}, "texcoord", restride,
-                    [&strides, fromStride](const std::string&, const std::string& value, const Collect::IterData&) {
-                        const auto declared = strides.find(N::removeRefPrefix(value));
-                        return (declared == strides.end() ? fromStride : declared->second) == fromStride;
-                    })));
-                steps.push_back(named_("projected", objEdit({
+                steps.push_back(named_("projected", collect({{graph("projected"), K::Vb1}}, "texcoord", restride)));
+                // the layout with its two texture coordinates' names swapped: narrowed, it is a buffer FRONT faces read the back faces' from
+                auto insideLayout = texcoordLayout(fromStride);
+                std::swap(insideLayout.at(1), insideLayout.at(4));
+                auto* inside = keep(f, std::make_unique<BufRestrideReplace<>>(graph("RemapInsideTexcoord"), TemplateFixer::resEditConfig(), "texcoord",
+                                                                              std::move(insideLayout), texcoordLayout(toStride), texcoordFill(), "Inside"));
+                steps.push_back(named_("projected", collect({{graph("projected"), insideRes + "Texcoord"}}, "texcoord", inside)));
+                Edit::PartEdit* runList = reg(std::make_unique<RegAnchorAdd<>>(std::vector<std::string>{K::Vb1}, [texcoords, fadeList, insideRes](const std::string&, const std::string& value) {
+                    const std::string name = N::removeRefPrefix(value);
+                    return std::optional<std::vector<Pair>>({texcoords.count(name) ? Pair(K::Run, fadeList + name) : Pair(insideRes + "Texcoord", K::Null)});
+                }));
+                std::vector<std::pair<ModObj, std::vector<Edit::PartEdit*>>> edits = {
+                    {obj("projected"), {reg(newVals({{insideRes + "Texcoord", fromOld([](const std::string& old) { return "ref " + N::removeRefPrefix(old); })}}))}},
                     {obj("RemapProjectedTexcoord"), {reg(newVals({{K::Stride, RegNewVals<>::NewVal(std::to_string(toStride))}}))}},
-                    {obj("projected"), {graphEdit(std::make_unique<GraphRename<>>([list = "CommandList" + toModName + K::Remap + "Projected"](const std::string& name) {
-                        return list + (name.rfind(K::TextureOverride, 0) == 0 ? name.substr(K::TextureOverride.size()) : name);
-                    }))}}})));
-                std::string when;
-                for (const std::string& pass : projected) {
-                    when += (when.empty() ? "" : " || ") + pass;
+                    {obj("RemapInsideTexcoord"), {reg(newVals({{K::Stride, RegNewVals<>::NewVal(std::to_string(toStride))}}))}}, {obj("texcoord"), {runList}}};
+                for (const GraphId& g : holders) {
+                    edits.push_back({g.modObj, {runList}});
                 }
-                steps.push_back(named_("projected", std::make_unique<GraphInherit<>>(graph("texcoord"), graph("projected"), K::Run, true, nullptr,
-                    [z3, section, when](GraphCopy<>::Graph&, const GraphInherit<>::KVPs& kvps, IniFile*, const ModType*, const std::string&) -> GraphInherit<>::AddEdit {
-                        return std::shared_ptr<GraphInherit<>::GraphEdit>(std::make_shared<RegIfTemplateAdd<>>(
-                            section(SectionText(*z3, "").open(when).keys(kvps).close().build()), RegIfTemplateAdd<>::Position::Bottom));
-                    })));
+                steps.push_back(named_("projected", objEdit(edits)));
             }
             if (fromStride != toStride) {
                 auto* restride = keep(f, std::make_unique<BufRestrideReplace<>>(graph("RemapTexcoord"), TemplateFixer::resEditConfig(), "texcoord",
@@ -1450,6 +1501,131 @@ namespace AGRemapCore {
                 auto create = std::make_unique<GraphCreate<>>(graph("headLists"), nullptr);
                 create->plainSections = [headLists]() { return headLists; };
                 steps.push_back(named_("head", std::move(create)));
+            }
+
+            // ---- 5c. the inside of cloth in the passes that read TEXCOORD2: back faces are textured through TEXCOORD3, which the
+            //          texcoord bound there has no room for, so each draw's back faces are drawn once more as front ones, with the
+            //          buffer holding TEXCOORD3 as their TEXCOORD0 and their normals turned round -- a list per draw range, and none for
+            //          a cross draw whose slot culls them
+            std::vector<std::string> ranges;            // this component's draw ranges
+            for (const std::string& n : ownSections) {
+                auto sectionGraph = iniFile->sectionGraph(n);
+                for (const Row& r : GraphCollect<>::rowsOf(sectionGraph, K::DrawIndexed)) {
+                    if (!contains(ranges, stripped(r.value))) {
+                        ranges.push_back(stripped(r.value));
+                    }
+                }
+            }
+            if (!texcoords.empty()) {
+                std::vector<std::string> values = ranges;
+                std::vector<std::string> insideCross;
+                for (const auto& [first, second, slot] : crossCopies) {
+                    if (std::none_of(crossCulls.begin(), crossCulls.end(), [&slot = slot, &passes, &T](const CrossCull& cull) {
+                            return cull.slot == slot && std::any_of(passes.begin(), passes.end(), [&cull, &T](const Pass& pass) {
+                                return pass.filterIndex == cull.filterIndex && contains(T.projectedPasses, pass.drawPass); });
+                        })) {
+                        insideCross.push_back(slot);
+                    }
+                }
+                const auto& crossDraws = found<Positions>(parser, "crossDraws");
+                for (const Row& r : insideCross.empty() ? Rows{} : found<Rows>(parser, "drawRows")) {
+                    if (std::any_of(moved.begin(), moved.end(), [&crossDraws, &r](const Pair& pair) { return crossDraws.at(pair).count({r.section, r.position, r.line}) > 0; })
+                            && !contains(values, stripped(r.value))) {
+                        values.push_back(stripped(r.value));
+                    }
+                }
+                const std::string flipFile = dl("Inside") + "Flip.hlsl", rows = std::to_string(T.insideWorld.rows);
+                std::map<std::string, std::string> insides;
+                std::vector<Section*> lists;
+                for (std::size_t i = 0; i < values.size(); ++i) {
+                    const std::string n = std::to_string(i);
+                    insides[values[i]] = "CommandList" + insideName + n;
+                    lists.push_back(section(SectionText(*z3, "CommandList" + insideName + n).open(projectedWhen).open(insideRes + "Texcoord !== null")
+                                                .key(K::Run, K::CustomShader + insideName + "Flip").key(K::Run, K::CustomShader + insideName + n).close().close().build()));
+                    lists.push_back(section(SectionText(*z3, K::CustomShader + insideName + n).keys({
+                        {K::Front, T.insideFront}, {K::Cull, "back"}, {K::RasterizerStateMerge, "true"}, {insideRes + "Front", "ref vb1"},
+                        {K::Vb1, insideRes + "Texcoord"}, {insideRes + "World", "ref " + T.insideWorld.reg}, {T.insideWorld.reg, insideRes + "Flipped"},
+                        {K::DrawIndexed, values[i]}, {K::Vb1, insideRes + "Front"}, {T.insideWorld.reg, insideRes + "World"}}).build()));
+                }
+                if (!insides.empty()) {
+                    lists.push_back(section(SectionText(*z3, K::CustomShader + insideName + "Flip").keys({
+                        {K::Cs, flipFile}, {"cs-cb12", "ref " + T.insideWorld.reg}, {"cs-u7", insideRes + "FlippedRows"}, {K::Dispatch, "1, 1, 1"}, {"cs-u7", "null"},
+                        {"cs-cb12", "null"}, {insideRes + "Flipped", "copy " + insideRes + "FlippedRows"}}).build()));
+                    Edit::PartEdit* runInside = reg(std::make_unique<RegAnchorAdd<>>(std::vector<std::string>{K::DrawIndexed}, [insides](const std::string&, const std::string& value) {
+                        const auto it = insides.find(stripped(value));
+                        return it != insides.end() ? std::optional<std::vector<Pair>>({{K::Run, it->second}}) : std::nullopt;
+                    }));
+                    std::vector<std::pair<ModObj, std::vector<Edit::PartEdit*>>> edits = {{obj("ib"), {runInside}}};
+                    for (const GraphId& s : slots) {
+                        edits.push_back({s.modObj, {runInside}});
+                    }
+                    for (const std::string& slot : insideCross) {
+                        edits.push_back({obj("cross_" + slot), {runInside}});
+                    }
+                    steps.push_back(named_("inside", objEdit(edits)));
+                    auto create = std::make_unique<GraphCreate<>>(graph("insideLists"), nullptr);
+                    create->z3 = z3;
+                    create->sectionsOf = [lists](std::size_t group) { return group == 0 ? lists : std::vector<Section*>{}; };
+                    steps.push_back(named_("inside", std::move(create)));
+                    auto resources = std::make_unique<GraphCreate<>>(graph("insideResources"), nullptr);
+                    const GraphCreate<>::PlainSections declared = {{insideRes + "Texcoord", {}}, {insideRes + "Front", {}}, {insideRes + "World", {}},
+                        {insideRes + "Flipped", {{K::Type, "Buffer"}}}, {insideRes + "FlippedRows", {{K::Type, "RWStructuredBuffer"}, {K::Stride, "16"}, {K::Array, rows}}}};
+                    resources->plainSections = [declared]() { return declared; };
+                    steps.push_back(named_("inside", std::move(resources)));
+                    std::string isNormal;
+                    for (const int row : T.insideWorld.normalRows) {
+                        isNormal += (isNormal.empty() ? "row == " : " || row == ") + std::to_string(row);
+                    }
+                    const std::string shader =
+                        "// a draw's world matrices, the ones for its normals negated\n"
+                        "cbuffer World : register(b12) { uint4 world[" + rows + "]; }\n"
+                        "RWStructuredBuffer<uint4> flipped : register(u7);\n\n"
+                        "[numthreads(" + rows + ", 1, 1)]\n"
+                        "void main(uint row : SV_DispatchThreadID)\n{\n"
+                        "    flipped[row] = (" + isNormal + ") ? world[row] ^ 0x80000000 : world[row];\n}\n";
+                    std::unordered_map<std::string, std::vector<std::uint8_t>> shaders = {{flipFile, std::vector<std::uint8_t>(shader.begin(), shader.end())}};
+                    auto* write = keep(f, std::make_unique<FileRefAdd<>>(std::move(shaders), TemplateFixer::resEditConfig()));
+                    steps.push_back(named_("inside", collect({{graph("insideLists"), K::Cs}}, "flip", write)));
+                }
+            }
+
+            // ---- 5d. the draws of a slot she culls and the skin's draw does not:
+            //          if ps == <a culled pass> / run = <the draw, culled> / else / <the draw>  -- a list per draw range
+            if (!ownCulls.empty() && !ranges.empty()) {
+                const std::string culledName = toModName + K::Remap + "Culled";
+                std::map<std::string, std::string> whens;                               // each cull's passes
+                for (const auto& [filterIndex, cull] : ownCulls) {
+                    std::string& when = whens[cull];
+                    when += (when.empty() ? "ps == " : " || ps == ") + filterIndex;
+                }
+                std::map<std::string, std::string> culleds;
+                std::vector<Section*> lists;
+                for (std::size_t i = 0; i < ranges.size(); ++i) {
+                    const std::string n = std::to_string(i);
+                    culleds[ranges[i]] = "CommandList" + culledName + n;
+                    SectionText text(*z3, "CommandList" + culledName + n);
+                    bool isFirst = true;
+                    for (const auto& [cull, when] : whens) {
+                        const std::string name = K::CustomShader + culledName + n + TextTools::capitalize(cull);
+                        (isFirst ? text.open(when) : text.orElseIf(when)).key(K::Run, name);
+                        isFirst = false;
+                        lists.push_back(section(SectionText(*z3, name).keys({{K::Cull, cull}, {K::RasterizerStateMerge, "true"}, {K::DrawIndexed, ranges[i]}}).build()));
+                    }
+                    lists.push_back(section(text.orElse().key(K::DrawIndexed, ranges[i]).close().build()));
+                }
+                Edit::PartEdit* runCulled = reg(std::make_unique<RegAnchorAdd<>>(std::vector<std::string>{K::DrawIndexed}, [culleds](const std::string&, const std::string& value) {
+                    const auto it = culleds.find(stripped(value));
+                    return it != culleds.end() ? std::optional<std::vector<Pair>>({{K::Run, it->second}}) : std::nullopt;
+                }, RegAnchorAdd<>::Placement::Replace));
+                std::vector<std::pair<ModObj, std::vector<Edit::PartEdit*>>> edits = {{obj("ib"), {runCulled}}};
+                for (const GraphId& s : slots) {
+                    edits.push_back({s.modObj, {runCulled}});
+                }
+                steps.push_back(named_("culled", objEdit(edits)));
+                auto create = std::make_unique<GraphCreate<>>(graph("culledLists"), nullptr);
+                create->z3 = z3;
+                create->sectionsOf = [lists](std::size_t group) { return group == 0 ? lists : std::vector<Section*>{}; };
+                steps.push_back(named_("culled", std::move(create)));
             }
 
             // ---- 6. her game textures: the overrides, the raw light map downloads (an undo deletes what the fix's sections name),

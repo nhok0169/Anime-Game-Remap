@@ -4360,6 +4360,7 @@
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1a8e9a79c5a160e3302a90b3603c9ac2e1" kind="variable"><name>BlendKeepTarget</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1a8b5e1a917e7333734da9f01a3ef79da6" kind="variable"><name>GIMIColourTarget</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1afd06efb3988d179784059a98937fea20" kind="variable"><name>Cull</name></member>
+    <member refid="class_a_g_remap_core_1_1_ini_keywords_1aa477e12276fa85c888609d3ee3c2e236" kind="variable"><name>Front</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1afb4b40d73c79b528536a1423ba08a0d4" kind="variable"><name>RasterizerStateMerge</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1ad6f8395e7da70f7687014f796d0e5a4b" kind="variable"><name>DepthStencilStateMerge</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1ae5965800170f3fc83682100ecd6d61d5" kind="variable"><name>DepthFunc</name></member>
@@ -8370,6 +8371,8 @@
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1ad627845af2cb3d6c2e50136152f71c0e" kind="variable"><name>downloads</name></member>
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a6bc9153b2150f21839e018de7dbd14a2" kind="variable"><name>passes</name></member>
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a098b3eabd00c090a6ef69403c983b02b" kind="variable"><name>projectedPasses</name></member>
+    <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a6a5c680eb71682f1dc6bdf4e886d2b5b" kind="variable"><name>insideFront</name></member>
+    <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a23d662608da8df44b44cc1313ed427f9" kind="variable"><name>insideWorld</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_shader_filter_tags_1_1_tag" kind="struct"><name>AGRemapCore::ShaderFilterTags::Tag</name>
     <member refid="struct_a_g_remap_core_1_1_shader_filter_tags_1_1_tag_1a261b38f62b034dfc2f216f8f138da783" kind="variable"><name>shaderHash</name></member>
@@ -9605,6 +9608,11 @@
     <member refid="class_a_g_remap_core_1_1_remap_ini_resource_mixin_1a5808b71b65e90b59fe5cab5e85c7bae1" kind="function"><name>hasRequired</name></member>
     <member refid="class_a_g_remap_core_1_1_v_g_transform_group_resource_1a1e02bd63983c9adf7dae46492f19c2bf" kind="function"><name>transform</name></member>
     <member refid="class_a_g_remap_core_1_1_v_g_transform_group_resource_1aee193c8aa7ae93d4a95bd8ca041b49d2" kind="function"><name>_fix</name></member>
+  </compound>
+  <compound refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_world" kind="struct"><name>AGRemapCore::ZZMIList::World</name>
+    <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_world_1a4e637f2c271820dd6cbe3974ce51cb52" kind="variable"><name>reg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_world_1a8721a16d72c27d398e3d4587c34a0284" kind="variable"><name>rows</name></member>
+    <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_world_1ad7c5e7af2d601a37294a2057da1d545f" kind="variable"><name>normalRows</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_w_w_m_i_blend" kind="class"><name>AGRemapCore::WWMIBlend</name>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_blend_1a22e8b6c4a4cdeb4a6a8c8925ee86d086" kind="variable"><name>PositionStride</name></member>

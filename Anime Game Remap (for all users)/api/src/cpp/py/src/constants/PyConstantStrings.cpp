@@ -616,6 +616,9 @@ The render target a GI character's draw writes its colour to (``o1``, the G-buff
         .def_readonly_static("Cull", &AGRC::IniKeywords::Cull, py::doc(R"doc(
 A ``[CustomShader...]``'s cull mode
         )doc"))
+        .def_readonly_static("Front", &AGRC::IniKeywords::Front, py::doc(R"doc(
+Which winding a ``[CustomShader...]`` counts as a front face
+        )doc"))
         .def_readonly_static("RasterizerStateMerge", &AGRC::IniKeywords::RasterizerStateMerge, py::doc(R"doc(
 Whether a ``[CustomShader...]`` merges its rasterizer keys into the game's state
         )doc"))

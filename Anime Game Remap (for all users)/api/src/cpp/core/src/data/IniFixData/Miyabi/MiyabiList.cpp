@@ -189,6 +189,8 @@ namespace AGRemapCore {
         // component the fix touches draws with the same two), each given a filter_index
         t.passes = {{"MainPS", "BodyA", "main", "51840.1"}, {"OutlinePS", "BodyA", "outline", "51840.2"}, {"FadePS", "BodyA", "fade", "51840.3"}};
         t.projectedPasses = {"fade"};                   // NO TABLE YET
+        t.insideFront = "clockwise";                    // NO TABLE YET
+        t.insideWorld = {"vs-cb1", 29, {4, 5, 6}};      // NO TABLE YET
         return t;
     }
 

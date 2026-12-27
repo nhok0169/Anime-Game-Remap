@@ -1032,6 +1032,14 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             Which winding a ``[CustomShader...]`` counts as a front face
+             @endrst
+             */
+            static inline const std::string Front = "front";
+
+            /**
+             * @brief
+             @rst
              Whether a ``[CustomShader...]`` merges its rasterizer keys into the game's state
              @endrst
              */

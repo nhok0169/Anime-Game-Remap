@@ -94,6 +94,13 @@ is missing, the target's table is used whole
         .def_readwrite("liveRows", &L::Merged::liveRows, "List[:class:`int`]: the rows (four floats each) the game animates")
         .def_readwrite("rows", &L::Merged::rows, ":class:`int`: how many rows the table has");
 
+    py::class_<L::World>(list, "World", "The table a draw's vertex shader reads its world matrices from, and the rows of it that turn the normals")
+        .def(py::init([](std::string reg, int rows, std::vector<int> normalRows) { return L::World{std::move(reg), rows, std::move(normalRows)}; }),
+             py::arg("reg"), py::arg("rows"), py::arg("normalRows"))
+        .def_readwrite("reg", &L::World::reg, ":class:`str`: the register, eg. ``vs-cb1``")
+        .def_readwrite("rows", &L::World::rows, ":class:`int`: how many rows (four floats each) the table has")
+        .def_readwrite("normalRows", &L::World::normalRows, "List[:class:`int`]: the rows that turn the normals");
+
     py::class_<L::GameTexture>(list, "GameTexture", "A game texture of the source's that every draw of hers reads (her matcap), bound at its register in each drawn copy of a component from her download ``<source><Role>.dds``")
         .def(py::init([](std::string role, std::string reg) { return L::GameTexture{std::move(role), std::move(reg)}; }),
              py::arg("role"), py::arg("reg"))
@@ -136,6 +143,8 @@ The pair's own data: what it decides. The fields marked NO TABLE YET are game da
         .def_readwrite("roleRegs", &L::Table::roleRegs, "Dict[:class:`str`, Dict[:class:`str`, :class:`str`]]: each pass's register of each role it reads (``main`` lists every role) -- NO TABLE YET")
         .def_readwrite("passes", &L::Table::passes, "List[:class:`ZZMIList.Pass`]: the passes extras and frozen registers are drawn in: their shaders are ``DrawPasses`` rows")
         .def_readwrite("projectedPasses", &L::Table::projectedPasses, "List[:class:`str`]: the passes (their ``drawPass``) that tint a surface through ``TEXCOORD2``: a texcoord narrowed to 20 bytes keeps it for them")
+        .def_readwrite("insideFront", &L::Table::insideFront, ":class:`str`: the winding (3dmigoto's ``front``) that makes the game's back faces front ones, for drawing the inside of cloth in those passes -- NO TABLE YET")
+        .def_readwrite("insideWorld", &L::Table::insideWorld, ":class:`ZZMIList.World`: the table whose normal rows are negated for that draw, as the game turns the normal of a back face round -- NO TABLE YET")
         .def_readwrite("extras", &L::Table::extras, "List[Tuple[:class:`str`, List[:class:`ZZMIList.Extra`]]]: each component's extra objects -- NO TABLE YET")
         .def_readwrite("frozen", &L::Table::frozen, "List[Tuple[:class:`str`, List[:class:`ZZMIList.Frozen`]]]: each component's frozen registers, per game version -- NO TABLE YET")
         .def_readwrite("merged", &L::Table::merged, "List[Tuple[:class:`str`, List[:class:`ZZMIList.Merged`]]]: each component's tables the game animates in one pass -- NO TABLE YET")

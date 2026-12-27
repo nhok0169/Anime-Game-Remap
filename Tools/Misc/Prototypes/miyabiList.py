@@ -55,6 +55,22 @@ TEXCOORD_LAYOUT = {(source, stride): [FRB.BufElementType("COLOR", "R8G8B8A8_UNOR
                    for source, stride in ((20, 20), (24, 24), (20, 24), (24, 20))}
 TEXCOORD_FILL = {"TEXCOORD3": "TEXCOORD"}
 PROJECTED_PASSES = ["fade"]                                                                     # NO TABLE YET
+# the 24-byte layout with its two texture coordinates' names swapped: narrowed, it is a buffer FRONT faces read the back faces' from
+TEXCOORD_INSIDE = [TEXCOORD_LAYOUT[(24, 24)][i] for i in (0, 4, 2, 3, 1)]
+INSIDE_FRONT = "clockwise"      # the winding that makes the game's back faces front ones                                  # NO TABLE YET
+# the game turns the normal of a back face round and leaves a front one's: the table with a draw's world matrices, how many rows it
+# has, and the rows that turn its normals -- negated for that draw
+INSIDE_WORLD = ("vs-cb1", 29, (4, 5, 6))                                                        # NO TABLE YET
+FLIP_SHADER = """// a draw's world matrices, the ones for its normals negated
+cbuffer World : register(b12) {{ uint4 world[{rows}]; }}
+RWStructuredBuffer<uint4> flipped : register(u7);
+
+[numthreads({rows}, 1, 1)]
+void main(uint row : SV_DispatchThreadID)
+{{
+    flipped[row] = ({isNormal}) ? world[row] ^ 0x80000000 : world[row];
+}}
+"""
 
 
 # ============================================================================================================ the pair
@@ -280,6 +296,10 @@ def makeParser(iniFile, modTypeId):
         # ---- each resource's declared stride: a texcoord a section borrows from another component is told by it
         named("strides", FRB.GraphVarApply(["own", "firstValue"], lambda own, first: {
             n: int(first[(n, K.Stride)]) for n in own if n.startswith(K.Resource) and (n, K.Stride) in first and (n, K.Filename) in first}, "strides")),
+        #      ... and the texcoords each component's own sections bind, whichever of them does
+        named("strides", FRB.GraphVarApply(["own", "firstValue", "sourceHashes"], lambda own, first, hashes: {
+            c: list(dict.fromkeys(N.removeRefPrefix(r.value) for n in own if first.get((n, K.Hash), "").lower() in {hashes[(c, kind)] for kind in HASH_KINDS}
+                                  for r in C.rowsOf(iniFile.sectionGraph(n), K.Vb1))) for c in ROUTES}, "texcoords")),
 
         # ---- the ibs each component's sections bind
         named("ibs", FRB.GraphVarApply([SECTIONS, "onIb"], lambda rows, onIb: {
@@ -392,13 +412,15 @@ def makeFixer(parser, toModName, modTypeId):
     hashRemap = FRB.RegAssetRemap({K.Hash: (S.hashes, "HashNotFound")}, toModName, SOURCE + c, FROM, TO)
 
     # ---- her game texture for each role the mod recolours by no hash: an override of the fix's own on the target's hash --
-    #      or, where the mod recolours it (maybe only under a toggle), bound FIRST in each copy that recolours it
+    #      or, where the mod recolours it (maybe only under a toggle), bound FIRST in each copy that recolours it.
+    #      The override runs before every other on its hash (3DMigoto: the lowest match_priority first, the last `this` wins), so a
+    #      recolour in an .ini not linked to this one still wins
     fallbacks = [(role, ROLE_NAMES[role], src, dst) for kind, role, fallback in TEXTURES[c] if fallback and draws
                  for src, dst in [(S.hashes.get([SOURCE + c, kind], FROM, False), S.hashes.get([TARGET + t, kind], FROM, False))]
                  if src is not None and dst is not None]
     recoloured = [(role, Role) for role, Role, src, _ in fallbacks if src.lower() in found["recoloured"]]
     overrides = [(K.TextureOverride + FRB.DownloadTools.perIniName(toModName, Role, iniFile.file),
-                  [(K.Hash, dst), (K.This, K.Resource + FRB.DownloadTools.perIniName(toModName, Role, iniFile.file))])
+                  [(K.Hash, dst), (K.MatchPriority, "-100"), (K.This, K.Resource + FRB.DownloadTools.perIniName(toModName, Role, iniFile.file))])
                  for role, Role, _, dst in fallbacks if (role, Role) not in recoloured]
     raws = [(K.Resource + FRB.DownloadTools.perIniName(toModName, Role, iniFile.file) + "Raw", [(K.Filename, FRB.DownloadTools.perIniName(toModName, Role, iniFile.file) + "Raw.dds")])
             for role, Role, _, _ in fallbacks if role == "lightmap" and bands]
@@ -423,6 +445,9 @@ def makeFixer(parser, toModName, modTypeId):
               for shader in [TT.getDrawPass(obj, drawPass + ".ps", TO, required = drawPass == "main")] if shader is not None]
     projected = [index for _, drawPass, index, _ in passes if drawPass in PROJECTED_PASSES] if fromStride > toStride else []
     fadeList = "CommandList" + toModName + K.Remap + "Projected"
+    projectedWhen, insideRes = " || ".join("ps == " + index for index in projected), K.Resource + toModName + K.Remap + "Inside"
+    texcoords = [n for n in found["texcoords"][c] if found["strides"].get(n, fromStride) == fromStride]
+    projectedLists = [FRB.SectionText(z3, fadeList + n).open(projectedWhen).key(insideRes + "Texcoord", n).key(K.Vb1, n).close().build() for n in texcoords] if projected else []
     crossTex = [(second, role, label, reg, index) for _, second in moved for label, drawPass, index, _ in passes
                 for role, reg in sorted(ROLE_REGS[drawPass].items()) if found["crossRecolours"][(second, role)]
                 and S.hashes.get([SOURCE + second, "tex_a_" + role], FROM, False) != S.hashes.get([TARGET + t, "tex_a_" + role], FROM, False)]
@@ -431,6 +456,9 @@ def makeFixer(parser, toModName, modTypeId):
     # faces, as the slot they are drawn from now may draw both sides
     crossCulls = [(slot, label, index, cull) for _, second, slot in crossCopies for label, drawPass, index, _ in passes
                   for cull in [S.getDrawPass(second + slot.upper(), drawPass + ".cull", FROM)] if cull is not None]
+    # ... and one her own draw culls and the draw this component goes to culls otherwise: every draw of it runs in such a section too
+    ownCulls = {index: cull for slot in SLOTS[c] for _, drawPass, index, _ in passes for cull in [S.getDrawPass(c + slot.upper(), drawPass + ".cull", FROM)]
+                if cull is not None and cull != TT.getDrawPass(t + slot.upper(), drawPass + ".cull", TO)}
     # the lists they run: (graph, label, the condition it runs under)
     lists = ([(("", f"{c}_crossTex_{role}{label}"), label, "ps == " + index) for _, role, label, _, index in crossTex]
              + [(("", f"{c}_cross_{slot}"), "", " && ".join("ps != " + index for of, _, index, _ in crossCulls if of == slot)) for _, _, slot in crossCopies])
@@ -512,7 +540,35 @@ def makeFixer(parser, toModName, modTypeId):
     skins = [h for h, (second, _) in HEAD.items() if second == c and found["splitHead"][h]]      # ... which this component's pre-skin makes
     headName = {h: TARGET + ROUTES[h] + K.Remap + "Head" for h in HEAD}
     headIbs = (found["boundIbs"][c] | set().union(*[found["crossIbs"][pair] for pair in CROSS if pair[0] == c])) if head else set()
-    headDraws = [("", f"{c}_ib")] + slots + [("", f"{c}_cross_{slot}") for _, _, slot in crossCopies] if head else []
+    drawing = [("", f"{c}_ib")] + slots + [("", f"{c}_cross_{slot}") for _, _, slot in crossCopies]
+    headDraws = drawing if head else []
+    # ---- a list per draw range of this component's, for what is done to each of its draws
+    ranges = list(dict.fromkeys(r.value.strip() for n in found["onIb"][c] for r in C.rowsOf(iniFile.sectionGraph(n), K.DrawIndexed)))
+    crossRanges = [r.value.strip() for r in found["drawRows"] if any((r.section, r.position, r.line) in found["crossDraws"][pair] for pair in moved)]
+    # ---- the inside of cloth in the passes that read TEXCOORD2: back faces are textured through TEXCOORD3, which the texcoord bound
+    #      there has no room for, so each draw's back faces are drawn once more as front ones, with the buffer holding TEXCOORD3 as
+    #      their TEXCOORD0 and their normals turned round -- not those of a cross draw whose slot culls them
+    insideCross = [slot for _, _, slot in crossCopies if not any(of == slot and index in projected for of, _, index, _ in crossCulls)]
+    insides = {value: str(n) for n, value in enumerate(dict.fromkeys(ranges + (crossRanges if insideCross else [])))} if texcoords and projected else {}
+    insideFlip, (worldReg, worldRows, normalRows) = FRB.DownloadTools.perIniName(toModName, "Inside", iniFile.file) + "Flip.hlsl", INSIDE_WORLD
+    insideLists = [text.build() for value, n in insides.items() for text in (
+        FRB.SectionText(z3, "CommandList" + toModName + K.Remap + "Inside" + n).open(projectedWhen).open(insideRes + "Texcoord !== null")
+            .key(K.Run, K.CustomShader + toModName + K.Remap + "InsideFlip").key(K.Run, K.CustomShader + toModName + K.Remap + "Inside" + n).close().close(),
+        FRB.SectionText(z3, K.CustomShader + toModName + K.Remap + "Inside" + n).keys([
+            (K.Front, INSIDE_FRONT), (K.Cull, "back"), (K.RasterizerStateMerge, "true"), (insideRes + "Front", "ref vb1"), (K.Vb1, insideRes + "Texcoord"),
+            (insideRes + "World", "ref " + worldReg), (worldReg, insideRes + "Flipped"), (K.DrawIndexed, value), (K.Vb1, insideRes + "Front"), (worldReg, insideRes + "World")]))]
+    insideLists += [FRB.SectionText(z3, K.CustomShader + toModName + K.Remap + "InsideFlip").keys([
+        (K.Cs, insideFlip), ("cs-cb12", "ref " + worldReg), ("cs-u7", insideRes + "FlippedRows"), (K.Dispatch, "1, 1, 1"), ("cs-u7", "null"), ("cs-cb12", "null"),
+        (insideRes + "Flipped", "copy " + insideRes + "FlippedRows")]).build()] if insides else []
+    # ---- the draws of a slot she culls and the skin's draw does not:  if ps == <a culled pass> / run = <the draw, culled> / else / <the draw>
+    culleds = {value: str(n) for n, value in enumerate(ranges)} if ownCulls else {}
+    culledLists = []
+    for value, n in culleds.items():
+        text = FRB.SectionText(z3, "CommandList" + toModName + K.Remap + "Culled" + n)
+        for i, cull in enumerate(sorted(set(ownCulls.values()))):
+            (text.orElseIf if i else text.open)(" || ".join("ps == " + index for index, of in ownCulls.items() if of == cull)).key(K.Run, K.CustomShader + toModName + K.Remap + "Culled" + n + cull.capitalize())
+            culledLists.append(FRB.SectionText(z3, K.CustomShader + toModName + K.Remap + "Culled" + n + cull.capitalize()).keys([(K.Cull, cull), (K.RasterizerStateMerge, "true"), (K.DrawIndexed, value)]).build())
+        culledLists.append(text.orElse().key(K.DrawIndexed, value).close().build())
     headSkins = [("", f"{c}_headposition"), ("", f"{c}_headblend")]
     headLists = [("CommandList" + headName[c] + "Skin", [
                      *[(K.Resource + headName[c] + bakOf + "Bak", f"ref {bakOf.lower()}") for bakOf in ("So0", "Vb0", "Vb2")], ("so0", K.Resource + headName[c] + "Skinned"),
@@ -570,18 +626,20 @@ def makeFixer(parser, toModName, modTypeId):
         # ---- 3. the blend, wherever the component's sections bind it (a mod may pre-skin from the Blend or the Position
         #         section); the texcoord where the two strides differ, and one a section borrows from another component
         named("blend", FRB.ResRegCollect({(0, "", f"{c}_blend"): "vb2", (0, "", f"{c}_position"): "vb2"}, {K.Blend: blend})),
-        #         -- first the copy that keeps TEXCOORD2, for the passes that read it: its lines as lists the texcoord section runs
-        *([named("projected", FRB.GraphCopy((0, "", f"{c}_texcoord"), (0, "", f"{c}_projected"), lambda section, part, i: part.getByInd(i)[0].strip().lower() == K.Vb1
-                                            or (part.getByInd(i)[0].strip().lower() == K.Run and part.getByInd(i)[1].strip() in iniFile.getIfTemplates()))),
+        #         -- first the copy that keeps TEXCOORD2, for the passes that read it: a list per texcoord the component's sections
+        #         bind, run right after each line that binds it (a mod may bind it again in the section that draws)
+        *([named("projected", FRB.GraphCreate((0, "", f"{c}_projected"), z3 = z3, sectionsOf = lambda group: projectedLists if group == 0 else [])),
            named("projected", FRB.ResRegCollect({(0, "", f"{c}_projected"): K.Vb1},
-            {"texcoord": FRB.BufRestrideReplace((0, "", f"{c}_RemapProjectedTexcoord"), "texcoord", TEXCOORD_LAYOUT[(fromStride, fromStride)], TEXCOORD_LAYOUT[(toStride, toStride)], TEXCOORD_FILL, "Projected")},
-            resPredicates = {(0, "", f"{c}_projected"): lambda reg, value, data: found["strides"].get(N.removeRefPrefix(value), fromStride) == fromStride})),
+            {"texcoord": FRB.BufRestrideReplace((0, "", f"{c}_RemapProjectedTexcoord"), "texcoord", TEXCOORD_LAYOUT[(fromStride, fromStride)], TEXCOORD_LAYOUT[(toStride, toStride)], TEXCOORD_FILL, "Projected")})),
+           named("projected", FRB.ResRegCollect({(0, "", f"{c}_projected"): insideRes + "Texcoord"},
+            {"texcoord": FRB.BufRestrideReplace((0, "", f"{c}_RemapInsideTexcoord"), "texcoord", TEXCOORD_INSIDE, TEXCOORD_LAYOUT[(toStride, toStride)], TEXCOORD_FILL, "Inside")})),
            named("projected", FRB.GraphGroupEdit([{
+            ("", f"{c}_projected"): [FRB.RegNewVals({insideRes + "Texcoord": FRB.FromOldVal(lambda old, modType: "ref " + N.removeRefPrefix(old))})],
             ("", f"{c}_RemapProjectedTexcoord"): [FRB.RegNewVals({K.Stride: str(toStride)})],
-            ("", f"{c}_projected"): [FRB.GraphRename(lambda name: fadeList + (name[len(K.TextureOverride):] if name.startswith(K.TextureOverride) else name))]}])),
-           named("projected", FRB.GraphInherit((0, "", f"{c}_texcoord"), (0, "", f"{c}_projected"), K.Run, True,
-            adder = lambda graph, kvps, ini, modType, modName: FRB.RegIfTemplateAdd(
-                FRB.SectionText(z3, "").open(" || ".join("ps == " + index for index in projected)).keys(kvps).close().build(), FRB.RegIfTemplateAdd.Position.Bottom)))]
+            ("", f"{c}_RemapInsideTexcoord"): [FRB.RegNewVals({K.Stride: str(toStride)})],
+            **{g: [FRB.RegAnchorAdd([K.Vb1], lambda key, value: [(K.Run, fadeList + N.removeRefPrefix(value))] if N.removeRefPrefix(value) in texcoords
+                                                                                 else [(insideRes + "Texcoord", K.Null)])]
+               for g in [("", f"{c}_texcoord"), ("", f"{c}_blend"), ("", f"{c}_position"), *slots]}}]))]
           if projected else []),
         *([named("texcoord", FRB.ResRegCollect({(0, "", f"{c}_texcoord"): K.Vb1},
             {"texcoord": FRB.BufRestrideReplace((0, "", f"{c}_RemapTexcoord"), "texcoord", TEXCOORD_LAYOUT[(fromStride, fromStride)], TEXCOORD_LAYOUT[(fromStride, toStride)], TEXCOORD_FILL)},
@@ -636,6 +694,25 @@ def makeFixer(parser, toModName, modTypeId):
              named("head", FRB.GraphGroupEdit([{slot: [FRB.RegIfTemplateAdd(FRB.SectionText(z3, "").key(K.Resource + headName[c] + "Ib", K.Null).build(), FRB.RegIfTemplateAdd.Position.Top)] for slot in slots}])),
              named("head", FRB.GraphCreate((0, "", f"{c}_headLists"), plainSections = headLists))]
           if head else []),
+
+        # ---- 5c. the inside of cloth, after each draw, in the passes that bind the copy keeping TEXCOORD2
+        *([named("inside", FRB.GraphGroupEdit([{g: [FRB.RegAnchorAdd([K.DrawIndexed], lambda key, value:
+                [(K.Run, "CommandList" + toModName + K.Remap + "Inside" + insides[value.strip()])] if value.strip() in insides else None)]
+                for g in [("", f"{c}_ib")] + slots + [("", f"{c}_cross_{slot}") for slot in insideCross]}])),
+           named("inside", FRB.GraphCreate((0, "", f"{c}_insideLists"), z3 = z3, sectionsOf = lambda group: insideLists if group == 0 else [])),
+           named("inside", FRB.GraphCreate((0, "", f"{c}_insideResources"), plainSections = [
+               *[(insideRes + name, []) for name in ("Texcoord", "Front", "World")], (insideRes + "Flipped", [(K.Type, "Buffer")]),
+               (insideRes + "FlippedRows", [(K.Type, "RWStructuredBuffer"), (K.Stride, "16"), (K.Array, str(worldRows))])])),
+           named("inside", FRB.ResRegCollect({(0, "", f"{c}_insideLists"): K.Cs}, {"flip": FRB.FileRefAdd({
+               insideFlip: FLIP_SHADER.format(rows = worldRows, isNormal = " || ".join(f"row == {row}" for row in normalRows)).encode("utf-8")})}))]
+          if insides else []),
+
+        # ---- 5d. the draws she culls and the skin's draw does not
+        *([named("culled", FRB.GraphGroupEdit([{g: [FRB.RegAnchorAdd([K.DrawIndexed], lambda key, value:
+                [(K.Run, "CommandList" + toModName + K.Remap + "Culled" + culleds[value.strip()])] if value.strip() in culleds else None,
+                FRB.RegAnchorAdd.Placement.Replace)] for g in [("", f"{c}_ib")] + slots}])),
+           named("culled", FRB.GraphCreate((0, "", f"{c}_culledLists"), z3 = z3, sectionsOf = lambda group: culledLists if group == 0 else []))]
+          if culleds else []),
 
         # ---- 6. her game textures: the overrides, the raw light map downloads (an undo deletes what the fix's sections name),
         #         the binding first in each recolouring copy, and the downloads behind every `this` naming one

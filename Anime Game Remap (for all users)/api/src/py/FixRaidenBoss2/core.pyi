@@ -20076,6 +20076,7 @@ class IniKeywords:
     FormatR32G32B32Float: typing.ClassVar[str] = 'DXGI_FORMAT_R32G32B32_FLOAT'
     FormatR32UInt: typing.ClassVar[str] = 'DXGI_FORMAT_R32_UINT'
     FormatR8UInt: typing.ClassVar[str] = 'DXGI_FORMAT_R8_UINT'
+    Front: typing.ClassVar[str] = 'front'
     GIMIColourTarget: typing.ClassVar[str] = '1'
     GIMIDiffuse: typing.ClassVar[str] = 'Resource\\GIMI\\Diffuse'
     GIMILightMap: typing.ClassVar[str] = 'Resource\\GIMI\\LightMap'
@@ -20092,7 +20093,7 @@ class IniKeywords:
     Mask: typing.ClassVar[str] = 'mask'
     MatchFirstIndex: typing.ClassVar[str] = 'match_first_index'
     MatchIndexCount: typing.ClassVar[str] = 'match_index_count'
-    MatchKeys: typing.ClassVar[set] = {'match_index_count', 'match_vertex_count', 'match_first_index', 'hash', 'match_type', 'match_priority'}
+    MatchKeys: typing.ClassVar[set] = {'match_vertex_count', 'match_index_count', 'match_priority', 'hash', 'match_type', 'match_first_index'}
     MatchPriority: typing.ClassVar[str] = 'match_priority'
     MatchType: typing.ClassVar[str] = 'match_type'
     MatchVertexCount: typing.ClassVar[str] = 'match_vertex_count'
@@ -40590,6 +40591,22 @@ class ZZMIList:
         def heads(self, arg0: collections.abc.Sequence[tuple[str, ZZMIList.Head]]) -> None:
             ...
         @property
+        def insideFront(self) -> str:
+            """
+            :class:`str`: the winding (3dmigoto's ``front``) that makes the game's back faces front ones, for drawing the inside of cloth in those passes -- NO TABLE YET
+            """
+        @insideFront.setter
+        def insideFront(self, arg0: str) -> None:
+            ...
+        @property
+        def insideWorld(self) -> ZZMIList.World:
+            """
+            :class:`ZZMIList.World`: the table whose normal rows are negated for that draw, as the game turns the normal of a back face round -- NO TABLE YET
+            """
+        @insideWorld.setter
+        def insideWorld(self, arg0: ZZMIList.World) -> None:
+            ...
+        @property
         def merged(self) -> list[tuple[str, list[ZZMIList.Merged]]]:
             """
             List[Tuple[:class:`str`, List[:class:`ZZMIList.Merged`]]]: each component's tables the game animates in one pass -- NO TABLE YET
@@ -40706,6 +40723,36 @@ class ZZMIList:
             """
         @role.setter
         def role(self, arg0: str) -> None:
+            ...
+    class World:
+        """
+        The table a draw's vertex shader reads its world matrices from, and the rows of it that turn the normals
+        """
+        def __init__(self, reg: str, rows: typing.SupportsInt | typing.SupportsIndex, normalRows: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> None:
+            ...
+        @property
+        def normalRows(self) -> list[int]:
+            """
+            List[:class:`int`]: the rows that turn the normals
+            """
+        @normalRows.setter
+        def normalRows(self, arg0: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> None:
+            ...
+        @property
+        def reg(self) -> str:
+            """
+            :class:`str`: the register, eg. ``vs-cb1``
+            """
+        @reg.setter
+        def reg(self, arg0: str) -> None:
+            ...
+        @property
+        def rows(self) -> int:
+            """
+            :class:`int`: how many rows (four floats each) the table has
+            """
+        @rows.setter
+        def rows(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
             ...
     BandTolerance: typing.ClassVar[int] = 8
     BlendStride: typing.ClassVar[int] = 32

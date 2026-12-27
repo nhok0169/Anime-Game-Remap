@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="88" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="88" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="90" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="90" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role_1a1ada5a45c6f7e092902c65023a67d6c0" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="89" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="89" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="91" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="91" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -52,7 +52,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="84" column="17" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="84" bodyend="84"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="86" column="17" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="86" bodyend="86"/>
       </memberdef>
       <memberdef kind="function" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role_1ad324ac05bc8625cf945e6dc7d8b87d61" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -70,7 +70,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="85" column="17" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="85" bodyend="85"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="87" column="17" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="87" bodyend="87"/>
       </memberdef>
       <memberdef kind="function" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role_1afe36ccfb945b6a95b384d07a40e51fdb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -92,7 +92,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="86" column="17" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="86" bodyend="86"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="88" column="17" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="88" bodyend="88"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -100,7 +100,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="83" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="83" bodyend="90"/>
+    <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="85" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="85" bodyend="92"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role_1a1ada5a45c6f7e092902c65023a67d6c0" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Role</scope><name>onDraw</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role_1a9175be94d7a35df31f6a3ea48ac7b35f" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Role</scope><name>Role</name></member>

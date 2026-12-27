@@ -138,7 +138,8 @@ downloads and routing are exhausted, a fault a shader can fix -- transparency, a
 source's own game shader (`WWMIFixerConfig::Shader`), and before closing a pair every limitation in
 `Docs/src/remapGrading.rst` is re-asked "would the source's own shader fix this?" (Creating Remaps' "A REMAP ADDS NO
 SHADER OR TEXTURE IT CAN DO WITHOUT"). **The game is also the maintainer's**: ask before driving it in a
-session where they may be playing, and if an "Application Hang Detected" dialog appears, click nothing and ask. See
+session where they may be playing, and if an "Application Hang Detected" dialog appears, press its OK, look at
+the game before any other input, and tell the maintainer if it closed (their rule, 2026-12-23). See
 Creating Remaps' "RUNNING THE EPOCHS: what eight of them on Lynae taught" and Overview habits 116-118.
 **THE MAINTAINER RAN CHANGLI <-> CHANGLINYMPH'S FINAL CHECK THREE TIMES (2026-10-25/27), AND EVERY EXTRA ROUND WAS
 AVOIDABLE.** Four "limitations" handed over as done were fixed within a day with the source's own game shaders, and
@@ -432,7 +433,7 @@ summary counters do not mean the same thing**, so compare hashed artifacts, neve
 counts.
 
 **Whatever your task is, read [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s "Working a
-feature or bug request here: the habits that pay" first.** It is over a hundred short habits (149 as of 2026-12-22), none of
+feature or bug request here: the habits that pay" first.** It is over a hundred short habits (150 as of 2026-12-22), none of
 them about the domain, all of them about how *this* codebase fails --- and the failure mode it opens with
 is the one that has cost the most time by far: **code that runs, logs success, and does nothing.**
 "The run was clean" is never evidence here. It also covers the two test trees (grep both, or you
@@ -1627,6 +1628,13 @@ grey-brown. The 4.0 `GameShaders` rows are the earlier captures with the rows mo
 five normal maps. **After an update, diff the shaders, the registers AND the buffer rows, and judge each remap beside its
 source's own card in one sheet**: the brown hair had been passed as right on its own. See
 [Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "WUTHERING WAVES 4.0".
+
+**MANY SMALL FAULTS ON ONE PART CAN BE ONE CORRUPTED BONE WINDOW (Jinhsi <-> JinhsiBlossom, 2026-12-22).** Two remapped sections on
+one draw share the game's bone buffers: the first left the merged skeleton bound, so the second's merge wrote the bangs' bones over the
+skirt's. Five epochs reported it as missing ribbons, navy shards, a pink block and folds, and vertex group rows were tuned
+against it. `WWMIList` parks and restores those buffers now. Compare each slot's bone window with every slot's own bones, and once
+a root cause is fixed, re-test every earlier fix made for its symptoms. See
+[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "TWO SECTIONS ON ONE DRAW SHARE THE GAME'S BONE BUFFER".
 
 **WUTHERING WAVES 3.8 (2026-11-11) MOVED NO MODEL AND BROKE EVERY REMAP'S TEXTURES: IT REHASHED THE SHADERS (2026-11-12).**
 Every pass shader of the eight characters has a new hash, so every `if vs == <tag>` gate a fix writes matched nothing; and

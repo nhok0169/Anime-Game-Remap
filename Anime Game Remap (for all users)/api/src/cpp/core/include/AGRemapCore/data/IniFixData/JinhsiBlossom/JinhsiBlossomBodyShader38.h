@@ -24,7 +24,8 @@ namespace AGRemapCore {
      * @brief
      @rst
      JinhsiBlossom's body pixel shader at Wuthering Waves 3.8 (``a5d7d88d714f5ee3``) and the material constants its draw reads at
-     ``ps-cb4``: the ``GameShaders`` row ``JinhsiBlossomBody`` at 3.8
+     ``ps-cb4``: the ``GameShaders`` row ``JinhsiBlossomBody`` at 3.8. It carries RabbitFX's routing and glow
+     (RabbitFX patches only the game's own shaders)
      @endrst
      */
     GameShaderCode jinhsiBlossomBodyShader38();

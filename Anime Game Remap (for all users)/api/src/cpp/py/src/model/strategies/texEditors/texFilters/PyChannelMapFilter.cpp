@@ -124,10 +124,13 @@ A filter for a material-code map: each texel's code -- the red channel as a shad
 (:attr:`ChannelMapFilter.Read.ShaderCode`) -- through 'table', written to R, G and B as data. A single-channel map
 comes in as ``(v, v, v, 255)`` and is written the same way
 
+A code may hold TWO numbers: the low four bits one material, the high four a second one that a mask blends in, 0 being none.
+A table of 16 entries maps both, and leaves a missing second number missing
+
 Parameters
 ----------
 table: List[:class:`int`]
-    The code written for each code read: 256 entries
+    The code written for each code read: 256 entries, or 16 for a map of materials
 
 Returns
 -------

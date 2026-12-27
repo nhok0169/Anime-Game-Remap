@@ -300,6 +300,16 @@ class ModTypes(StrEnum, DeferredEnum):
 
         Checks if the .ini file contains a section with the regex ``^\s*\[\s*textureoverride.*(monacn).*\]``
 
+    Mornye: :class:`ModType`
+        **Mornye mods** :raw-html:`<br />`
+
+        Checks if the .ini file contains a section with the character's vertex buffer hash, eg. ``hash = 691e4f5f`` -- a WWMI .ini names its sections after the draw slot (``[TextureOverrideComponent0]``) rather than after the character
+
+    MornyePlush: :class:`ModType`
+        **Mornye Plush Dream skin mods** :raw-html:`<br />`
+
+        Checks if the .ini file contains a section with the character's vertex buffer hash, eg. ``hash = ba8bd56f`` -- a WWMI .ini names its sections after the draw slot (``[TextureOverrideComponent0]``) rather than after the character
+
     Neuvillette: :class:`ModType`
         **Neuvillette mods** :raw-html:`<br />`
 
@@ -456,6 +466,8 @@ class ModTypes(StrEnum, DeferredEnum):
     MiyabiBlossom = (ZZMIBuilder.miyabiBlossom, )
     Mona = (GIBuilder.mona, )
     MonaCN = (GIBuilder.monaCN, )
+    Mornye = (WWMIBuilder.mornye, )
+    MornyePlush = (WWMIBuilder.mornyePlush, )
     Neuvillette = (GIBuilder.neuvillette, )
     NeuvilletteMelusent = (GIBuilder.neuvilletteMelusent, )
     Nilou = (GIBuilder.nilou, )

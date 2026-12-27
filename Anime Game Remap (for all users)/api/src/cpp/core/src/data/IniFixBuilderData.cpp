@@ -29,6 +29,8 @@
 #include "AGRemapCore/data/IniFixData/Changli/ChangliList.h"
 #include "AGRemapCore/data/IniFixData/Jinhsi/JinhsiList.h"
 #include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.h"
+#include "AGRemapCore/data/IniFixData/Mornye/MornyeList.h"
+#include "AGRemapCore/data/IniFixData/MornyePlush/MornyePlushList.h"
 #include "AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphList.h"
 
 
@@ -385,6 +387,12 @@ namespace AGRemapCore {
                   "2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom)}, JinhsiList::fixer()},
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom),
                   "1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi)}, JinhsiBlossomList::fixer()},
+
+                // ===== Mornye <-> MornyePlush (2026-12-23) =====
+                {{"1.0", ModTypeIdTools::getName(ModTypeId::Mornye),
+                  "4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush)}, MornyeList::fixer()},
+                {{"1.0", ModTypeIdTools::getName(ModTypeId::MornyePlush),
+                  "3.0", ModTypeIdTools::getName(ModTypeId::Mornye)}, MornyePlushList::fixer()},
 
                 // ===== YelanTranquil @ toVersion 6.1 (2026-09-14) =====
                 //

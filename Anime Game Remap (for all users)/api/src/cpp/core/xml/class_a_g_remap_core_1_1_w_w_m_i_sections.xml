@@ -23,21 +23,6 @@
         </inbodydescription>
         <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="48" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMISections.h" bodystart="48" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1a1d40b86d3773c718f2da482c1b5eb0ab" prot="public" static="no">
-        <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
-        <definition>using AGRemapCore::WWMISections::Bypasses = std::vector&lt;std::pair&lt;std::string, std::string&gt;&gt;</definition>
-        <argsstring></argsstring>
-        <name>Bypasses</name>
-        <qualifiedname>AGRemapCore::WWMISections::Bypasses</qualifiedname>
-        <briefdescription>
-<para>register -&gt; the resource its previous binding is parked in <ndash/> see <ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a19be270374ab1430312e4d261f13bc10" kindref="member">bypasses</ref> </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="243" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMISections.h" bodystart="243" bodyend="-1"/>
-      </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1a675ecded5d1d9f3a59dc48ae0ee1017d" prot="public" static="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
         <definition>using AGRemapCore::WWMISections::KVPs = std::vector&lt;std::pair&lt;std::string, std::string&gt;&gt;</definition>
@@ -51,7 +36,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="292" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMISections.h" bodystart="292" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="53" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMISections.h" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1a1d40b86d3773c718f2da482c1b5eb0ab" prot="public" static="no">
+        <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>using AGRemapCore::WWMISections::Bypasses = std::vector&lt;std::pair&lt;std::string, std::string&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>Bypasses</name>
+        <qualifiedname>AGRemapCore::WWMISections::Bypasses</qualifiedname>
+        <briefdescription>
+<para>register -&gt; the resource its previous binding is parked in <ndash/> see <ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a19be270374ab1430312e4d261f13bc10" kindref="member">bypasses</ref> and <ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1afb3b51abed8a3d0c89661e5c43443991" kindref="member">gameBones</ref> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="205" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMISections.h" bodystart="205" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -94,12 +94,53 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="106" column="32" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="12" bodyend="14"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="124" column="32" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="12" bodyend="14"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1a902ca300858490200701b029fc708436" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1ae14ca09e61a558c1c0dc56d6cb3ce0f5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a675ecded5d1d9f3a59dc48ae0ee1017d" kindref="member">KVPs</ref></type>
+        <definition>WWMISections::KVPs AGRemapCore::WWMISections::skeletonTable</definition>
+        <argsstring>(const Skeleton &amp;skeleton, std::size_t table)</argsstring>
+        <name>skeletonTable</name>
+        <qualifiedname>AGRemapCore::WWMISections::skeletonTable</qualifiedname>
+        <param>
+          <type>const <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_skeleton" kindref="compound">Skeleton</ref> &amp;</type>
+          <declname>skeleton</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>table</declname>
+        </param>
+        <briefdescription>
+<para>The lines pointing the remapped skeleton the merge lists bind at the one gathered for a table of the blend remap, for a draw to run before its slot&apos;s merge list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>None where the remap has one table <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>skeleton</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>What the sections are named by </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>table</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The table </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="132" column="25" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="81" bodyend="92"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1ad6a366d49d25e911f316b0b732590c6b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a84000ffad2c51c0d067987cf78c94e1c" kindref="member">Section</ref> &gt; &gt;</type>
         <definition>std::vector&lt; std::unique_ptr&lt; WWMISections::Section &gt; &gt; AGRemapCore::WWMISections::skeletonSections</definition>
-        <argsstring>(Z3Context &amp;z3, const Skeleton &amp;skeleton)</argsstring>
+        <argsstring>(Z3Context &amp;z3, const Skeleton &amp;skeleton, bool parksGameBones=false)</argsstring>
         <name>skeletonSections</name>
         <qualifiedname>AGRemapCore::WWMISections::skeletonSections</qualifiedname>
         <param>
@@ -109,6 +150,11 @@
         <param>
           <type>const <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_skeleton" kindref="compound">Skeleton</ref> &amp;</type>
           <declname>skeleton</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>parksGameBones</declname>
+          <defval>false</defval>
         </param>
         <briefdescription>
 <para>The skeleton&apos;s sections: the merged skeleton and its read-write copies, the marker on the game&apos;s bone-data constant buffer, the remapped skeleton with the list that remaps it and the merge a hidden slot runs (for <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_skeleton_1a26142fb139455d64552f01ab774a65ac" kindref="member">Skeleton::remapped</ref>), and one merge list per slot (mergeListName). </para>
@@ -130,6 +176,14 @@
 <para>What to write </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>parksGameBones</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether the resources of <ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1afb3b51abed8a3d0c89661e5c43443991" kindref="member">gameBones</ref> are declared too: for a mod from before WWMI&apos;s merged skeleton, whose hidden slots park the game&apos;s bone data </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 <simplesect kind="return"><para>The sections, in order </para>
 </simplesect>
@@ -137,17 +191,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="116" column="32" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="69" bodyend="272"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="144" column="32" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="97" bodyend="331"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1aef39983921cb45eeeb5081f15584be3c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1a017436e45ac2e1d30a9c82b7754ab350" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
         <definition>std::string AGRemapCore::WWMISections::blendRemapInitList</definition>
-        <argsstring>(const BlendRemap &amp;blendRemap)</argsstring>
+        <argsstring>(const BlendRemap &amp;blendRemap, std::size_t table=0)</argsstring>
         <name>blendRemapInitList</name>
         <qualifiedname>AGRemapCore::WWMISections::blendRemapInitList</qualifiedname>
         <param>
           <type>const <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_blend_remap" kindref="compound">BlendRemap</ref> &amp;</type>
           <declname>blendRemap</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>table</declname>
+          <defval>0</defval>
         </param>
         <briefdescription>
 <para>The list blendRemapSections runs WWMI&apos;s <computeroutput>BlendRemapper</computeroutput> from. </para>
@@ -161,12 +220,20 @@
 <para>What the sections are named by </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>table</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The table of the remap, where it has several </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="157" column="32" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="62" bodyend="64"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="191" column="32" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="77" bodyend="79"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1a222ab79b197ea72f8bfca829330a61b3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a84000ffad2c51c0d067987cf78c94e1c" kindref="member">Section</ref> &gt; &gt;</type>
@@ -183,7 +250,7 @@
           <declname>blendRemap</declname>
         </param>
         <briefdescription>
-<para>The blend remap&apos;s resources and the one-time run of WWMI&apos;s <computeroutput>BlendRemapper</computeroutput> (<ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1aef39983921cb45eeeb5081f15584be3c" kindref="member">blendRemapInitList</ref>), guarded by a <computeroutput>local</computeroutput> so it costs one dispatch on the first drawn frame and binds the remapped blend after. </para>
+<para>The blend remap&apos;s resources and the one-time run of WWMI&apos;s <computeroutput>BlendRemapper</computeroutput> (<ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a017436e45ac2e1d30a9c82b7754ab350" kindref="member">blendRemapInitList</ref>), guarded by a <computeroutput>local</computeroutput> so it costs one dispatch on the first drawn frame and binds the remapped blend after. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -209,7 +276,38 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="166" column="32" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="277" bodyend="329"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="200" column="32" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="336" bodyend="392"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1afb3b51abed8a3d0c89661e5c43443991" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a1d40b86d3773c718f2da482c1b5eb0ab" kindref="member">Bypasses</ref></type>
+        <definition>WWMISections::Bypasses AGRemapCore::WWMISections::gameBones</definition>
+        <argsstring>(const Skeleton &amp;skeleton)</argsstring>
+        <name>gameBones</name>
+        <qualifiedname>AGRemapCore::WWMISections::gameBones</qualifiedname>
+        <param>
+          <type>const <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_skeleton" kindref="compound">Skeleton</ref> &amp;</type>
+          <declname>skeleton</declname>
+        </param>
+        <briefdescription>
+<para>The game&apos;s two bone-data buffers, each with the resource (declared by <ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1ad6a366d49d25e911f316b0b732590c6b" kindref="member">skeletonSections</ref>) a merge list&apos;s caller parks it in <ndash/> see <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a25e3ddd6bfcfb57702ab1101cdbd974a" kindref="member">Hide::gameBones</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>skeleton</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>What the resources are named by </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The bypasses </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="213" column="29" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="16" bodyend="19"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1a93d88ac338e299123684f8652e1e3fe1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a84000ffad2c51c0d067987cf78c94e1c" kindref="member">Section</ref> &gt;</type>
@@ -252,7 +350,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="238" column="36" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="16" bodyend="60"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="285" column="36" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="21" bodyend="68"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1a19be270374ab1430312e4d261f13bc10" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a1d40b86d3773c718f2da482c1b5eb0ab" kindref="member">Bypasses</ref></type>
@@ -337,7 +435,7 @@ slot the mod does not cover inherits the mod&apos;s buffers. Empty for a mod wit
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="262" column="29" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="331" bodyend="347"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="304" column="29" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="394" bodyend="410"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1a896d348b30ddb329f43fe1f8d2cd8fe8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -368,7 +466,7 @@ slot the mod does not cover inherits the mod&apos;s buffers. Empty for a mod wit
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="270" column="32" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="349" bodyend="351"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="312" column="32" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="412" bodyend="414"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1acfd080a2c98c49fdf141eef92b2bb5dd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a84000ffad2c51c0d067987cf78c94e1c" kindref="member">Section</ref> &gt; &gt;</type>
@@ -428,7 +526,7 @@ the cleanup list, are edits on the mod&apos;s own lists (a :cpp:class:`RegAnchor
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="286" column="32" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="353" bodyend="368"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="328" column="32" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="416" bodyend="431"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1ac048b5acfd14651d520aa753132afb93" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a84000ffad2c51c0d067987cf78c94e1c" kindref="member">Section</ref> &gt; &gt;</type>
@@ -489,7 +587,7 @@ mod&apos;s ``drawindexed`` calls, and one ``CustomShader`` per pass. A draw held
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="387" column="32" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="370" bodyend="466"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="425" column="32" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="433" bodyend="529"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_sections_1ada51a6bd8d6115fa722d02ca67f72342" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a675ecded5d1d9f3a59dc48ae0ee1017d" kindref="member">KVPs</ref></type>
@@ -520,7 +618,7 @@ mod&apos;s ``drawindexed`` calls, and one ``CustomShader`` per pass. A draw held
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="395" column="25" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="468" bodyend="473"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="433" column="25" bodyfile="src/data/IniFixData/WWMISections.cpp" bodystart="531" bodyend="536"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -537,13 +635,14 @@ Each builder fills a fixed template with the values it is given. Every name goes
 undo removes them
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="43" column="5" bodyfile="include/AGRemapCore/data/IniFixData/WWMISections.h" bodystart="43" bodyend="396"/>
+    <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="43" column="5" bodyfile="include/AGRemapCore/data/IniFixData/WWMISections.h" bodystart="43" bodyend="434"/>
     <listofallmembers>
-      <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1aef39983921cb45eeeb5081f15584be3c" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>blendRemapInitList</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a017436e45ac2e1d30a9c82b7754ab350" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>blendRemapInitList</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a222ab79b197ea72f8bfca829330a61b3" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>blendRemapSections</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a1d40b86d3773c718f2da482c1b5eb0ab" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>Bypasses</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a19be270374ab1430312e4d261f13bc10" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>bypasses</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1acfd080a2c98c49fdf141eef92b2bb5dd" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>bypassSections</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1afb3b51abed8a3d0c89661e5c43443991" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>gameBones</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a93d88ac338e299123684f8652e1e3fe1" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>hideSection</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a675ecded5d1d9f3a59dc48ae0ee1017d" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>KVPs</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a9d05dce73578feed425b58ecfb73a82f" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>mergeListName</name></member>
@@ -551,7 +650,8 @@ undo removes them
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a84000ffad2c51c0d067987cf78c94e1c" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>Section</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1ada51a6bd8d6115fa722d02ca67f72342" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>shaderDrawConstants</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1ac048b5acfd14651d520aa753132afb93" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>shaderDrawSections</name></member>
-      <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a902ca300858490200701b029fc708436" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>skeletonSections</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1ad6a366d49d25e911f316b0b732590c6b" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>skeletonSections</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1ae14ca09e61a558c1c0dc56d6cb3ce0f5" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections</scope><name>skeletonTable</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

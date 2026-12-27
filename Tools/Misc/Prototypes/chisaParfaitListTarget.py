@@ -329,11 +329,11 @@ def makeFixer(parser, toModName, modTypeId):
         # ---- what the blend remap reads besides the blend: the mod's own merged ids (its BlendRemapVertexVG.buf) where it has
         #      them, else -- a mod from before the merged skeleton -- its components lifted into her merged skeleton (VGRemaps
         #      component -> ""); the blend remap's files
-        FRB.GraphVarApply(["merged", "draws"], lambda merged, draws: FRB.WWMIBlend.RemapInputs(
+        FRB.GraphVarApply(["merged", ROWS], lambda merged, rows: FRB.WWMIBlend.RemapInputs(
             POSITION, VERTEX_VG or "", ROW, FRB.WWMIBlend.RemapFiles(*[BLEND_REMAP.remapFile(which) for which in ("VertexVG", "Forward", "Reverse")]),
             None if merged or not iniFile.resourcePath(K.WWMIIndexBuffer) else FRB.WWMIBlend.LegacyLift(iniFile.resourcePath(K.WWMIIndexBuffer),
-                {NUMBER[c]: [FRB.IniParseData.drawRangeOf(v) for v in draws[("", c)]] for c in SLOTS},
-                {NUMBER[c]: list(S.getVGRemap(SOURCE, FROM, FROM, c, "", required = True).remap.values()) for c in SLOTS}))
+                {NUMBER[c]: [r for row in C.rowsOf(rows, ("", c), K.DrawIndexed) for r in [FRB.IniParseData.drawRangeOf(row.value.strip())] if r is not None] for c in SLOTS},
+                {NUMBER[c]: [to for _, to in sorted(S.getVGRemap(SOURCE, FROM, FROM, c, "", required = True).remap.items())] for c in SLOTS}))
             if iniFile.resourcePath(K.WWMIBlendBuffer) and POSITION else None, "blendInputs"),
 
         # ---- per source component: its slot's merge and the blend remap after the shared list
@@ -360,7 +360,7 @@ def makeFixer(parser, toModName, modTypeId):
               for i, (vs, tag) in enumerate(W.passOverrides(T, TO))],
             *WS.bypassSections(z3, [(reg, K.Resource + N.getRemapFixName("Bypass" + reg.capitalize(), TARGET)) for reg in found["bypassed"]],
                                WS.restoreListName(TARGET))])),
-        named("skeleton", FRB.GraphCreate((0, "", "skeleton"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group: WS.skeletonSections(z3, SKELETON))),
+        named("skeleton", FRB.GraphCreate((0, "", "skeleton"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group: WS.skeletonSections(z3, SKELETON, not found["merged"]))),
         named("blendRemap", FRB.GraphCreate((0, "", "blendRemap"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group: WS.blendRemapSections(z3, BLEND_REMAP))),
 
         # ---- each component's texture lists: its lines, in register order, each the mod's binding of the role with the last
@@ -467,7 +467,7 @@ def makeFixer(parser, toModName, modTypeId):
                   comment = "; nothing of the mod is drawn through " + TARGET + "'s " + TARGET_LABELS[slot] + " slot: the skin's own geometry is skipped and its bones still merged",
                   vb0Hash = T.hashes.get([TARGET, K.Vb0], TO), indexOffset = str(T.indices.get([TARGET, "", slot], TO)), indexCount = str(T.indexCounts.get([TARGET, "", slot], TO)),
                   vgOffset = str(T.vgOffsets.get([TARGET, "", slot], TO)), vgCount = str(T.vgCounts.get([TARGET, "", slot], TO)), slot = str(n),
-                  legacyMergeList = "" if found["merged"] else WS.mergeListName(SKELETON, n), mergeWindowList = N.getRemapFixName(FRB.WWMINames.MergeWindowList, TARGET),
+                  legacyMergeList = "" if found["merged"] else WS.mergeListName(SKELETON, n), gameBones = WS.gameBones(SKELETON), mergeWindowList = N.getRemapFixName(FRB.WWMINames.MergeWindowList, TARGET),
                   mergeSkeletonList = N.getRemapFixName(FRB.WWMINames.MergeSkeletonList, TARGET), stashed = []))]))
           for n, slot in enumerate(TARGET_SLOTS)],
 

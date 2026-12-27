@@ -1282,6 +1282,28 @@ JinhsiList
 
 :raw-html:`<br />`
 
+MornyeList
+==========
+
+.. attributetable:: FixRaidenBoss2.MornyeList
+
+.. autoclass:: FixRaidenBoss2.MornyeList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+MornyePlushList
+===============
+
+.. attributetable:: FixRaidenBoss2.MornyePlushList
+
+.. autoclass:: FixRaidenBoss2.MornyePlushList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 ZZMIList
 ========
 

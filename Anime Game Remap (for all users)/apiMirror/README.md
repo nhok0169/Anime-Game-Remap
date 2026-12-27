@@ -482,6 +482,8 @@ Below are the supported types of mods
 | Jean | GI | ActingGrandMaster, KleesBabySitter | Jean mods |
 | JeanCN | GI | ActingGrandMasterCN, KleesBabySitterCN | Jean Chinese mods |
 | JeanSea | GI | ActingGrandMasterSea, KleesBabySitterSea | Jean Summertime mods |
+| Jinhsi | WuWa | Jinshi | Jinhsi mods |
+| JinhsiBlossom | WuWa | BlossomJinhsi, JinhsiPeachBlossom, JinshiSkin1, PeachBlossomJinhsi | Jinhsi Peach Blossom skin mods |
 | Kaeya | GI | DilucsBrother, CavalryCaptain | Kaeya mods |
 | KaeyaSailwind | GI | DilucsBrotherSailwind, CavalryCaptainSailwind, TheftKaeya, TheftDilucsBrother, TheftCavalryCaptain, KaeyaTheft, DilucsBrotherTheft, CavalryCaptainTheft | Kaeya Summertime mods |
 | Keqing | GI | Kequeen, MoraxSimp, ZhongliSimp | Keqing mods |
@@ -500,6 +502,8 @@ Below are the supported types of mods
 | MiyabiBlossom | ZZZ | BlossomMiyabi, DignifiedBlossomMiyabi, HoshimiMiyabiBlossom, MiyabiDignifiedBlossom, MiyabiSkin | Miyabi Dignified Blossom skin mods |
 | Mona | GI | BigHat, NoMora | Mona mods |
 | MonaCN | GI | BigHatCN, NoMoraCN | Mona Chinese mods |
+| Mornye | WuWa |  | Mornye mods |
+| MornyePlush | WuWa | MornyePlushDream, MornyeSkin1, PlushDreamMornye, PlushMornye | Mornye Plush Dream skin mods |
 | Neuvillette | GI | ChiefJustice, HydroDragon, HydroSovereign, Iudex, Neuv | Neuvillette mods |
 | NeuvilletteMelusent | GI | MelusentGiftNeuvillette, MelusentNeuv, MelusentNeuvillette, NeuvMelusent, NeuvilletteMelusentGift | Neuvillette Melusent Gift mods |
 | Nilou | GI | BloomGirl, Dancer, Morgiana | Nilou mods |

@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_mornye_plush_list" kind="class" language="C++" prot="public">
+    <compoundname>AGRemapCore::MornyePlushList</compoundname>
+    <includes refid="_mornye_plush_list_8h" local="no">MornyePlushList.h</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_mornye_plush_list_1a4e0292a7949d3c6e28f7e76adbcde292" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table" kindref="compound">WWMIList::Table</ref></type>
+        <definition>WWMIList::Table AGRemapCore::MornyePlushList::table</definition>
+        <argsstring>()</argsstring>
+        <name>table</name>
+        <qualifiedname>AGRemapCore::MornyePlushList::table</qualifiedname>
+        <briefdescription>
+<para>Her table: what the pair decides. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/MornyePlush/MornyePlushList.h" line="34" column="36" bodyfile="src/data/IniFixData/MornyePlush/MornyePlushList.cpp" bodystart="125" bodyend="174"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_mornye_plush_list_1a621b214d6ff82ef740d25795740073a0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own" kindref="compound">WWMIList::Own</ref></type>
+        <definition>WWMIList::Own AGRemapCore::MornyePlushList::own</definition>
+        <argsstring>()</argsstring>
+        <name>own</name>
+        <qualifiedname>AGRemapCore::MornyePlushList::own</qualifiedname>
+        <briefdescription>
+<para>Her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/MornyePlush/MornyePlushList.h" line="39" column="34" bodyfile="src/data/IniFixData/MornyePlush/MornyePlushList.cpp" bodystart="177" bodyend="190"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_mornye_plush_list_1a1bf5aa95f338a31a6f0160e88e38d80a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
+        <definition>IniParseBuilder::Factory AGRemapCore::MornyePlushList::parser</definition>
+        <argsstring>()</argsstring>
+        <name>parser</name>
+        <qualifiedname>AGRemapCore::MornyePlushList::parser</qualifiedname>
+        <briefdescription>
+<para>Her parser: the shared list over her table. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/MornyePlush/MornyePlushList.h" line="44" column="45" bodyfile="src/data/IniFixData/MornyePlush/MornyePlushList.cpp" bodystart="193" bodyend="195"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_mornye_plush_list_1a4692550b1fcca8e24b031a3f20633573" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
+        <definition>IniFixBuilder::Factory AGRemapCore::MornyePlushList::fixer</definition>
+        <argsstring>()</argsstring>
+        <name>fixer</name>
+        <qualifiedname>AGRemapCore::MornyePlushList::fixer</qualifiedname>
+        <briefdescription>
+<para>Her fixer: the shared list over her table, with her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/MornyePlush/MornyePlushList.h" line="49" column="43" bodyfile="src/data/IniFixData/MornyePlush/MornyePlushList.cpp" bodystart="198" bodyend="200"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+MornyePlush -&gt; Mornye (WuWa) as the shared :cpp:class:`WWMIList` over her table, with her own step: the vertex colours&apos;
+alpha written in the texcoords of the parts whose outline her own shader cuts.
+``Tools/Misc/Prototypes/mornyePlushListTarget.py`` is the same in Python
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/MornyePlush/MornyePlushList.h" line="29" column="5" bodyfile="include/AGRemapCore/data/IniFixData/MornyePlush/MornyePlushList.h" bodystart="29" bodyend="50"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_mornye_plush_list_1a4692550b1fcca8e24b031a3f20633573" prot="public" virt="non-virtual"><scope>AGRemapCore::MornyePlushList</scope><name>fixer</name></member>
+      <member refid="class_a_g_remap_core_1_1_mornye_plush_list_1a621b214d6ff82ef740d25795740073a0" prot="public" virt="non-virtual"><scope>AGRemapCore::MornyePlushList</scope><name>own</name></member>
+      <member refid="class_a_g_remap_core_1_1_mornye_plush_list_1a1bf5aa95f338a31a6f0160e88e38d80a" prot="public" virt="non-virtual"><scope>AGRemapCore::MornyePlushList</scope><name>parser</name></member>
+      <member refid="class_a_g_remap_core_1_1_mornye_plush_list_1a4e0292a7949d3c6e28f7e76adbcde292" prot="public" virt="non-virtual"><scope>AGRemapCore::MornyePlushList</scope><name>table</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

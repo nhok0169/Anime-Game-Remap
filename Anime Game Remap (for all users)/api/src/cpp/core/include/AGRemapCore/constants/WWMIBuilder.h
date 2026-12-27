@@ -86,6 +86,16 @@ namespace AGRemapCore {
             static ModType jinhsiBlossom();
 
             /**
+             * @brief Creates the :cpp:class:`ModType` for Mornye
+             */
+            static ModType mornye();
+
+            /**
+             * @brief Creates the :cpp:class:`ModType` for MornyePlush (Mornye's Plush Dream skin)
+             */
+            static ModType mornyePlush();
+
+            /**
              * @brief Every WuWa :cpp:class:`ModType`, freshly built on each call
              */
             static std::vector<ModType> all();

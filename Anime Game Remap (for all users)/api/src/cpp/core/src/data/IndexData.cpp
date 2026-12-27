@@ -380,6 +380,26 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getIndexDat
         {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component5"}, "222492"},
         {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component6"}, "224040"},
         {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component7"}, "224268"},
+
+        // ===== WuWa: Mornye and MornyePlush (2026-12-23) =====
+        // Mornye (3.0 on): from MornyeMetadata.json (a WuWa 4.0 frame dump); mods made from January 2026 on carry the same hashes and windows, so she has had one mesh
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component0"}, "0"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component1"}, "19719"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component2"}, "63561"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component3"}, "76869"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component4"}, "160851"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component5"}, "173493"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component6"}, "251097"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component7"}, "252693"},
+        // MornyePlush (4.0): from MornyePlushMetadata.json (a WuWa 4.0 frame dump)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component0"}, "0"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component1"}, "19635"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component2"}, "70851"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component3"}, "84159"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component4"}, "143475"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component5"}, "230733"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component6"}, "287487"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component7"}, "296055"},
     };
     return rows;
 }

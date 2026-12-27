@@ -346,6 +346,12 @@ namespace AGRemapCore {
             case static_cast<int>(ModTypeId::JinhsiBlossom):
                 return ModTypeId::JinhsiBlossom;
 
+            case static_cast<int>(ModTypeId::Mornye):
+                return ModTypeId::Mornye;
+
+            case static_cast<int>(ModTypeId::MornyePlush):
+                return ModTypeId::MornyePlush;
+
             default:
                 return std::nullopt;
         }
@@ -681,6 +687,12 @@ namespace AGRemapCore {
             case ModTypeId::JinhsiBlossom:
                 return "JinhsiBlossom";
 
+            case ModTypeId::Mornye:
+                return "Mornye";
+
+            case ModTypeId::MornyePlush:
+                return "MornyePlush";
+
             default:
                 return "";
         }
@@ -967,6 +979,12 @@ namespace AGRemapCore {
 
             case ModTypeId::JinhsiBlossom:
                 return {ModTypeId::Jinhsi};
+
+            case ModTypeId::Mornye:
+                return {ModTypeId::MornyePlush};
+
+            case ModTypeId::MornyePlush:
+                return {ModTypeId::Mornye};
             // Every remaining ModTypeId remaps onto nothing. That covers the two boss ids
             // (RaidenBoss, ArlecchinoBoss), which are only ever remap *targets* -- GIBuilder has
             // no factory for either.

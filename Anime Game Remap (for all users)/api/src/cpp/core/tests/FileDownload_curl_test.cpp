@@ -65,12 +65,14 @@
 
 #include "AGRemapCore/tools/files/FileDownload.h"
 
+#include <atomic>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <optional>
 #include <stdexcept>
 #include <string>
+#include <thread>
 #include <vector>
 
 using AGRemapCore::FileDownload;
@@ -143,8 +145,44 @@ void testInvalidUrlThrows(const std::string& scratchDir) {
 
     std::string expectedLeftover = (destFolder / "anywhere.txt").string();
     check(!std::filesystem::exists(expectedLeftover), "download(): no partial file left behind after a failed transfer");
+    check(std::filesystem::is_empty(destFolder), "download(): a failed transfer leaves nothing at all in the folder");
 
     std::filesystem::remove_all(destFolder);
+}
+
+// Two runs of the fix share a temporary folder (WWMIList's AGRemapGameMeshes), so one may read a
+// file while the other downloads it again. A reader must never see part of it.
+void testConcurrentDownloadsAreWhole(const std::string& scratchDir) {
+    std::filesystem::path sourceFile = std::filesystem::path(scratchDir) / "curl_test_race_source.bin";
+    std::filesystem::path destFolder = std::filesystem::path(scratchDir) / "curl_test_race_dest";
+    std::filesystem::remove_all(destFolder);
+    const std::string content(2'000'000, 'x');
+    std::ofstream(sourceFile, std::ios::binary) << content;
+
+    std::atomic<int> broken{0}, failed{0};
+    std::vector<std::thread> threads;
+    for (int i = 0; i < 6; ++i) {
+        threads.emplace_back([&]() {
+            for (int round = 0; round < 60; ++round) {
+                try {
+                    FileDownload dl(toFileUrl(std::filesystem::absolute(sourceFile)), "race.bin");
+                    broken += readFile(dl.download(destFolder.string())).size() != content.size();
+                } catch (const std::exception&) {
+                    ++failed;
+                }
+            }
+        });
+    }
+    for (std::thread& thread : threads) {
+        thread.join();
+    }
+
+    check(broken == 0, "download(): a file read while others download it again is always whole");
+    check(failed == 0, "download(): downloading one file to one place at once never fails");
+    check(std::distance(std::filesystem::directory_iterator(destFolder), {}) == 1, "download(): only the file itself is left in the folder");
+
+    std::filesystem::remove_all(destFolder);
+    std::filesystem::remove(sourceFile);
 }
 
 // A real file from the maintainer's own repo (see
@@ -442,6 +480,7 @@ int main(int argc, char** argv) {
 
     testRealFileUrlDownload(scratchDir);
     testInvalidUrlThrows(scratchDir);
+    testConcurrentDownloadsAreWhole(scratchDir);
     testRealHttpsDownload(scratchDir);
     testGetStillWorksWithRealDownload(scratchDir);
     testSharedCacheAcrossFileDownloads(scratchDir);

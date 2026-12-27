@@ -357,6 +357,14 @@ Below are the supported types of mods
      - | ActingGrandMasterSea,
        | KleesBabySitterSea
      - Jean Summertime mods
+   * - **Jinhsi**
+     - WuWa
+     - Jinshi
+     - Jinhsi mods
+   * - **JinhsiBlossom**
+     - WuWa
+     - BlossomJinhsi, JinhsiPeachBlossom, JinshiSkin1, PeachBlossomJinhsi
+     - Jinhsi Peach Blossom skin mods
    * - **Kaeya**
      - GI
      - | DilucsBrother, CavalryCaptain
@@ -461,6 +469,14 @@ Below are the supported types of mods
      - GI
      - | NoMoraCN, BigHatCN
      - Mona Chinese mods
+   * - **Mornye**
+     - WuWa
+     - 
+     - Mornye mods
+   * - **MornyePlush**
+     - WuWa
+     - MornyePlushDream, MornyeSkin1, PlushDreamMornye, PlushMornye
+     - Mornye Plush Dream skin mods
    * - **Neuvillette**
      - GI
      - | ChiefJustice, HydroDragon, HydroSovereign, Iudex, Neuv

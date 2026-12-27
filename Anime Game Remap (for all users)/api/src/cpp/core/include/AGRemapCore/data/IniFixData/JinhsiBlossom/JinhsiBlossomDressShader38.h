@@ -24,7 +24,8 @@ namespace AGRemapCore {
      * @brief
      @rst
      JinhsiBlossom's dress pixel shader at Wuthering Waves 3.8 (``51423b6981cf967e``) and the material constants its draw reads at
-     ``ps-cb4``: the ``GameShaders`` row ``JinhsiBlossomDress`` at 3.8
+     ``ps-cb4``: the ``GameShaders`` row ``JinhsiBlossomDress`` at 3.8. It carries RabbitFX's routing and glow
+     (RabbitFX patches only the game's own shaders)
      @endrst
      */
     GameShaderCode jinhsiBlossomDressShader38();

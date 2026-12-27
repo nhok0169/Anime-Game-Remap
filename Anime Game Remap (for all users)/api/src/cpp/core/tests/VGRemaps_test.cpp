@@ -149,9 +149,10 @@ void testPrePopulated() {
     //    merged skeleton at 2.2 (component<N> -> "", which her 2.1 mods share), and the 2.1 cross row onto Jinhsi.
     // +13 on 2026-12-22: LynaePeppermint's 4.0 skeleton -- both directions with Lynae (her 3.6 and 3.7 ids onto it, it onto
     //    her), its numberings (4.0 onto itself, 3.7 -> 4.0) and its 8 components onto it.
-    // +1 the same day: Miyabi's Body onto the skin's Body, for the triangles on her head bone.
-    check(Data::getVGRemapDataRows().size() == 214,
-          "214 rows -- this table's own count, 162 ahead of the Python builder's 52");
+    // +1 on 2026-12-22: Miyabi's Body onto the skin's Body, for the triangles on her head bone.
+    // +18 on 2026-12-23: Mornye <-> MornyePlush, one row each way, and each one's eight components onto her merged skeleton.
+    check(Data::getVGRemapDataRows().size() == 232,
+          "232 rows -- this table's own count, 180 ahead of the Python builder's 52");
 }
 
 void testRealLookups() {

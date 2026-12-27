@@ -126,7 +126,8 @@ void testPrePopulated() {
     // +1 on 2026-10-24: Aether at 4.0.
     // +2 on 2026-10-27: Jinhsi at 1.1 and JinhsiBlossom at 2.2.
     // +1 on 2026-12-22: LynaePeppermint at 4.0, whose new model has one vertex fewer.
-    check(counts.size() == 63, "63 rows -- this table's own count, twenty ahead of the Python dict's 43");
+    // +2 on 2026-12-23: Mornye at 3.0 and MornyePlush at 4.0.
+    check(counts.size() == 65, "65 rows -- this table's own count, twenty-two ahead of the Python dict's 43");
 
     // Same depth as Hashes now (3), one shallower than Indices (4).
     check(counts.getTotalIndices() == 3, "3 index columns (version, name, component)");
@@ -157,8 +158,8 @@ void testVersionCoverage() {
     // 2.5, 2.8 and 3.5 are Wuthering Waves' (Sanhua / SanhuaExorcist 2026-09-19, Chisa /
     // ChisaParfait 2026-09-20), on the same number line as GI's -- the two games share it, so a
     // WuWa version can sit between two GI ones and nothing distinguishes them here.
-    const std::set<std::string> expected = {"1.1", "1.2", "1.4", "2.2", "2.4", "2.5", "2.8", "3.5", "3.6", "3.7", "4.0", "4.4", "4.6", "4.8", "5.3"};
-    check(versions == expected, "covers exactly the 5 versions the Python dict lists, plus WuWa's 2.5, 2.8, 3.5, 3.6 and 3.7, plus Changli's 1.2 and 1.4 and ChangliNymph's 2.4, plus Jinhsi's 1.1 and JinhsiBlossom's 2.2");
+    const std::set<std::string> expected = {"1.1", "1.2", "1.4", "2.2", "2.4", "2.5", "2.8", "3.0", "3.5", "3.6", "3.7", "4.0", "4.4", "4.6", "4.8", "5.3"};
+    check(versions == expected, "covers exactly the 5 versions the Python dict lists, plus WuWa's 2.5, 2.8, 3.5, 3.6 and 3.7, plus Changli's 1.2 and 1.4 and ChangliNymph's 2.4, plus Jinhsi's 1.1 and JinhsiBlossom's 2.2, plus Mornye's 3.0");
 }
 
 void testLookups() {

@@ -143,14 +143,16 @@
 <para><verbatim>embed:rst 
 A filter for a material-code map: each texel&apos;s code -- the red channel as a shader reads it
 (:cpp:enumerator:`Read::ShaderCode`) -- through &apos;table&apos;, written to R, G and B as data. A single-channel
-map comes in as ``(v, v, v, 255)`` and is written the same way
+map comes in as ``(v, v, v, 255)`` and is written the same way.
+A code may hold TWO numbers: the low four bits one material, the high four a second one that a mask blends in, 0
+being none. A table of 16 entries maps both, and leaves a missing second number missing
 </verbatim></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>table</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The code written for each code read: 256 entries</para>
+<para>The code written for each code read: 256 entries, or 16 for a map of materials</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -160,7 +162,7 @@ map comes in as ``(v, v, v, 255)`` and is written the same way
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h" line="117" column="37" bodyfile="src/model/strategies/texEditors/texFilters/ChannelMapFilter.cpp" bodystart="28" bodyend="36"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h" line="119" column="37" bodyfile="src/model/strategies/texEditors/texFilters/ChannelMapFilter.cpp" bodystart="28" bodyend="44"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -193,7 +195,7 @@ map comes in as ``(v, v, v, 255)`` and is written the same way
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h" line="119" column="18" bodyfile="src/model/strategies/texEditors/texFilters/ChannelMapFilter.cpp" bodystart="38" bodyend="82"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h" line="121" column="18" bodyfile="src/model/strategies/texEditors/texFilters/ChannelMapFilter.cpp" bodystart="46" bodyend="90"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_tex_filter_1a7380f6c35e0b7641018c1b8e9b82ed1f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -222,7 +224,41 @@ map comes in as ``(v, v, v, 255)`` and is written the same way
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h" line="36" column="18" bodyfile="src/model/strategies/texEditors/texFilters/BaseTexFilter.cpp" bodystart="18" bodyend="20"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h" line="38" column="18" bodyfile="src/model/strategies/texEditors/texFilters/BaseTexFilter.cpp" bodystart="18" bodyend="20"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_base_tex_filter_1a1382c9cb2be0492aef111992ebceadf1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AGRemapCore::BaseTexFilter::setGuide</definition>
+        <argsstring>(const std::string &amp;path)</argsstring>
+        <name>setGuide</name>
+        <qualifiedname>AGRemapCore::BaseTexFilter::setGuide</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_guided_scale_filter_1a7e8430fd635ba7ff78f28db016c4decb">setGuide</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_material_band_remap_filter_1a8d636a0775a290025d79fce3cdc05d7a">setGuide</reimplementedby>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Takes the file of the texture this filter is guided by -- eg. the diffuse a light map&apos;s bands are gated by
+(:cpp:member:`MaterialBandRemapFilter::diffusePath`). No-op by default, for a filter guided by nothing
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The guide&apos;s file </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h" line="56" column="26" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h" bodystart="56" bodyend="56"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -265,7 +301,7 @@ written bytes are data rather than colour, and the texture&apos;s gamma is clear
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h" line="40" column="5" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h" bodystart="40" bodyend="120"/>
+    <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h" line="40" column="5" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h" bodystart="40" bodyend="122"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_channel_map_filter_1aad3230a92e7a59f1b748da61010b1341" prot="public" virt="non-virtual"><scope>AGRemapCore::ChannelMapFilter</scope><name>channels</name></member>
       <member refid="class_a_g_remap_core_1_1_channel_map_filter_1aade91ab11f1f2a77ba29dcf8ba7078aa" prot="public" virt="non-virtual"><scope>AGRemapCore::ChannelMapFilter</scope><name>codeMap</name></member>
@@ -274,6 +310,7 @@ written bytes are data rather than colour, and the texture&apos;s gamma is clear
       <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a7380f6c35e0b7641018c1b8e9b82ed1f" prot="public" virt="non-virtual"><scope>AGRemapCore::ChannelMapFilter</scope><name>operator()</name></member>
       <member refid="class_a_g_remap_core_1_1_channel_map_filter_1a0f0e53404b39f31d310f9d5e4454f979" prot="public" virt="non-virtual"><scope>AGRemapCore::ChannelMapFilter</scope><name>Read</name></member>
       <member refid="class_a_g_remap_core_1_1_channel_map_filter_1a25f0c4115fceb10101767129230bb429" prot="public" virt="non-virtual"><scope>AGRemapCore::ChannelMapFilter</scope><name>read</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a1382c9cb2be0492aef111992ebceadf1" prot="public" virt="virtual"><scope>AGRemapCore::ChannelMapFilter</scope><name>setGuide</name></member>
       <member refid="class_a_g_remap_core_1_1_channel_map_filter_1a293accbeed1e218e4b584b6da2418ad7" prot="public" virt="virtual"><scope>AGRemapCore::ChannelMapFilter</scope><name>transform</name></member>
       <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a3c6cf0921cb9288dbffedfd8239187bf" prot="public" virt="virtual"><scope>AGRemapCore::ChannelMapFilter</scope><name>~BaseTexFilter</name></member>
     </listofallmembers>

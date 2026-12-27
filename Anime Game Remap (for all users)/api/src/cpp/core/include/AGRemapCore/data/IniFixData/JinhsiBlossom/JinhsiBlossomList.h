@@ -21,8 +21,8 @@ namespace AGRemapCore {
     /**
      * @brief
      @rst
-     JinhsiBlossom -> Jinhsi (WuWa) as the shared :cpp:class:`WWMIList` over her table. ``Tools/Misc/Prototypes/jinhsiBlossomListTarget.py``
-     is the same in Python
+     JinhsiBlossom -> Jinhsi (WuWa) as the shared :cpp:class:`WWMIList` over her table, with her own step: her face mask's code for
+     the brows and lashes edited for Jinhsi's shader. ``Tools/Misc/Prototypes/jinhsiBlossomListTarget.py`` is the same in Python
      @endrst
      */
     class JinhsiBlossomList {
@@ -33,12 +33,17 @@ namespace AGRemapCore {
             static WWMIList::Table table();
 
             /**
+             * @brief Her own steps
+             */
+            static WWMIList::Own own();
+
+            /**
              * @brief Her parser: the shared list over her table
              */
             static IniParseBuilder::Factory parser();
 
             /**
-             * @brief Her fixer: the shared list over her table
+             * @brief Her fixer: the shared list over her table, with her own steps
              */
             static IniFixBuilder::Factory fixer();
     };

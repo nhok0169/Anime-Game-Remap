@@ -64,8 +64,16 @@ Each builder fills a fixed template with the values it is given. Every name goes
                        ":class:`bool`: Whether the remap runs once a frame from a latch elsewhere; otherwise each merge list runs it first")
         .def_readwrite("currentPoseInCb3Only", &Sections::Skeleton::currentPoseInCb3Only,
                        ":class:`bool`: Whether a draw with its current pose in ``vs-cb3`` alone merges into the MAIN skeleton")
+        .def_readwrite("extraPoseWhereMarked", &Sections::Skeleton::extraPoseWhereMarked,
+                       ":class:`bool`: Whether ``vs-cb3`` takes the previous pose only on a draw that reads bones there. A see-through "
+                       "pass reads its camera from ``vs-cb3``, and bones bound over it move the whole draw off the screen; otherwise "
+                       "it is bound on every draw")
         .def_readwrite("blendRemapBones", &Sections::Skeleton::blendRemapBones,
                        ":class:`int`: The blend remap's bone count, for the remap")
+        .def_readwrite("blendRemapTables", &Sections::Skeleton::blendRemapTables,
+                       "List[:class:`int`]: The bone count of each table of a blend remap of several (:meth:`WWMIBlend.remapTables`): the "
+                       "remap then gathers one skeleton per table, and a draw picks its own (:meth:`WWMISections.skeletonTable`). Empty for "
+                       "one table of :attr:`blendRemapBones`")
         .def_readwrite("blendRemapForward", &Sections::Skeleton::blendRemapForward,
                        ":class:`str`: The resource of the blend remap's forward ids, for the remap")
         .def_readwrite("slotWindows", &Sections::Skeleton::slotWindows,
@@ -79,7 +87,9 @@ Each builder fills a fixed template with the values it is given. Every name goes
                        "Callable[[:class:`str`], :class:`str`]: The files of the remap's three id buffers: ``VertexVG``, ``Forward`` and ``Reverse``")
         .def_readwrite("blendStride", &Sections::BlendRemap::blendStride, ":class:`int`: The blend's stride")
         .def_readwrite("influences", &Sections::BlendRemap::influences, ":class:`int`: How many influences each vertex of the blend carries")
-        .def_readwrite("blendReg", &Sections::BlendRemap::blendReg, ":class:`str`: The register the remapped blend is bound at");
+        .def_readwrite("blendReg", &Sections::BlendRemap::blendReg, ":class:`str`: The register the remapped blend is bound at")
+        .def_readwrite("tables", &Sections::BlendRemap::tables,
+                       ":class:`int`: How many tables the remap has (:meth:`WWMIBlend.remapTables`), each with a list and a remapped blend of its own");
 
     py::class_<Sections::Hide>(cls, "Hide", "What :meth:`WWMISections.hideSection` writes -- each field can be given as a keyword argument")
         .def(py::init([](const py::kwargs& kwargs) { return fromKwargs<Sections::Hide>(kwargs); }))
@@ -94,6 +104,10 @@ Each builder fills a fixed template with the values it is given. Every name goes
         .def_readwrite("legacyMergeList", &Sections::Hide::legacyMergeList,
                        ":class:`str`: For a mod from before WWMI's merged skeleton: the list that merges the slot's bones "
                        "(:meth:`WWMISections.mergeListName`), run before the draw is skipped -- or empty for a mod with a merged skeleton")
+        .def_readwrite("gameBones", &Sections::Hide::gameBones,
+                       "List[Tuple[:class:`str`, :class:`str`]]: The game's bone data (:meth:`WWMISections.gameBones`), parked before "
+                       ":attr:`legacyMergeList` and put back after it: that list leaves the merged skeleton bound, and another "
+                       "``.ini`` of the mod may merge its own bones from the same draw")
         .def_readwrite("mergeWindowList", &Sections::Hide::mergeWindowList,
                        ":class:`str`: For a target past 256 bones: the list that merges the slot's window into the fix's own skeleton, "
                        "run on every draw -- or empty, which runs :attr:`mergeSkeletonList` once a frame through the slot's latch")
@@ -149,7 +163,20 @@ Returns
 -------
 :class:`str`
     The list's name)doc"))
-       .def_static("skeletonSections", &Sections::skeletonSections, py::arg("z3"), py::arg("skeleton"), py::doc(R"doc(
+       .def_static("gameBones", &Sections::gameBones, py::arg("skeleton"), py::doc(R"doc(
+The game's two bone-data buffers, each with the resource (declared by :meth:`skeletonSections`) a merge list's caller
+parks it in -- see :attr:`Hide.gameBones`
+
+Parameters
+----------
+skeleton: :class:`WWMISections.Skeleton`
+    What the resources are named by
+
+Returns
+-------
+List[Tuple[:class:`str`, :class:`str`]]
+    Each register with its resource)doc"))
+       .def_static("skeletonSections", &Sections::skeletonSections, py::arg("z3"), py::arg("skeleton"), py::arg("parksGameBones") = false, py::doc(R"doc(
 The skeleton's sections: the merged skeleton and its read-write copies, the marker on the game's bone-data constant
 buffer, the remapped skeleton with the list that remaps it and the merge a hidden slot runs (for
 :attr:`Skeleton.remapped`), and one merge list per slot (:meth:`mergeListName`)
@@ -162,17 +189,44 @@ z3: :class:`Z3Context`
 skeleton: :class:`WWMISections.Skeleton`
     What to write
 
+parksGameBones: :class:`bool`
+    Whether the resources of :meth:`gameBones` are declared too: for a mod from before WWMI's merged skeleton, whose hidden
+    slots park the game's bone data :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
 Returns
 -------
 List[:class:`IfTemplate`]
     The sections, in order)doc"))
-       .def_static("blendRemapInitList", &Sections::blendRemapInitList, py::arg("blendRemap"), py::doc(R"doc(
+       .def_static("skeletonTable", &Sections::skeletonTable, py::arg("skeleton"), py::arg("table"), py::doc(R"doc(
+The lines pointing the remapped skeleton the merge lists bind at the one gathered for a table of the blend remap, for a
+draw to run before its slot's merge list. None where the remap has one table
+
+Parameters
+----------
+skeleton: :class:`WWMISections.Skeleton`
+    What the sections are named by
+
+table: :class:`int`
+    The table
+
+Returns
+-------
+List[Tuple[:class:`str`, :class:`str`]]
+    The lines)doc"))
+       .def_static("blendRemapInitList", &Sections::blendRemapInitList, py::arg("blendRemap"), py::arg("table") = 0, py::doc(R"doc(
 The list :meth:`blendRemapSections` runs WWMI's ``BlendRemapper`` from
 
 Parameters
 ----------
 blendRemap: :class:`WWMISections.BlendRemap`
     What the sections are named by
+
+table: :class:`int`
+    The table of the remap, where it has several :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``0``
 
 Returns
 -------

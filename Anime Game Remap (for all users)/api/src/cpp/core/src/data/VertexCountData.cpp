@@ -145,6 +145,8 @@ const std::vector<std::pair<std::vector<std::string>, int>>& getVertexCountDataR
         {{"2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph), ""}, 64753},
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), ""}, 40662},
         {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), ""}, 65604},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), ""}, 65538},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), ""}, 103307},
     };
 
     return rows;

@@ -5,15 +5,9 @@
     <includes local="no">array</includes>
     <includes local="no">cstdint</includes>
     <includes local="no">string</includes>
-    <includedby refid="_changli_fixer_8cpp" local="yes">src/data/IniFixData/Changli/ChangliFixer.cpp</includedby>
-    <includedby refid="_changli_nymph_fixer_8cpp" local="yes">src/data/IniFixData/ChangliNymph/ChangliNymphFixer.cpp</includedby>
-    <includedby refid="_chisa_fixer_8cpp" local="yes">src/data/IniFixData/Chisa/ChisaFixer.cpp</includedby>
-    <includedby refid="_chisa_parfait_fixer_8cpp" local="yes">src/data/IniFixData/ChisaParfait/ChisaParfaitFixer.cpp</includedby>
-    <includedby refid="_lynae_fixer_8cpp" local="yes">src/data/IniFixData/Lynae/LynaeFixer.cpp</includedby>
-    <includedby refid="_lynae_peppermint_fixer_8cpp" local="yes">src/data/IniFixData/LynaePeppermint/LynaePeppermintFixer.cpp</includedby>
-    <includedby refid="_w_w_m_i_fixer_8cpp" local="yes">src/data/IniFixData/WWMIFixer.cpp</includedby>
-    <includedby refid="_w_w_m_i_fixer_configs_8cpp" local="yes">src/data/IniFixData/WWMIFixerConfigs.cpp</includedby>
-    <includedby refid="_w_w_m_i_parser_8cpp" local="yes">src/data/IniParseData/WWMIParser.cpp</includedby>
+    <includedby refid="_changli_steps_8cpp" local="yes">src/data/IniFixData/Changli/ChangliSteps.cpp</includedby>
+    <includedby refid="_lynae_list_8cpp" local="yes">src/data/IniFixData/Lynae/LynaeList.cpp</includedby>
+    <includedby refid="_w_w_m_i_list_8cpp" local="yes">src/data/IniFixData/WWMIList.cpp</includedby>
     <includedby refid="_rabbit_f_x_8cpp" local="yes">src/data/RabbitFX.cpp</includedby>
     <incdepgraph>
       <node id="1">
@@ -48,56 +42,20 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
       </node>
       <node id="2">
-        <label>src/data/IniFixData/Changli/ChangliFixer.cpp</label>
-        <link refid="_changli_fixer_8cpp"/>
+        <label>src/data/IniFixData/Changli/ChangliSteps.cpp</label>
+        <link refid="_changli_steps_8cpp"/>
       </node>
       <node id="3">
-        <label>src/data/IniFixData/ChangliNymph/ChangliNymphFixer.cpp</label>
-        <link refid="_changli_nymph_fixer_8cpp"/>
+        <label>src/data/IniFixData/Lynae/LynaeList.cpp</label>
+        <link refid="_lynae_list_8cpp"/>
       </node>
       <node id="4">
-        <label>src/data/IniFixData/Chisa/ChisaFixer.cpp</label>
-        <link refid="_chisa_fixer_8cpp"/>
+        <label>src/data/IniFixData/WWMIList.cpp</label>
+        <link refid="_w_w_m_i_list_8cpp"/>
       </node>
       <node id="5">
-        <label>src/data/IniFixData/ChisaParfait/ChisaParfaitFixer.cpp</label>
-        <link refid="_chisa_parfait_fixer_8cpp"/>
-      </node>
-      <node id="6">
-        <label>src/data/IniFixData/Lynae/LynaeFixer.cpp</label>
-        <link refid="_lynae_fixer_8cpp"/>
-      </node>
-      <node id="7">
-        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintFixer.cpp</label>
-        <link refid="_lynae_peppermint_fixer_8cpp"/>
-      </node>
-      <node id="8">
-        <label>src/data/IniFixData/WWMIFixer.cpp</label>
-        <link refid="_w_w_m_i_fixer_8cpp"/>
-      </node>
-      <node id="9">
-        <label>src/data/IniFixData/WWMIFixerConfigs.cpp</label>
-        <link refid="_w_w_m_i_fixer_configs_8cpp"/>
-      </node>
-      <node id="10">
-        <label>src/data/IniParseData/WWMIParser.cpp</label>
-        <link refid="_w_w_m_i_parser_8cpp"/>
-      </node>
-      <node id="11">
         <label>src/data/RabbitFX.cpp</label>
         <link refid="_rabbit_f_x_8cpp"/>
       </node>

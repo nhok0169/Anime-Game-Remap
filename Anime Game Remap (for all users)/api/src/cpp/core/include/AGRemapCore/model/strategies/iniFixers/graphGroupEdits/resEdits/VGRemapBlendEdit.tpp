@@ -83,7 +83,8 @@ namespace AGRemapCore {
                                             FileService::absPathOfRelPath(FileService::iniPathToRel(inputs->files.forward), folder),
                                             FileService::absPathOfRelPath(FileService::iniPathToRel(inputs->files.reverse), folder)};
             remap = [in = *inputs, out](RemapBlendResource& resource) {
-                WWMIBlend::writeRemap(resource.srcPath, resource.fixedPath, in.vertexVGPath, in.positionPath, in.row, out, in.legacy);
+                WWMIBlend::writeRemap(resource.srcPath, resource.fixedPath, in.vertexVGPath, in.positionPath, in.row, out, in.legacy,
+                                      in.tables, in.indexPath, in.drawRanges);
                 return true;
             };
         } else if (inputs != nullptr && !inputs->vertexVGPath.empty()) {

@@ -135,6 +135,26 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getVGOffset
         {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component5"}, "260"},
         {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component6"}, "261"},
         {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component7"}, "266"},
+
+        // ===== WuWa: Mornye and MornyePlush (2026-12-23) =====
+        // Mornye (3.0 on): from MornyeMetadata.json (a WuWa 4.0 frame dump); mods made from January 2026 on carry the same hashes and windows, so she has had one mesh
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component0"}, "0"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component1"}, "63"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component2"}, "156"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component3"}, "157"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component4"}, "284"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component5"}, "309"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component6"}, "423"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "component7"}, "424"},
+        // MornyePlush (4.0): from MornyePlushMetadata.json (a WuWa 4.0 frame dump)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component0"}, "0"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component1"}, "59"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component2"}, "120"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component3"}, "121"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component4"}, "196"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component5"}, "309"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component6"}, "413"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "component7"}, "430"},
     };
     return rows;
 }

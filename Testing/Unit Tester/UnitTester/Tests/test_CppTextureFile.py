@@ -1,4 +1,5 @@
 import os
+import struct
 import sys
 import tempfile
 from .baseUnitTest import BaseUnitTest
@@ -102,6 +103,21 @@ class CppTextureFileTest(BaseUnitTest):
         self.assertEqual(tf.shaderChannel(1, False), bytes([244]))
         self.assertEqual(tf.shaderChannel(2), bytes([0]))
         self.assertEqual(tf.shaderChannel(3), bytes([250]))
+
+    def test_open_bgraDx10File_pixelsSwappedAndSrgbKept(self):
+        """32-bit BGRA under a DX10 header, which Compressonator refuses to load: a WuWa shade ramp"""
+        pixels = bytes([10, 20, 30, 0, 40, 50, 60, 255])           # two texels, stored B, G, R, A
+        for dxgiFormat, gamma in ((87, None), (91, 1 / 2.2)):
+            header = struct.pack("<4s7I44x", b"DDS ", 124, 0x2100F, 1, 2, 8, 1, 1) + struct.pack("<2I4s5I", 32, 4, b"DX10", 0, 0, 0, 0, 0)
+            header += struct.pack("<5I", 0x1000, 0, 0, 0, 0) + struct.pack("<5I", dxgiFormat, 3, 0, 1, 0)
+            path = self._tmpPath(f"cpp_texturefile_bgra{dxgiFormat}.dds")
+            with open(path, "wb") as f:
+                f.write(header + pixels)
+            tf = FRB.CppTextureFile(path)
+            tf.open()
+            self.assertEqual((tf.width, tf.height), (2, 1))
+            self.assertEqual(tf.getPixels(), bytes([30, 20, 10, 0, 60, 50, 40, 255]))
+            self.assertEqual(tf.gamma, gamma)
 
     def test_shaderChannel_pastAlpha_raises(self):
         tf = FRB.CppTextureFile(self._tmpPath("cpp_texturefile_shader_bad.dds"))

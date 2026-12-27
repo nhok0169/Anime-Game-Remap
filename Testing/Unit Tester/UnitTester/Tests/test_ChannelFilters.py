@@ -64,6 +64,11 @@ class ChannelMapFilterTest(BaseUnitTest):
         filter.transform(tf)
         self.assertEqual(pixelsOf(tf), [(11, 2, 3, 4), (255, 6, 7, 8)])
 
+    def test_aCodeMapOfMaterials_mapsBothNumbers_andNoSecondStaysNone(self):
+        tf = texOf([(0x01, 0, 0, 255), (0x21, 0, 0, 255), (0x10, 0, 0, 255), (0xF0, 0, 0, 255)])
+        FRB.ChannelMapFilter.codeMap([5, 2, 4] + list(range(3, 16))).transform(tf)      # 0 -> 5, 1 -> 2, 2 -> 4
+        self.assertEqual([px[0] for px in pixelsOf(tf)], [0x02, 0x42, 0x25, 0xF5])
+
     def test_everyChannelIsReadBeforeAnyIsWritten(self):
         tf = texOf([(1, 2, 3, 4)])
         filter = FRB.ChannelMapFilter()

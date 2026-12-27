@@ -180,6 +180,8 @@ static const std::vector<RemapRow>& expectedRows() {
         {"MiyabiBlossom", {"MiyabiBody", "MiyabiHair", "MiyabiLegs", "MiyabiFace", "MiyabiHairShadow"}, {"MiyabiBody", "MiyabiHair", "MiyabiLegs", "MiyabiFace", "MiyabiHairShadow"}},
         {"Jinhsi", {"JinhsiBlossom"}, {"JinhsiBlossom"}},
         {"JinhsiBlossom", {"Jinhsi"}, {"Jinhsi"}},
+        {"Mornye", {"MornyePlush"}, {"MornyePlush"}},
+        {"MornyePlush", {"Mornye"}, {"Mornye"}},
     };
     return rows;
 }
@@ -213,7 +215,7 @@ static ModTypeId idOf(const std::string& name) {
 
 static void testEveryRowMatchesPython() {
     std::printf("testEveryRowMatchesPython\n");
-    check(expectedRows().size() == 71, "the oracle itself still has all 71 rows (Jinhsi and JinhsiBlossom, Miyabi and MiyabiBlossom, the two ZZZ types, plus 43 plus Yelan, YelanTranquil, Bennett, BennettAdventure, Citlali, CitlaliWhisperofStars, Charlotte, CharlotteHurlock, Neuvillette, NeuvilletteMelusent, Yaoyao, YaoyaoBamboo, Lumine, LumineHeaven, Aether and AetherHeaven, plus the eight WuWa types)");
+    check(expectedRows().size() == 73, "the oracle itself still has all 73 rows (Mornye and MornyePlush, Jinhsi and JinhsiBlossom, Miyabi and MiyabiBlossom, the two ZZZ types, plus 43 plus Yelan, YelanTranquil, Bennett, BennettAdventure, Citlali, CitlaliWhisperofStars, Charlotte, CharlotteHurlock, Neuvillette, NeuvilletteMelusent, Yaoyao, YaoyaoBamboo, Lumine, LumineHeaven, Aether and AetherHeaven, plus the eight WuWa types)");
     for (const RemapRow& row : expectedRows()) {
         ModTypeId id = idOf(row.name);
 

@@ -27,7 +27,8 @@ namespace AGRemapCore {
      ``ps-cb4`` :raw-html:`<br />` :raw-html:`<br />`
 
      The ``GameShaders`` row ``JinhsiSkirt`` at 3.8. It reads its textures at the registers her own 3.8 draw binds them
-     (her ``TextureRegisters`` rows at 3.8), and shades a back face as her own draw does (``SV_IsFrontFace``)
+     (her ``TextureRegisters`` rows at 3.8), shades a back face as her own draw does (``SV_IsFrontFace``), and
+     carries RabbitFX's routing and glow (RabbitFX patches only the game's own shaders)
      @endrst
      */
     GameShaderCode jinhsiSkirtShader38();

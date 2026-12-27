@@ -660,6 +660,28 @@ List[:class:`int`]
     The indices into 'identities' of the objects given away
         )doc"))
 
+        .def("addSection", [](AGRC::IniFile& self, const std::string& name, AGRC::IfTemplate<std::string, std::string>& section) {
+            return self.addSection(name, std::make_unique<AGRC::IfTemplate<std::string, std::string>>(std::move(section)));
+        }, py::arg("name"), py::arg("section"), py::return_value_policy::reference_internal, py::doc(R"doc(
+Adds a `section`_, replacing any already stored under 'name'. A new name is appended to the declaration order
+
+.. caution::
+    The `section`_ given is moved into this file and left empty: use the returned one
+
+Parameters
+----------
+name: :class:`str`
+    The name to store it under
+
+section: :class:`IfTemplate`
+    The `section`_ to add
+
+Returns
+-------
+:class:`IfTemplate`
+    The added `section`_
+        )doc"))
+
         .def("sectionGraph", [](AGRC::IniFile& self, const std::string& root) {
             return std::make_unique<PyIniSectionGraph>(self.sectionGraph(root));
         }, py::arg("root"), py::keep_alive<0, 1>(), py::doc(R"doc(

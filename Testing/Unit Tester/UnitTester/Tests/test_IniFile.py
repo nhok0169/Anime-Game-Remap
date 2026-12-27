@@ -125,6 +125,28 @@ class IniFileTest(BaseUnitTest):
         for name in ["TextureOverrideBody", "textureoverridebody", "ResourceBody", "CommandListX", "KeySwap", "ShaderRegexA", "CustomShaderB", "Preset1", "Include"]:
             self.assertFalse(FRB.IniFile.mergesRepeatedSection(name), name)
 
+    def test_addSection_newName_appendedAndReturned(self):
+        ini = FRB.IniFile(txt = self._iniTxt)
+        ini.getIfTemplates()
+        z3 = FRB.Z3Context()
+
+        added = ini.addSection("TextureOverrideAdded", FRB.SectionText(z3, "TextureOverrideAdded").keys([("hash", "def456")]).build())
+
+        self.assertEqual(added.firstVal("hash"), "def456")
+        self.compareList(list(ini.getIfTemplates().keys()), ["TextureOverrideBody", "ResourceBody", "TextureOverrideAdded"])
+        self.assertIs(ini.getIfTemplates()["TextureOverrideAdded"], added)
+        self.compareList([row.value for row in FRB.GraphCollect.rowsOf(ini.sectionGraph("TextureOverrideAdded"), "hash")], ["def456"])
+
+    def test_addSection_existingName_replaced(self):
+        ini = FRB.IniFile(txt = self._iniTxt)
+        ini.getIfTemplates()
+        z3 = FRB.Z3Context()
+
+        ini.addSection("TextureOverrideBody", FRB.SectionText(z3, "TextureOverrideBody").keys([("hash", "def456")]).build())
+
+        self.compareList(list(ini.getIfTemplates().keys()), ["TextureOverrideBody", "ResourceBody"])
+        self.assertEqual(ini.getIfTemplates()["TextureOverrideBody"].firstVal("hash"), "def456")
+
     def test_getIfTemplates_repeatedPresent_mergedIntoTheFirst(self):
         ini = FRB.IniFile(txt = "[Present]\npost $a = 0\n\n[TextureOverrideBody]\nhash = abc123\n\n[present]\npost $object_detected = 0\n")
 

@@ -39,13 +39,15 @@ COMPILED_TARGETS = None                      # the skin's components are the rem
 HASH_KINDS = {"ib": "ib", "blend_vb": "blend", "texcoord_vb": "texcoord", "draw_vb": "vertexlimit", "position_vb": "position"}
 ZZMI_TEXTURE = "Resource\\ZZMI\\"            # ZZMI's own texture slots: `Resource\ZZMI\LightMap = ref ResourceX`
 SET_TEXTURES = "CommandList\\ZZMI\\SetTextures"
+# ZZMI's own list that notes the textures the game binds, which it puts back after the draw
+SAVE_TEXTURES = "CommandList\\SlotFix\\SaveDefault.All"
 ROLE_NAMES = {"diffuse": "Diffuse", "lightmap": "LightMap", "materialmap": "MaterialMap", "normalmap": "NormalMap", "matcap": "Matcap"}
 PRE_SKIN_OUTPUTS = ("so0", "copy so0")       # a pre-skin pass captures its stream-out into a buffer: `ResourceX = copy so0`
 BAND_LEVELS, BAND_TOLERANCE = (0, 77, 128, 179, 255), 8     # a light map's red material bands, and how near one a texel is on it
 POSITION_STRIDE, BLEND_STRIDE = 40, 32
 # the texcoord layouts: 20 bytes is COLOR, TEXCOORD0 (half2), TEXCOORD1 (float2), TEXCOORD2 (half2); 24 appends a TEXCOORD3
 # (half2), which back faces are textured through. A 20-byte draw reads TEXCOORD3 out of TEXCOORD2's bytes (a projection of the
-# position), so a buffer narrowed from 24 bytes keeps its TEXCOORD3 there -- (24, 20) --, and widening copies TEXCOORD0 into the
+# position), so a buffer narrowed from 24 bytes keeps its TEXCOORD3 there -- (24, 20) --, and widening copies TEXCOORD2 into the
 # new element. Only PROJECTED_PASSES tint a surface through TEXCOORD2: in those the draw binds a buffer that kept it instead
 TEXCOORD_LAYOUT = {(source, stride): [FRB.BufElementType("COLOR", "R8G8B8A8_UNORM", [FRB.BufUnorm("UNORM", 1) for _ in range(4)]),
                             FRB.BufElementType("TEXCOORD", "R16G16_FLOAT", [FRB.BufFloat16() for _ in range(2)]),
@@ -53,7 +55,7 @@ TEXCOORD_LAYOUT = {(source, stride): [FRB.BufElementType("COLOR", "R8G8B8A8_UNOR
                             FRB.BufElementType("TEXCOORD3" if source > stride else "TEXCOORD2", "R16G16_FLOAT", [FRB.BufFloat16() for _ in range(2)])]
                    + ([FRB.BufElementType("TEXCOORD3", "R16G16_FLOAT", [FRB.BufFloat16() for _ in range(2)])] if stride >= 24 else [])
                    for source, stride in ((20, 20), (24, 24), (20, 24), (24, 20))}
-TEXCOORD_FILL = {"TEXCOORD3": "TEXCOORD"}
+TEXCOORD_FILL = {"TEXCOORD3": "TEXCOORD2"}
 PROJECTED_PASSES = ["fade"]                                                                     # NO TABLE YET
 # the 24-byte layout with its two texture coordinates' names swapped: narrowed, it is a buffer FRONT faces read the back faces' from
 TEXCOORD_INSIDE = [TEXCOORD_LAYOUT[(24, 24)][i] for i in (0, 4, 2, 3, 1)]
@@ -198,6 +200,9 @@ OUTFIT = [("tex_a_diffuse", "diffuse", True), ("tex_a_lightmap", "lightmap", Tru
 TEXTURES = {"Body": OUTFIT + [("tex_weapon_diffuse", "weapondiffuse", False), ("tex_weapon_lightmap", "weaponlightmap", False),
                               ("tex_weapon_materialmap", "weaponmaterialmap", False)],
             "Legs": OUTFIT, "Hair": [], "HairShadow": []}
+# the roles whose texture differs per component under ONE hash (the game streams it, and the hash is of its size and format): replaced
+# by hash in the component's own draw only, under any recolour of the mod's
+STREAMED = {"Body": [("tex_a_normalmap", "normalmap")], "Legs": [("tex_a_normalmap", "normalmap")]}
 
 # ---- game data with NO TABLE YET: each is a proposed row of a versioned table ----
 # IndexData / IndexCountData: each component's draw slots -- name: (source first index, target first index, target index count)
@@ -212,6 +217,13 @@ ROLE_REGS = {"main": {"diffuse": "ps-t3", "lightmap": "ps-t5", "materialmap": "p
 # vertex buffers: drawn, position, texcoord, blend), drawn by her base outfit only -- a mod skips one by any of its hashes
 EXTRAS = {"Hair": [("HairAccessory1", "ef64351c", 72, 240, ["ca9f101d", "a0f5ca1d", "c46ed024", "79c94799"]),
                    ("HairAccessory2", "4b465238", 96, 144, ["05485a02", "7927e483", "1cb155dc", "a69b6bc7"])]}
+# HashData: the objects the target's game draws for its own outfit only, hidden when the mod draws the component -- (name, ib)
+HIDDEN = {}
+# VertexCountData / IndexCountData: the components that make up the outfit; and the meshes that only fit each other: (vertices, the indices of
+# each slot). When a mod draws or recolours a component of the outfit, a mesh it leaves to the game is drawn from the source's own game
+# mesh, or the target's would show
+OUTFIT_COMPONENTS = ["Body", "Legs"]
+MESHES = {"Body": (7747, [26925]), "Legs": (9791, [36957]), "Hair": (6544, [15132, 6702])}
 # her own material tables, per pass: the skin's Body draws have the stocking material switched off in their ps-cb3, and its
 # Dress draws carry the skin's own per-material colours. Their layout is the game version's (3.4 added five rows), so each
 # version has its own copy: (register, per pass, versions).
@@ -243,6 +255,17 @@ DOWNLOADS = ("ZZZ", "Miyabi", "3_2")        # the extras' version folder, once t
 # draw's DrawPasses row `<pass>.ps` at the run's target version
 PASSES = [("MainPS", "BodyA", "main", "51840.1"), ("OutlinePS", "BodyA", "outline", "51840.2"), ("FadePS", "BodyA", "fade", "51840.3")]
 
+# a component's game mesh: each file's register, the graphs that bind it, its name in the download folder, its extension and its resource's keys
+GAME_MESH_FILES = {c: {"Position": (K.Vb0, ["blend"], "Position", ".buf", [(K.Type, "Buffer"), (K.Stride, str(POSITION_STRIDE))]),
+                       "Texcoord": (K.Vb1, ["texcoord"], "Texcoord", ".buf", [(K.Type, "Buffer"), (K.Stride, str(TEXCOORD_STRIDES[c][0]))]),
+                       "Blend": ("vb2", ["blend"], "Blend", ".buf", [(K.Type, "Buffer"), (K.Stride, str(BLEND_STRIDE))]),
+                       **{"IB" + slot.upper(): (K.Ib, ["ib"], slot.upper(), ".ib", [(K.Type, "Buffer"), (K.Format, "DXGI_FORMAT_R32_UINT")]) for slot in SLOTS[c]}}
+                   for c in MESHES}
+
+# the filter_index of the target's own blend and ib of such a component: still bound when the fix's sections run, which are the last on
+# them, unless another mod (its hair in a mod of its own) has bound its own -- which is drawn then, not the game mesh
+GAME_BLEND, GAME_IB = "51840.4", "51840.5"
+
 # each component's objects: its slots, the objects its hash types sort into, and its texture roles
 OBJS = {c: list(dict.fromkeys(list(SLOTS[c]) + list(HASH_KINDS.values()) + ["tex_" + role for _, role, _ in TEXTURES[c]]))
         for c in ROUTES}
@@ -264,6 +287,60 @@ def makeParser(iniFile, modTypeId):
                             objTargetFuncs = [lambda parser, name, section, disjoint, part, colouring:
                                               [obj for classifier in classifiers for obj in classifier(parser, name, section, disjoint, part, colouring)]],
                             trackKeys = True, keysToTrack = {K.Hash, K.MatchFirstIndex}, modTypeId = modTypeId, commandEdits = [
+        # ---- the source's hashes, by component and hash type
+        named("hashes", FRB.GraphVarApply([], lambda: {(c, kind): (S.hashes.get([SOURCE + c, kind], FROM, False) or "").lower() or None
+                                                       for c in ROUTES for kind in list(HASH_KINDS) + [kind for kind, _, _ in TEXTURES[c]] + ["tex_a_" + role for role in ROLE_REGS["main"]]},
+                                                   "sourceHashes")),
+        # ---- the outfit's components the mod leaves to the game, whose meshes it needs of the source's (MESHES): per file of the mod (this one
+        #      and those linked to it, none that is disabled), the ones it draws or skips, and the ones it only recolours -- on their ib, or by the
+        #      hash of a texture no other component of either character reads
+        named("gameMesh", FRB.GraphVarApply(["sourceHashes"], lambda hashes: {
+            ini.file: ({c for c in MESHES for tpl in own if (tpl.firstVal(K.Hash) or "").lower() in (hashes[(c, "blend_vb")], hashes[(c, "position_vb")])
+                        or ((tpl.firstVal(K.Hash) or "").lower() == hashes[(c, "ib")] and any(tpl.firstVal(key) is not None for key in (K.Handling, K.Ib, K.DrawIndexed)))},
+                       {c for c in OUTFIT_COMPONENTS for tpl in own if (tpl.firstVal(K.Hash) or "").lower() == hashes[(c, "ib")]
+                        or (tpl.firstVal(K.This) is not None and (tpl.firstVal(K.Hash) or "").lower() in
+                            {hashes[(c, kind)] for kind, _, fallback in TEXTURES[c] if fallback}
+                            - {hashes[(d, kind)] for d in ROUTES if d != c for kind, _, _ in OUTFIT}
+                            - {(TT.hashes.get([TARGET + d, kind], FROM, False) or "").lower() for d in ROUTES.values() for kind, _, _ in OUTFIT})})
+            for ini in [iniFile, *(linked for linked in iniFile.linkedInis() if not os.path.basename(linked.file).lower().startswith("disabled"))]
+            for own in [[tpl for name, tpl in ini.getIfTemplates().items() if K.Remap not in name]]}, "outfitFiles")),
+        #      ... in the first file that draws one, or else the first that recolours one
+        named("gameMesh", FRB.GraphVarApply(["outfitFiles"], lambda files: [
+            c for c in MESHES if not any(c in drawn for drawn, _ in files.values())] if iniFile.downloadMode != FRB.DownloadMode.Disabled and iniFile.file == next(
+                iter(sorted(file for file, (drawn, _) in files.items() if drawn & set(OUTFIT_COMPONENTS)) or sorted(file for file, (_, recoloured) in files.items() if recoloured)), None) else [], "gameMesh")),
+        #      ... as sections of the mod, over the downloads the fixer declares: the pre-skin, the texcoord, the vertex limit and
+        #      the draw, which runs after every other section on that ib
+        named("gameMesh", FRB.GraphVarApply(["gameMesh", "sourceHashes"], lambda comps, hashes: {
+            (c, obj, name): iniFile.addSection(name, section.build()) for c in comps for vertices, counts in [MESHES[c]]
+            for res in [{kind: K.Resource + FRB.DownloadTools.perIniName(TARGET + ROUTES[c], c + kind, iniFile.file) for kind in GAME_MESH_FILES[c]}]
+            for last in [max((name for name, tpl in iniFile.getIfTemplates().items() if (tpl.firstVal(K.Hash) or "").lower() == hashes[(c, "ib")]),
+                             key = str.lower, default = f"{K.TextureOverride}{SOURCE}{c}")]
+            for obj, name, section in [
+                *[(None, res[kind], FRB.SectionText(z3, res[kind]).keys([*keys, (K.Filename, res[kind][len(K.Resource):] + ext)])) for kind, (_, _, _, ext, keys) in GAME_MESH_FILES[c].items()],
+                *[(obj, name, FRB.SectionText(z3, name).keys(lines) if when is None else FRB.SectionText(z3, name).keys(lines).open(unbound).keys(own).open(when).keys(drawLines).close().close())
+                  for obj, name, lines, unbound, own, when, drawLines in [
+                    ("blend", f"{K.TextureOverride}{SOURCE}{c}GameBlend", [(K.Hash, hashes[(c, "blend_vb")]), (K.MatchPriority, "100"), (K.FilterIndex, GAME_BLEND)],
+                     "vb2 == " + GAME_BLEND, [(K.Handling, K.Skip), ("vb2", res["Blend"])], "DRAW_TYPE == 1", [(K.Vb0, res["Position"]), (K.Draw, f"{vertices}, 0")]),
+                    ("texcoord", f"{K.TextureOverride}{SOURCE}{c}GameTexcoord", [(K.Hash, hashes[(c, "texcoord_vb")]), (K.MatchPriority, "-100"), (K.Vb1, res["Texcoord"])], None, None, None, None),
+                    ("vertexlimit", f"{K.TextureOverride}{SOURCE}{c}GameVertexLimitRaise", [(K.Hash, hashes[(c, "draw_vb")]), (K.MatchPriority, "-100"), ("override_vertex_count", str(vertices)),
+                                                                                             ("override_byte_stride", str(POSITION_STRIDE))], None, None, None, None),
+                    *[("ib", f"{last}Game{slot.upper()}", [(K.Hash, hashes[(c, "ib")]), (K.MatchPriority, "100"), (K.FilterIndex, GAME_IB)],
+                       "ib == " + GAME_IB, [], "FIRST_INDEX == " + index, [(K.Handling, K.Skip), (K.Ib, res["IB" + slot.upper()]), (K.DrawIndexed, f"{indices}, 0, 0")])
+                      for (slot, (_, index, _)), indices in zip(SLOTS[c].items(), counts)]]]]}, "gameSections")),
+        *[named("gameMesh", FRB.GraphCreate((0, "", f"{c}_{obj}"), z3 = z3, append = True, sectionsOf = lambda group, key = (c, obj):
+                [section for of, section in FRB.EditScope.parseData().variables()["gameSections"].items() if of[:2] == key] if group == 0 else []))
+          for c in MESHES for obj in ["ib", "blend", "texcoord", "vertexlimit"]],
+        # ---- a slot of a component drawn only from sections that name no first index: a section of its own, for what the fix binds per slot
+        #      -- a supplied one's as late as the draw it belongs to, so what is drawn there can ask whether that draw is made
+        named("slots", FRB.GraphVarApply(["gameMesh", "sourceHashes"], lambda supplied, hashes: {
+            (c, slot): iniFile.addSection(name, FRB.SectionText(z3, name).keys([(K.Hash, hashes[(c, "ib")]), *([(K.MatchPriority, "100")] if c in supplied else []), (K.MatchFirstIndex, first)]).build())
+            for c in ROUTES for onIb in [{name: tpl for name, tpl in iniFile.getIfTemplates().items() if K.Remap not in name and (tpl.firstVal(K.Hash) or "").lower() == hashes[(c, "ib")]}]
+            if any(C.rowsOf(iniFile.sectionGraph(name), K.DrawIndexed) for name in onIb)
+            for slot, (first, _, _) in SLOTS[c].items() if not any(tpl.firstVal(K.MatchFirstIndex) == first for tpl in onIb.values())
+            for name in [f"{K.TextureOverride}{SOURCE}{c}Slot{slot.upper()}"]}, "slotSections")),
+        *[named("slots", FRB.GraphCreate((0, "", f"{c}_{slot}"), z3 = z3, append = True, sectionsOf = lambda group, key = (c, slot):
+                [FRB.EditScope.parseData().variables()["slotSections"][key]] if group == 0 and key in FRB.EditScope.parseData().variables()["slotSections"] else []))
+          for c in ROUTES for slot in SLOTS[c]],
         # ---- what the mod writes: every line of every section, and each draw of a component's sections with the ib and vb0
         #      bound when it runs
         named("lines", FRB.GraphCreate((0, "global", ""), z3 = z3, sectionsOf = lambda group: list(iniFile.getIfTemplates().values()) if group == 0 else [])),
@@ -272,10 +349,6 @@ def makeParser(iniFile, modTypeId):
         named("lines", C({(0, "", f"{c}_{obj}"): K.DrawIndexed for c in ROUTES for obj in ["ib", *SLOTS[c]]},
                          contextKeys = {(0, "", f"{c}_{obj}"): [K.Ib, K.Vb0] for c in ROUTES for obj in ["ib", *SLOTS[c]]}, into = "drawRows")),
 
-        # ---- the source's hashes, by component and hash type
-        named("hashes", FRB.GraphVarApply([], lambda: {(c, kind): (S.hashes.get([SOURCE + c, kind], FROM, False) or "").lower() or None
-                                                       for c in ROUTES for kind in list(HASH_KINDS) + [kind for kind, _, _ in TEXTURES[c]] + ["tex_a_" + role for role in ROLE_REGS["main"]]},
-                                                   "sourceHashes")),
         # ---- the mod's own sections (none a previous fix wrote), and the first value of each of their keys
         named("own", FRB.GraphVarApply([SECTIONS], lambda rows: [n for n in dict.fromkeys(r.section for r in rows) if not N.looksRemapped(n, FIXES)], "own")),
         named("own", FRB.GraphVarApply(["own"], lambda own: {(n, r.key.strip().lower()): r.value.strip() for n in own
@@ -351,6 +424,21 @@ def makeParser(iniFile, modTypeId):
         named("recoloured", FRB.GraphVarApply([], lambda: {tpl.firstVal(K.Hash).lower() for ini in [iniFile, *iniFile.linkedInis()] for name, tpl in ini.getIfTemplates().items()
                                                            if K.Remap not in name and tpl.firstVal(K.Hash) is not None and tpl.firstVal(K.This) is not None}, "recoloured")),
 
+        # ---- the roles of each component a draw of it may leave to the game: those no file of the mod (this one and those linked to it) binds on
+        #      its ib under every condition; and whether the mod has the draw's texture hashes checked -- ZZMI does it only where one runs SkinTexture
+        named("left", FRB.GraphVarApply(["sourceHashes"], lambda hashes: {
+            c: [(ini, [ini.sectionGraph(name) for name, tpl in ini.getIfTemplates().items() if K.Remap not in name and (tpl.firstVal(K.Hash) or "").lower() == hashes[(c, "ib")]])
+                for ini in [iniFile, *iniFile.linkedInis()]] for c in ROUTES}, "onIbGraphs")),
+        named("left", FRB.GraphVarApply(["onIbGraphs"], lambda files: {
+            c: {role for role, reg in ROLE_REGS["main"].items() if not any(FRB.LogicTools.always(FRB.LogicTools.conditionOf(rows, ini.z3Ctx)) for ini, graphs in files[c]
+                for rows in [[r for graph in graphs for key in (ZZMI_TEXTURE + ROLE_NAMES[role], reg) for r in C.rowsOf(graph, key)]] if rows)} for c in ROUTES}, "left")),
+        named("left", FRB.GraphVarApply(["onIbGraphs"], lambda files: {
+            c for c in ROUTES if any(r.value.strip().lower().endswith("skintexture") for _, graphs in files[c] for graph in graphs for r in C.rowsOf(graph, K.Run))}, "checked")),
+        #      ... and the hashes the mod recolours under every condition
+        named("left", FRB.GraphVarApply([], lambda: {tpl.firstVal(K.Hash).lower() for ini in [iniFile, *iniFile.linkedInis()] for name, tpl in ini.getIfTemplates().items()
+            if K.Remap not in name and tpl.firstVal(K.Hash) is not None and tpl.firstVal(K.This) is not None
+            and FRB.LogicTools.always(FRB.LogicTools.conditionOf(C.rowsOf(ini.sectionGraph(name), K.This), ini.z3Ctx))}, "alwaysRecoloured")),
+
         # ---- the extra objects: the mod's vertex count (they are pre-skinned after it), the sections drawing its first slot
         #      (they are drawn first in the first of them), and when the mod skips each -- under the conditions of its `handling =
         #      skip` lines on one of the object's hashes (read off each such section's own graph); never when it skips it with no condition,
@@ -418,18 +506,31 @@ def makeFixer(parser, toModName, modTypeId):
     fallbacks = [(role, ROLE_NAMES[role], src, dst) for kind, role, fallback in TEXTURES[c] if fallback and draws
                  for src, dst in [(S.hashes.get([SOURCE + c, kind], FROM, False), S.hashes.get([TARGET + t, kind], FROM, False))]
                  if src is not None and dst is not None]
+    #      ... one a mod that has no texture hash checked needs is bound to its registers instead, pass by pass, once ZZMI has noted what
+    #      the game binds there (it puts that back after the draw)
+    streamed = [(role, ROLE_NAMES[role], hash) for kind, role in STREAMED.get(c, []) if draws and role in found["left"][c]
+                for hash in [TT.hashes.get([TARGET + t, kind], TO, False)] if hash is not None and (c not in found["checked"] or hash.lower() not in found["alwaysRecoloured"])]
+    registers = [(role, Role) for role, Role, *_ in fallbacks + streamed if role in found["left"][c]] if c not in found["checked"] else []
+    fallbacks = [fallback for fallback in fallbacks if (fallback[0], fallback[1]) not in registers]
     recoloured = [(role, Role) for role, Role, src, _ in fallbacks if src.lower() in found["recoloured"]]
+    #      A target's texture another component of the target reads too is replaced in this component's draw only, over a recolour of the other's
+    shared = {role: str(next(iter(SLOTS[c].values()))[2]) for kind, role, _ in TEXTURES[c]
+              if TT.hashes.get([TARGET + t, kind], TO, False) in [TT.hashes.get([TARGET + d, of], TO, False) for d in ROUTES.values() if d != t for of, _, _ in OUTFIT]}
     overrides = [(K.TextureOverride + FRB.DownloadTools.perIniName(toModName, Role, iniFile.file),
-                  [(K.Hash, dst), (K.MatchPriority, "-100"), (K.This, K.Resource + FRB.DownloadTools.perIniName(toModName, Role, iniFile.file))])
+                  [(K.Hash, dst), *([(K.MatchIndexCount, shared[role]), (K.MatchPriority, "1")] if role in shared else [(K.MatchPriority, "-100")]), (K.This, K.Resource + FRB.DownloadTools.perIniName(toModName, Role, iniFile.file))])
                  for role, Role, _, dst in fallbacks if (role, Role) not in recoloured]
+    overrides += [(K.TextureOverride + FRB.DownloadTools.perIniName(toModName, Role, iniFile.file),
+                   [(K.Hash, hash), (K.MatchIndexCount, str(next(iter(SLOTS[c].values()))[2])), (K.MatchPriority, "-100"), (K.This, K.Resource + FRB.DownloadTools.perIniName(toModName, Role, iniFile.file))])
+                  for role, Role, hash in streamed if (role, Role) not in registers]
     raws = [(K.Resource + FRB.DownloadTools.perIniName(toModName, Role, iniFile.file) + "Raw", [(K.Filename, FRB.DownloadTools.perIniName(toModName, Role, iniFile.file) + "Raw.dds")])
-            for role, Role, _, _ in fallbacks if role == "lightmap" and bands]
+            for role, Role in [*registers, *((role, Role) for role, Role, _, _ in fallbacks)] if role == "lightmap" and bands]
     downloads = {K.Resource + FRB.DownloadTools.perIniName(toModName, Role, iniFile.file): FRB.FileDownloadCreate.File(
                      file = FRB.DownloadTools.perIniName(toModName, Role, iniFile.file) + ".dds", url = FRB.DownloadTools.url(*DOWNLOADS, SOURCE + c, "A" + Role, ".dds"),
                      **({"texEdit": FRB.TexEditor(filters = [FRB.CppMaterialBandRemapFilter(bands, "", 0)], compress = False, mipmaps = True),
                          "rawFile": FRB.DownloadTools.perIniName(toModName, Role, iniFile.file) + "Raw.dds"} if role == "lightmap" and bands else {}))
-                 for role, Role, _, _ in fallbacks}
+                 for role, Role in dict.fromkeys([*registers, *((role, Role) for role, Role, *_ in fallbacks + streamed)])}
     downloadSources = [("", f"{c}_tex_{role}") for role, _ in recoloured] + ([("", f"{c}_fallback")] if overrides else [])
+    registerRegs = sorted({regs[role] for regs in ROLE_REGS.values() for role, _ in registers if role in regs})
 
     # ---- the Body draws made from the Legs slot: the Legs copies null the ib a cross draw binds, and the LAST of the Body's own
     #      sections 3DMigoto runs (they run in name order) runs the moved lines at its END, after the Body's own draws, as the Legs
@@ -443,14 +544,23 @@ def makeFixer(parser, toModName, modTypeId):
     # ---- each pass the game has at the run's target version, with its pixel shader: the target draw's DrawPasses row
     passes = [(label, drawPass, index, shader) for label, obj, drawPass, index in PASSES
               for shader in [TT.getDrawPass(obj, drawPass + ".ps", TO, required = drawPass == "main")] if shader is not None]
+    registerText = FRB.SectionText(z3, "").key(K.Run, SAVE_TEXTURES)
+    for n, (drawPass, index) in enumerate((drawPass, index) for _, drawPass, index, _ in passes if registers):
+        (registerText.orElseIf if n else registerText.open)("ps == " + index).keys([(ROLE_REGS[drawPass][role], K.Resource + FRB.DownloadTools.perIniName(toModName, Role, iniFile.file))
+                                                                                   for role, Role in registers if role in ROLE_REGS[drawPass]])
+    registerText = registerText.close().build() if registers else None
     projected = [index for _, drawPass, index, _ in passes if drawPass in PROJECTED_PASSES] if fromStride > toStride else []
     fadeList = "CommandList" + toModName + K.Remap + "Projected"
     projectedWhen, insideRes = " || ".join("ps == " + index for index in projected), K.Resource + toModName + K.Remap + "Inside"
     texcoords = [n for n in found["texcoords"][c] if found["strides"].get(n, fromStride) == fromStride]
-    projectedLists = [FRB.SectionText(z3, fadeList + n).open(projectedWhen).key(insideRes + "Texcoord", n).key(K.Vb1, n).close().build() for n in texcoords] if projected else []
+    #      ... and of a STREAMED one, over the game's picture of it for the Legs, where the mod does not always recolour it
+    crossStreamed = [(second, role, ROLE_NAMES[role], label, ROLE_REGS[drawPass][role], index) for _, second in moved for label, drawPass, index, _ in passes
+                     for kind, role in STREAMED.get(second, []) if role in ROLE_REGS[drawPass] and role in found["left"][second]
+                     and (TT.hashes.get([TARGET + ROUTES[second], kind], TO, False) or "").lower() not in found["alwaysRecoloured"]]
     crossTex = [(second, role, label, reg, index) for _, second in moved for label, drawPass, index, _ in passes
                 for role, reg in sorted(ROLE_REGS[drawPass].items()) if found["crossRecolours"][(second, role)]
-                and S.hashes.get([SOURCE + second, "tex_a_" + role], FROM, False) != S.hashes.get([TARGET + t, "tex_a_" + role], FROM, False)]
+                and (S.hashes.get([SOURCE + second, "tex_a_" + role], FROM, False) != S.hashes.get([TARGET + t, "tex_a_" + role], FROM, False)
+                     or any(row[:2] == (second, role) for row in crossStreamed))]
     crossCopies = [(first, second, slot) for first, second in moved for slot in SLOTS[second]]
     # a pass her own draw of that slot culls (its DrawPasses `<pass>.cull`): its moved lines run inside a section culling the same
     # faces, as the slot they are drawn from now may draw both sides
@@ -460,14 +570,15 @@ def makeFixer(parser, toModName, modTypeId):
     ownCulls = {index: cull for slot in SLOTS[c] for _, drawPass, index, _ in passes for cull in [S.getDrawPass(c + slot.upper(), drawPass + ".cull", FROM)]
                 if cull is not None and cull != TT.getDrawPass(t + slot.upper(), drawPass + ".cull", TO)}
     # the lists they run: (graph, label, the condition it runs under)
-    lists = ([(("", f"{c}_crossTex_{role}{label}"), label, "ps == " + index) for _, role, label, _, index in crossTex]
+    lists = ([(("", f"{c}_crossStreamed_{role}{label}"), label, "ps == " + index) for _, role, _, label, _, index in crossStreamed]
+             + [(("", f"{c}_crossTex_{role}{label}"), label, "ps == " + index) for _, role, label, _, index in crossTex]
              + [(("", f"{c}_cross_{slot}"), "", " && ".join("ps != " + index for of, _, index, _ in crossCulls if of == slot)) for _, _, slot in crossCopies])
 
     # ---- her own material tables, per pass:  if ps == <main> / ps-cb3 = <its copy> / else if ps == <outline> / ... / endif
     #      -- this component's in its own slots; and in the lists of a cross draw the table of the component the mod drew it from,
     #      whose tints its light map bands pick. Each copy is the newest version at or below the run's target version
     frozen = []
-    for d, where, graphs in ([(c, "slot", slots)] if draws else []) + [(second, "cross", [("", f"{c}_cross_{slot}") for slot in SLOTS[second]]) for _, second in moved]:
+    for d, where, graphs in ([(c, "slot", slots)] if found["drawn"][c] else []) + [(second, "cross", [("", f"{c}_cross_{slot}") for slot in SLOTS[second]]) for _, second in moved]:
         for reg, perPass, versions in FROZEN.get(d, []):
             taken = max((v for v in map(FRB.Version.parse, versions) if v is not None and (TO is None or v <= TO)), default = None)
             if taken is not None:
@@ -476,7 +587,7 @@ def makeFixer(parser, toModName, modTypeId):
     #      merge falls back on the skin's own table where her copy is missing
     merged = [(where, graphs, reg, index, toModName + K.Remap + d + drawPass.capitalize() + reg.replace("-", "").capitalize(),
                FRB.DownloadTools.perIniName(toModName, file, iniFile.file), live, rows)
-              for d, where, graphs in ([(c, "slot", slots)] if draws else []) + [(second, "cross", [("", f"{c}_cross_{slot}") for slot in SLOTS[second]]) for _, second in moved]
+              for d, where, graphs in ([(c, "slot", slots)] if found["drawn"][c] else []) + [(second, "cross", [("", f"{c}_cross_{slot}") for slot in SLOTS[second]]) for _, second in moved]
               for reg, name, file, live, rows in MERGED.get(d, []) for _, drawPass, index, _ in passes if drawPass == name]
     mergedText = [FRB.SectionText(z3, "").open(f"ps == {index}").key(K.Run, K.CustomShader + name).key(reg, K.Resource + name).close().build()
                   for _, _, reg, index, name, *_ in merged]
@@ -507,6 +618,8 @@ def makeFixer(parser, toModName, modTypeId):
     extras = [(name, ib, vertices, indices, found["gates"][(c, name)]) for name, ib, vertices, indices, _ in EXTRAS.get(c, [])
               if draws and count is not None and drawnFirst and found["gates"][(c, name)] is not None]
     bak, pad = K.Resource + toModName + K.Remap + "Vb1Bak", K.Resource + FRB.DownloadTools.perIniName(toModName, "AccessoryTexcoord", iniFile.file)
+    #      Beside a supplied mesh, the game's ib is put back after them: the draw of that mesh asks whether it is still bound
+    ibBaks = [(K.Resource + toModName + K.Remap + "IbBak", "ref ib")] if c in found["gameMesh"] else []
     preSkinKeys = [kvp for name, _, vertices, _, _ in extras for kvp in [
         (K.Vb0, K.Resource + FRB.DownloadTools.perIniName(toModName, name + "Position", iniFile.file)),
         (K.Vb1, K.Resource + FRB.DownloadTools.perIniName(toModName, name + "Texcoord", iniFile.file)),
@@ -518,7 +631,7 @@ def makeFixer(parser, toModName, modTypeId):
                                      FRB.RegIfTemplateAdd.Position.AfterKey, K.Draw, value)
                 for value in (found["drawCounts"].get(c, []) if c in EXTRAS else []) if value.split(",")[0].strip().isdigit() and preSkinKeys]
     drawText = (FRB.SectionText(z3, "").keys([(f"local $remap{name.lower()}", "") for name, *_ in extras])
-                .open(tags.condition("ps", [tag.shaderHash for tag in tags.tags()])).keys([(bak, "ref vb1"), (K.Vb1, pad)]))
+                .open(("ib == " + GAME_IB + " && ({})" if c in found["gameMesh"] else "{}").format(tags.condition("ps", [tag.shaderHash for tag in tags.tags()]))).keys([(bak, "ref vb1"), *ibBaks, (K.Vb1, pad)]))
     base = count
     for name, _, vertices, indices, gates in extras:
         drawText.key(f"$remap{name.lower()}", "1")
@@ -527,7 +640,7 @@ def makeFixer(parser, toModName, modTypeId):
         drawText.open(f"$remap{name.lower()} == 1").keys([(K.Ib, K.Resource + FRB.DownloadTools.perIniName(toModName, name + "IB", iniFile.file)),
                                                          (K.DrawIndexed, f"{indices}, 0, {base}")]).close()
         base += vertices
-    drawText = drawText.key(K.Vb1, bak).close().build()
+    drawText = drawText.keys([(K.Vb1, bak), *((K.Ib, ibBak) for ibBak, _ in ibBaks)]).close().build()
     extraFiles = [("Position", K.Vb0, [("", f"{c}_blend"), ("", f"{c}_position")], ".buf", [(K.Type, "Buffer"), (K.Stride, str(POSITION_STRIDE))]),
                   ("Texcoord", K.Vb1, [("", f"{c}_blend"), ("", f"{c}_position")], ".buf", [(K.Type, "Buffer"), (K.Stride, "20")]),
                   ("Blend", "vb2", [("", f"{c}_blend"), ("", f"{c}_position")], ".buf", [(K.Type, "Buffer"), (K.Stride, str(BLEND_STRIDE))]),
@@ -550,6 +663,7 @@ def makeFixer(parser, toModName, modTypeId):
     #      their TEXCOORD0 and their normals turned round -- not those of a cross draw whose slot culls them
     insideCross = [slot for _, _, slot in crossCopies if not any(of == slot and index in projected for of, _, index, _ in crossCulls)]
     insides = {value: str(n) for n, value in enumerate(dict.fromkeys(ranges + (crossRanges if insideCross else [])))} if texcoords and projected else {}
+    projectedLists = [FRB.SectionText(z3, fadeList + n).open(projectedWhen).keys([*([(insideRes + "Texcoord", n)] if insides else []), (K.Vb1, n)]).close().build() for n in texcoords] if projected else []
     insideFlip, (worldReg, worldRows, normalRows) = FRB.DownloadTools.perIniName(toModName, "Inside", iniFile.file) + "Flip.hlsl", INSIDE_WORLD
     insideLists = [text.build() for value, n in insides.items() for text in (
         FRB.SectionText(z3, "CommandList" + toModName + K.Remap + "Inside" + n).open(projectedWhen).open(insideRes + "Texcoord !== null")
@@ -601,6 +715,14 @@ def makeFixer(parser, toModName, modTypeId):
                                                for d in ROUTES for obj in OBJS[d]},
                                             **{(0, "", f"{c}_cross_{slot}"): [(0, "", f"{c}_cross_{slot}", lambda name: name)] for _, _, slot in crossCopies}})),
 
+        # ---- 2a. the downloads behind a game mesh this component is drawn from
+        *[named("gameMesh", FRB.ResRegCollect({(0, "", f"{c}_{obj}"): reg for obj in objs}, {"extra": FRB.FileDownloadCreate((0, "", f"{c}_gameMesh{kind}"), {
+                name: FRB.FileDownloadCreate.File(keys, name[len(K.Resource):] + ext,
+                                                  FRB.DownloadTools.url(*DOWNLOADS, SOURCE + c, file, ext))})},
+                resPredicates = {(0, "", f"{c}_{obj}"): lambda reg, value, data, name = name: N.removeRefPrefix(value) == name for obj in objs}))
+          for kind, (reg, objs, file, ext, keys) in GAME_MESH_FILES.get(c, {}).items() if c in found["gameMesh"]
+          for name in [K.Resource + FRB.DownloadTools.perIniName(toModName, c + kind, iniFile.file)]],
+
         # ---- 2b. the pre-skin of the HEAD triangles: the lines of this component's own (its vb0, vb2, draw), as lists the other
         #          component's pre-skin runs; and that pre-skin, which runs them after each of its draws, and its draw's world matrix
         *([step for g, kind in zip(headSkins, ("position", "blend")) for step in [
@@ -638,7 +760,7 @@ def makeFixer(parser, toModName, modTypeId):
             ("", f"{c}_RemapProjectedTexcoord"): [FRB.RegNewVals({K.Stride: str(toStride)})],
             ("", f"{c}_RemapInsideTexcoord"): [FRB.RegNewVals({K.Stride: str(toStride)})],
             **{g: [FRB.RegAnchorAdd([K.Vb1], lambda key, value: [(K.Run, fadeList + N.removeRefPrefix(value))] if N.removeRefPrefix(value) in texcoords
-                                                                                 else [(insideRes + "Texcoord", K.Null)])]
+                                                                                 else [(insideRes + "Texcoord", K.Null)] if insides else None)]
                for g in [("", f"{c}_texcoord"), ("", f"{c}_blend"), ("", f"{c}_position"), *slots]}}]))]
           if projected else []),
         *([named("texcoord", FRB.ResRegCollect({(0, "", f"{c}_texcoord"): K.Vb1},
@@ -674,7 +796,9 @@ def makeFixer(parser, toModName, modTypeId):
             ("", f"{c}_position"): [rename["fix"], hashRemap],
             **{("", f"{c}_{slot}"): [rename["fix"], hashRemap, FRB.RegNewVals({K.MatchFirstIndex: index, "match_index_count": str(indexCount)})]
                for slot, (_, index, indexCount) in SLOTS[c].items()},
-            **{("", f"{c}_tex_{role}"): [rename["fix"], hashRemap] for _, role, _ in TEXTURES[c]}}])),
+            **{("", f"{c}_tex_{role}"): [rename["fix"], hashRemap] + ([FRB.RegRemove({K.MatchPriority: None}), FRB.RegIfTemplateAdd(
+                FRB.SectionText(z3, "").keys([(K.MatchIndexCount, shared[role]), (K.MatchPriority, "2")]).build(), FRB.RegIfTemplateAdd.Position.AfterKey, K.Hash)] if role in shared else [])
+               for _, role, _ in TEXTURES[c]}}])),
 
         # ---- 5b. each ib of this component's in two halves of the same length, the triangles on a HEAD bone and the rest (one a half
         #          leaves out is blanked in place, so the mod's draw ranges hold for both), and the first drawn after each draw
@@ -731,6 +855,10 @@ def makeFixer(parser, toModName, modTypeId):
         *[named("cross", FRB.GraphGroupEdit([{("", f"{second}_{slot}"): [FRB.RegNewVals({K.Ib: FRB.FromOldVal(
             lambda old, modType, ibs = found["crossIbs"][(first, second)]: K.Null if N.removeRefPrefix(old) in ibs else old)})] for slot in SLOTS[second]}]))
           for first, second in CROSS if second == c and found["crossLines"][(first, second)]],
+        *[step for second, role, Role, label, reg, _ in crossStreamed for name in [FRB.DownloadTools.perIniName(toModName, second + Role, iniFile.file)] for step in [
+            named("cross", FRB.GraphCreate((0, "", f"{c}_crossStreamed_{role}{label}"), plainSections = [(K.CommandList + "Game" + Role, [(reg, K.Resource + name)])])),
+            named("cross", FRB.ResRegCollect({(0, "", f"{c}_crossStreamed_{role}{label}"): reg}, {"download": FRB.FileDownloadCreate((0, "", f"{c}_crossStreamedDL{label}"), {
+                K.Resource + name: FRB.FileDownloadCreate.File(file = name + ".dds", url = FRB.DownloadTools.url(*DOWNLOADS, SOURCE + second, "A" + Role, ".dds"))})}))]],
         *[step for second, role, label, reg, _ in crossTex for step in [
             named("cross", FRB.GraphCreate((0, "", f"{c}_crossTex_{role}{label}"), graph = lambda names = found["crossRecolours"][(second, role)]:
                   FRB.IniSectionGraph({n: iniFile.getIfTemplates()[n] for n in names}, names))),
@@ -795,8 +923,13 @@ def makeFixer(parser, toModName, modTypeId):
                                             bytes = bytes(20 * count),
                                             appendFiles = [FRB.DownloadTools.perIniName(toModName, name + "Texcoord", iniFile.file) + ".buf" for name, *_ in extras])})},
                 resPredicates = {(0, *slots[0]): lambda reg, value, data: N.removeRefPrefix(value) == pad})),
-             named("extras", FRB.GraphCreate((0, "", f"{c}_extraBak"), plainSections = [(bak, [])]))]
+             named("extras", FRB.GraphCreate((0, "", f"{c}_extraBak"), plainSections = [(bak, []), *((ibBak, []) for ibBak, _ in ibBaks)]))]
           if extras else []),
+
+        # ---- 8b2. the objects the target's game draws for its own outfit only (HIDDEN)
+        *([named("hidden", FRB.GraphCreate((0, "", f"{c}_hidden"), plainSections = [
+            (K.TextureOverride + FRB.DownloadTools.perIniName(toModName, name + "Hide", iniFile.file), [(K.Hash, ib), (K.Handling, K.Skip)]) for name, ib in HIDDEN[c]]))]
+          if draws and c in HIDDEN else []),
 
         # ---- 8c. her game textures, after each drawn copy's first index (so before her hair accessories too)
         *([named("gameTextures", FRB.GraphGroupEdit([{slot: [FRB.RegIfTemplateAdd(text, FRB.RegIfTemplateAdd.Position.AfterKey, K.MatchFirstIndex) for text in gameTextureText]
@@ -810,9 +943,15 @@ def makeFixer(parser, toModName, modTypeId):
                                  N.removeRefPrefix(value) in names for slot in slots}))]
           if gameTextures else []),
 
-        # ---- 8d. the pass filters
+        # ---- 8d. the roles bound to their registers, before all of that: ZZMI notes what the game binds first
+        *([named("fallbacks", FRB.GraphGroupEdit([{slot: [FRB.RegIfTemplateAdd(registerText, FRB.RegIfTemplateAdd.Position.AfterKey, K.MatchFirstIndex)] for slot in slots}])),
+           named("fallbacks", FRB.ResRegCollect({(0, *slot): registerRegs for slot in slots}, {"download": FRB.FileDownloadCreate((0, "", f"{c}_fallbackRegDL"), downloads)},
+                                                resPredicates = {(0, *slot): lambda reg, value, data: N.removeRefPrefix(value) in downloads for slot in slots}))]
+          if registers else []),
+
+        # ---- 8e. the pass filters
         *([named("passFilters", FRB.GraphCreate((0, "", f"{c}_passFilters"), z3 = z3, sectionsOf = lambda group: passFilters if group == 0 else []))]
-          if owner == c and (frozen or extras) else []),
+          if owner == c and (frozen or extras or registers) else []),
     ])
 
 

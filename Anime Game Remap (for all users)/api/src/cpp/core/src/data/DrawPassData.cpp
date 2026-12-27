@@ -1438,6 +1438,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         // MiyabiBlossom (3.2)
         {{"3.2", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "BodyA", "main"}, "c280f6945b23a42a"},
         {{"3.2", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "BodyA", "main.ps"}, "a24c103adbe204f1"},
+        {{"3.2", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "BodyA", "main.cull"}, "none"},   // Miyabi's Legs draw culls back faces
         {{"3.2", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "BodyA", "outline"}, "3dc9820c6068ed8b"},
         {{"3.2", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "BodyA", "outline.ps"}, "a9f95d035488717a"},
         {{"3.2", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "DressA", "main"}, "c280f6945b23a42a"},
@@ -1483,6 +1484,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"3.4", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "BodyA", "main"}, "c280f6945b23a42a"},
         {{"3.4", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "BodyA", "main.ps"}, "317d6c9ed9b65136"},
         {{"3.4", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "BodyA", "fade.ps"}, "445765fd7e41d5dd"},
+        {{"3.4", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "BodyA", "main.cull"}, "none"},
+        {{"3.4", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "BodyA", "fade.cull"}, "none"},
         {{"3.4", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "BodyA", "outline"}, "a54cbd7e444e70b9"},
         {{"3.4", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "BodyA", "outline.ps"}, "762ac6a7242cf46e"},
         {{"3.4", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom), "DressA", "main"}, "c280f6945b23a42a"},

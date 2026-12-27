@@ -7147,6 +7147,54 @@ Kept from when this section said the work was open, because it is still the chec
   `GIMIComponentFixer.cpp`, and most of it wants lifting into a shared base with the classic
   template once a second config exists.
 
+## MIYABI -> MIYABIBLOSSOM: THE FIRST ZZZ PAIR, AND WHAT ITS IN-GAME EPOCHS TAUGHT (2026-12)
+
+The fix is `ZZMIList` over her `Table` (`MiyabiList.cpp`), with `Tools/Misc/Prototypes/miyabiList.py` as its Python twin.
+The two are kept identical: change both, then `listAB.py --processes` over every mod.
+
+**Where a ZZZ draw gets its data**
+* **Three pixel shaders draw a character in the outfit menu: main, outline and FADE.** The fade runs for about 0.35 s after
+  a card is opened. It reads other inputs than the main pass, so a remap can be right everywhere and wrong there. Shoot it.
+* **The draw can happen inside the mod's Blend section** (`checktextureoverride = ib` after a pre-skin). A buffer swap must
+  follow EVERY line that binds the buffer, not sit at the bottom of the section you expect (Miyabi3's tinted skirt).
+* **`TEXCOORD2` tints the fade pass and `TEXCOORD3` textures back faces.** Miyabi's Body carries both (24 bytes). The skin's
+  Dress reads 20 bytes and takes both from offset 16, so one buffer holds only one of them. The fix binds a buffer keeping
+  `TEXCOORD2` in the fade (`Projected`) and one keeping `TEXCOORD3` elsewhere.
+* **Two sets that share one slot can still both be right, with no shader.** After each fade draw the fix draws the back faces
+  again as FRONT ones (`front = clockwise`, `cull = back`, merged into the game's rasterizer state), from a buffer whose
+  `TEXCOORD0` holds `TEXCOORD3` (`Inside`). The front face's texture path then reads the right picture and `TEXCOORD2` stays.
+  A plain `cull = front` redraw fixes the picture and breaks the tint. This was first accepted as a limitation without
+  being tried: read the game's vertex shader for the inputs it really uses before accepting one. The game also turns a back
+  face's normal round, so that draw reads a copy of `vs-cb1` with its three normal rows negated, or the lining is lit wrongly.
+* **Which faces a slot culls is part of the slot.** Miyabi's Legs draw culls back faces, and the skin's Body draw shows both
+  sides, so the remapped legs showed insides the original never does. The tables hold it (`<pass>.cull` in `DrawPasses`), and
+  the fix draws those ranges from a section culling as hers does, moved draws included. Compare the `RSSetState` pointers of
+  the two characters' draws in one log before blaming the geometry.
+* **Turn your own newest edit off FIRST when a new fault shows up.** Three theories about Miyabi8's patches (normals, equal
+  depths, drifting layers) cost an evening, and the patches were there without the redraw they were blamed on.
+* **3DMigoto runs every override of one hash, lowest `match_priority` first, and the last `this =` wins.** A downloaded
+  texture the fix binds by hash takes `match_priority = -100`, or it covers a recolour in an `.ini` the fix does not link
+  (Miyabi7's 150 triangles).
+* Each draw has its own world matrix, and a moved triangle needs the skinned buffer, `vs-cb1` and `ib` of the draw it left.
+* An ornament can be skipped by ANY of its hashes; read them all before drawing one the mod hides.
+
+**Fitting the bones**
+* Judge a bone by skinned vertices at several REAL idle moments, not by centroids or one pose. A vertex several bones share
+  must be solved with all of them. Check which SIDE of the body the target bone sits on.
+* An error that stays constant through the idle is the edit's; one that comes and goes is the bone's.
+* Two chained bones of a small prop go to one target bone. Fit over several mods: one mod's mesh hides another's tear.
+* A patch whose edge follows triangle edges is vertex data. A patch that ignores them is a texture.
+
+**Proving it**
+* **A log-only frame analysis per toggle state, on both cards, names every texture, buffer and draw** (about 2 MB each).
+  Compare by file CONTENT, pair states by toggle VALUES rather than by index, and compare the vertex buffers per pass too.
+* **Run every checker on a known-bad recording first, and treat "0 checked" as a failure.** Twelve recordings said "0
+  differences" while the main draw was hidden (Game View's hunting trap): the triangles left matched perfectly.
+* Such a comparison does not replace looking. It says the inputs match; only the picture says the result does.
+* Hand-edit one fixed `.ini` and look, then build. Switch parts off one at a time on BOTH cards before blaming one.
+* A model with revealing toggle states is measured by script; an agent may be stopped for opening those pictures.
+* Test fixing twice in two PROCESSES. In one process a counter changes the generated file names and reads as a difference.
+
 ## WUWA IS COMPILED: the fourth fixer template, and four things the port found in shared code (2026-09-19)
 
 `makeWWMIFixer(config)` (`data/IniFixData/WWMIFixer.{h,cpp}`) and `makeWWMIParser(config)`

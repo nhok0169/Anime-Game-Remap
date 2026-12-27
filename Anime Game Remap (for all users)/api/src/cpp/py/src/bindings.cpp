@@ -225,6 +225,8 @@ void initCppRemapFileAddResource(pybind11::module_ &m);
 void initCppRemapTexEditResource(pybind11::module_ &m);
 void initCppTexGuideGroupResource(pybind11::module_ &m);
 void initCppIbSplitGroupResource(pybind11::module_ &m);
+void initCppVGTransform(pybind11::module_ &m);
+void initCppVGTransformGroupResource(pybind11::module_ &m);
 void initCppTextureRoles(pybind11::module_ &m);
 void initCppIniParseData(pybind11::module_ &m);
 void initCppBaseIniParser(pybind11::module_ &m);
@@ -328,6 +330,7 @@ PYBIND11_MODULE(core, m) {
     initCppGIMIFixTools(m);
     initCppWWMINames(m);
     initCppWWMILists(m); // must come after initCppGIMICharBuilders (hands the factories across)
+    initCppVGTransform(m);  // must come before initCppZZMILists (a field of ZZMIList.Table holds them)
     initCppZZMILists(m); // likewise
     initCppStrategyOverrides(m); // takes Python factories; no ordering constraint of its own
     initCppGIBuilder(m); // must come after initCppModType (its methods return ModType) and initCppModTypeId (uses the ModTypeId enum)
@@ -497,6 +500,7 @@ PYBIND11_MODULE(core, m) {
     initCppRemapTexEditResource(m); // must come after initCppRemapIniResource (registers its base); CppTexEditor likewise
     initCppTexGuideGroupResource(m); // must come after initCppIniGroupedResource (registers its base) and the texture filters
     initCppIbSplitGroupResource(m);  // must come after initCppIniGroupedResource (registers its base)
+    initCppVGTransformGroupResource(m);  // must come after initCppIniGroupedResource (registers its base) and initCppVGTransform
 
     // ----- iniParsers (full replacement of the pure-Python BaseIniParser/MigotoParser pair --
     // see Architecture/CLAUDE.md's "Two different outcomes for porting a class") -----

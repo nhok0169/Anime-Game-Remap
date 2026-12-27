@@ -220,6 +220,7 @@ add_library(AGRemapCore STATIC
     src/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.cpp
     src/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.cpp
     src/model/strategies/iniFixers/graphGroupEdits/IbSplitGroupResBuilder.cpp
+    src/model/strategies/iniFixers/graphGroupEdits/VGTransformGroupResBuilder.cpp
     src/data/IniFixData/Shenhe/ShenheFixer.cpp
     src/data/IniFixData/ShenheFrostFlower/ShenheFrostFlowerFixer.cpp
     src/data/IniParseData/Shenhe/ShenheParser.cpp
@@ -228,6 +229,7 @@ add_library(AGRemapCore STATIC
     src/model/iniresources/VGSplitGroupResource.cpp
     src/model/iniresources/VGMergeGroupResource.cpp
     src/model/iniresources/IbSplitGroupResource.cpp
+    src/model/iniresources/VGTransformGroupResource.cpp
     src/data/IniFixData/Xiangling/XianglingFixer.cpp
     src/data/IniParseData/Xiangling/XianglingParser.cpp
     src/data/IniFixData/XianglingCheer/XianglingCheerFixer.cpp

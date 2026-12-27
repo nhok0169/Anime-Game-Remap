@@ -1472,6 +1472,17 @@ IbSplitGroupResBuilder
 
 :raw-html:`<br />`
 
+VGTransformGroupResBuilder
+--------------------------
+
+.. cppattributetable:: AGRemapCore::VGTransformGroupResBuilder
+
+.. doxygenclass:: AGRemapCore::VGTransformGroupResBuilder
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 TexReplace
 ----------
 
@@ -2657,6 +2668,33 @@ IbSplitGroupResource
 .. cppattributetable:: AGRemapCore::IbSplitGroupResource
 
 .. doxygenclass:: AGRemapCore::IbSplitGroupResource
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+VGTransform
+-----------
+
+.. doxygenstruct:: AGRemapCore::VGTransform
+    :members:
+
+:raw-html:`<br />`
+
+VGTransformConfig
+-----------------
+
+.. doxygenstruct:: AGRemapCore::VGTransformConfig
+    :members:
+
+:raw-html:`<br />`
+
+VGTransformGroupResource
+------------------------
+
+.. cppattributetable:: AGRemapCore::VGTransformGroupResource
+
+.. doxygenclass:: AGRemapCore::VGTransformGroupResource
     :members:
     :protected-members:
 

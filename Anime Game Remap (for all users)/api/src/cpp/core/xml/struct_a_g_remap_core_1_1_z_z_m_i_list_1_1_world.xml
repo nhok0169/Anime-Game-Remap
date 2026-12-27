@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_world" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::ZZMIList::World</compoundname>
+    <includes refid="_z_z_m_i_list_8h" local="no">ZZMIList.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_world_1a4e637f2c271820dd6cbe3974ce51cb52" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIList::World::reg</definition>
+        <argsstring></argsstring>
+        <name>reg</name>
+        <qualifiedname>AGRemapCore::ZZMIList::World::reg</qualifiedname>
+        <briefdescription>
+<para>the register, eg. <computeroutput>vs-cb1</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="207" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="207" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_world_1a8721a16d72c27d398e3d4587c34a0284" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int AGRemapCore::ZZMIList::World::rows</definition>
+        <argsstring></argsstring>
+        <name>rows</name>
+        <qualifiedname>AGRemapCore::ZZMIList::World::rows</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>how many rows (four floats each) the table has </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="208" column="21" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="208" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_world_1ad7c5e7af2d601a37294a2057da1d545f" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; int &gt;</type>
+        <definition>std::vector&lt;int&gt; AGRemapCore::ZZMIList::World::normalRows</definition>
+        <argsstring></argsstring>
+        <name>normalRows</name>
+        <qualifiedname>AGRemapCore::ZZMIList::World::normalRows</qualifiedname>
+        <briefdescription>
+<para>the rows that turn the normals </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="209" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="209" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The table a draw&apos;s vertex shader reads its world matrices from, and the rows of it that turn the normals. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="206" column="13" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="206" bodyend="210"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_world_1ad7c5e7af2d601a37294a2057da1d545f" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::World</scope><name>normalRows</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_world_1a4e637f2c271820dd6cbe3974ce51cb52" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::World</scope><name>reg</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_world_1a8721a16d72c27d398e3d4587c34a0284" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::World</scope><name>rows</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

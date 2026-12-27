@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_head" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::ZZMIList::Head</compoundname>
+    <includes refid="_z_z_m_i_list_8h" local="no">ZZMIList.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_head_1ab06cdb21a57f8a1bda2b5bfc5655910d" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIList::Head::component</definition>
+        <argsstring></argsstring>
+        <name>component</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Head::component</qualifiedname>
+        <briefdescription>
+<para>the source component whose target draw has the bones </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="218" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="218" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_head_1a99872f43b2010d8ff18a946afe2eed1b" prot="public" static="no" mutable="no">
+        <type>std::set&lt; long long &gt;</type>
+        <definition>std::set&lt;long long&gt; AGRemapCore::ZZMIList::Head::groups</definition>
+        <argsstring></argsstring>
+        <name>groups</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Head::groups</qualifiedname>
+        <briefdescription>
+<para>the vertex groups </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="219" column="26" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="219" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+The vertex groups of a component that its own target&apos;s skeleton lacks, and the component whose target&apos;s has them: the
+triangles on them are skinned with that one&apos;s target, and drawn right after each draw of the rest
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="217" column="13" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="217" bodyend="220"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_head_1ab06cdb21a57f8a1bda2b5bfc5655910d" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Head</scope><name>component</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_head_1a99872f43b2010d8ff18a946afe2eed1b" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Head</scope><name>groups</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

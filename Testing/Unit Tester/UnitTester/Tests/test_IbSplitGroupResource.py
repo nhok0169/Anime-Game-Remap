@@ -112,6 +112,41 @@ class IbSplitGroupResourceTest(BaseUnitTest):
         group = self._group(os.path.join(self._folder, "Taken.ib"), True, ranges = ((0, 255),))
         self.assertEqual(FRB.IbSplitGroupResource.split(list(group.resources.values()), group.config), (2, 0))
 
+    def _byGroups(self, fixed, taken, blend = None, **config):
+        ib = FRB.IniFixResource("buf", self._folder, self._ib, fixed)
+        ib.keys = [("format", "DXGI_FORMAT_R16_UINT")]
+        group = FRB.IbSplitGroupResource("split", FRB.IbSplitConfig(taken = taken, **config))
+        group.addResource("ib", ib)
+        group.addResource("blend", FRB.IniResource("blend", self._folder, blend or self._blend([(4, 1.0)] * 4 + [(16, 0.25)] + [(4, 1.0)])))
+        return group
+
+    def _blend(self, vertices):
+        path = os.path.join(self._folder, "Blend.buf")
+        with open(path, "wb") as file:
+            for group, weight in vertices:
+                file.write(struct.pack("<4f4I", weight, 1 - weight, 0, 0, group, 4, 16, 16))
+        return path
+
+    def test_groups_takeATriangleWithAnyCornerWeightedToOne(self):
+        taken, rest = os.path.join(self._folder, "Taken.ib"), os.path.join(self._folder, "Rest.ib")
+        self._byGroups(taken, True, groups = {16}).fix()
+        self._byGroups(rest, False, groups = {16}).fix()
+        self.assertEqual((self._indices(taken), self._indices(rest)), ([0, 0, 0, 3, 4, 5], [0, 1, 2, 3, 3, 3]))   # a slot of weight 0 on 16 takes nothing
+
+    def test_groups_aWeightAtMinWeightTakesNothing(self):
+        group = self._byGroups(os.path.join(self._folder, "Taken.ib"), True, groups = {16}, minWeight = 0.25)
+        self.assertEqual(FRB.IbSplitGroupResource.split(list(group.resources.values()), group.config), (0, 2))
+
+    def test_groups_noBlend_orATrianglePastItsVertices_goesToTheRest(self):
+        missing = self._byGroups(os.path.join(self._folder, "Taken.ib"), True, os.path.join(self._folder, "Missing.buf"), groups = {16})
+        self.assertEqual(FRB.IbSplitGroupResource.split(list(missing.resources.values()), missing.config), (0, 2))
+        short = self._byGroups(os.path.join(self._folder, "Taken.ib"), True, self._blend([(16, 1.0)] * 4), groups = {16})
+        self.assertEqual(FRB.IbSplitGroupResource.split(list(short.resources.values()), short.config), (1, 1))
+
+    def test_config_groupDefaults(self):
+        config = FRB.IbSplitConfig()
+        self.assertEqual((config.groups, config.blendType, config.minWeight, config.ranges, config.texcoordLayout), (set(), "blend", 0.001, [], []))
+
     def test_config_defaults(self):
         config = FRB.IbSplitConfig([(1, 2)], GIMI_UV)
         self.assertEqual((config.taken, config.channel, config.texcoordType, config.textureType, config.uvElement),

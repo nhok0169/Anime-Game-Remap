@@ -503,6 +503,8 @@ from .core import TexGuideGroupResource
 __all__ += ["TexGuideGroupResource"]
 from .core import IbSplitConfig, IbSplitGroupResource
 __all__ += ["IbSplitConfig", "IbSplitGroupResource"]
+from .core import VGTransform, VGTransformConfig, VGTransformGroupResource
+__all__ += ["VGTransform", "VGTransformConfig", "VGTransformGroupResource"]
 
 # ----- Added 2026-09-16: ini graph edits promoted out of the multi-component fixers -- a register
 # restriction, a per-branch addition and a whole-group removal. Linux-built only so far, so guarded

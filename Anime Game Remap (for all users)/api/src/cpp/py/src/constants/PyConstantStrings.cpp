@@ -302,6 +302,9 @@ A resource `section`_'s kind, eg. ``type = Buffer``
         .def_readonly_static("Stride", &AGRC::IniKeywords::Stride, py::doc(R"doc(
 A resource `section`_'s bytes per element, eg. ``stride = 40``
         )doc"))
+        .def_readonly_static("ByteWidth", &AGRC::IniKeywords::ByteWidth, py::doc(R"doc(
+A resource `section`_'s size in bytes, in place of its file's or of what is copied into it, eg. ``byte_width = 2128``
+        )doc"))
         .def_readonly_static("Format", &AGRC::IniKeywords::Format, py::doc(R"doc(
 A resource `section`_'s element format, eg. ``format = R32_UINT``
         )doc"))
@@ -586,6 +589,12 @@ A `section`_'s pixel shader file (in a ``[CustomShader...]``), or the pixel shad
         .def_readonly_static("Vs", &AGRC::IniKeywords::Vs, py::doc(R"doc(
 A `section`_'s vertex shader file (in a ``[CustomShader...]``), or the vertex shader a ``filter_index`` condition reads
         )doc"))
+        .def_readonly_static("Cs", &AGRC::IniKeywords::Cs, py::doc(R"doc(
+A `section`_'s compute shader file (in a ``[CustomShader...]``)
+        )doc"))
+        .def_readonly_static("Dispatch", &AGRC::IniKeywords::Dispatch, py::doc(R"doc(
+Runs a ``[CustomShader...]``'s compute shader over a number of thread groups, eg. ``Dispatch = 1, 1, 1``
+        )doc"))
         .def_readonly_static("BlendState", &AGRC::IniKeywords::BlendState, py::doc(R"doc(
 A ``[CustomShader...]``'s blend state
         )doc"))
@@ -606,6 +615,9 @@ The render target a GI character's draw writes its colour to (``o1``, the G-buff
         )doc"))
         .def_readonly_static("Cull", &AGRC::IniKeywords::Cull, py::doc(R"doc(
 A ``[CustomShader...]``'s cull mode
+        )doc"))
+        .def_readonly_static("Front", &AGRC::IniKeywords::Front, py::doc(R"doc(
+Which winding a ``[CustomShader...]`` counts as a front face
         )doc"))
         .def_readonly_static("RasterizerStateMerge", &AGRC::IniKeywords::RasterizerStateMerge, py::doc(R"doc(
 Whether a ``[CustomShader...]`` merges its rasterizer keys into the game's state

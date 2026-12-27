@@ -12,6 +12,8 @@ objects by `match_first_index` -- so a folder has the GI multi-component shape (
 | `<Name><Comp>Blend.buf` | four `R32_FLOAT` weights then four `R32_UINT` bone indices, stride 32 (`vb2`) |
 | `<Name><Comp><Obj>.ib` | each object's index range, `R32_UINT` (the game's own is `R16_UINT`); objects are lettered `A`, `B`, `C` in first-index order |
 | `<Name><Comp><Obj><Role>.dds` | the textures that object's draw binds, by the role ZZMI names them: `Diffuse` (`ps-t3`), `NormalMap` (`ps-t4`), `LightMap` (`ps-t5`), `MaterialMap` (`ps-t6`) on the main character shader; the face and hair-shadow shaders bind fewer, at other slots |
+| `<Name><Comp>MainCb3.buf`, `<Name><Comp>OutlineCb3.buf` | the material constants (`ps-cb3`) of that component's main and outline draws |
+| `<Name>Matcap.dds` | the reflection map the main shader reads at `ps-t7` |
 | `<Name>Hash.json` | per component: `ib`, `draw_vb`, `position_vb`, `blend_vb`, `texcoord_vb`, the strides and vertex count, every object's first index and count, and each object's texture hashes by role -- what the `HashData` / `IndexData` / `VertexCountData` rows are read from |
 
 No asset repo was used: both folders were built from frame dumps of the character menu's outfit
@@ -26,9 +28,12 @@ are the pre-skin pass's own bytes, never re-encoded.
 | `Miyabi` | `Body` (ib `981c1a1e`), `Hair` (`4faabaac`, objects A + B), `Legs` (`d8003df3`), `Face` (`dbd59d30`, A/B/C), `HairShadow` (`acff032e`) | `FrameAnalysis-Miyabi-2026-10-15-093322` |
 | `MiyabiBlossom` ("Dignified Blossom") | `Body` (`a913e9a9`), `Dress` (`fbb18630`), `Hair` (`ecaf558f`, A + B), `Face` (`dbd59d30`, A/B/C), `HairShadow` (`244eb75a`) | `FrameAnalysis-MiyabiBlossom-2026-10-15-093639` |
 
-The normal map (`ebac056e`, the same texture on every main-shader object of both outfits) came out of
-the default dump as a `.jpg`, so it is taken from a second, textures-only dump
-(`FrameAnalysis-MiyabiBlossomDds-2026-10-15-094351`, `dump_tex dds`).
+**The normal map `ebac056e` is one hash with several pictures.** The game streams it, and 3DMigoto hashes
+such a texture by its size and format alone, so every 1024 x 1024 normal map of the two outfits has that hash:
+one picture for the skin's `Body`, one for her `Dress`, one for Miyabi's `Body`, one shared by both outfits'
+`Hair` and Miyabi's `Legs`, and the sword's. A tool that keeps one file per hash keeps the wrong one: until
+2026-12-27 all eight `*NormalMap.dds` files here were the sword's. They are now each draw's own, from
+the textures-only dumps of 2026-12-27 (`dump_tex dds`, one per outfit).
 
 Things the data says that are not guessable:
 

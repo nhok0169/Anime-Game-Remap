@@ -55,6 +55,7 @@ from .test_ParseSteps import ParseStepsTest
 from .test_IniBuilders import IniParseBuilderTest, IniFixBuilderTest, IniRemoveBuilderTest
 from .test_StrategyOverrides import StrategyOverridesTest
 from .test_GIMIClassicFixer import GIMIClassicFixerTest
+from .test_ZZMIList import ZZMIListTest
 from .test_GIMIClassicParser import GIMIClassicParserTest, GIMIClassicParserComponentsTest
 from .test_TexFxLayout import TexFxLayoutTest
 from .test_GIMIComponentBuilders import GIMIComponentBuildersTest
@@ -69,6 +70,7 @@ from .test_BaseResEdit import BaseResEditTest
 from .test_ResEdits import ResEditsTest
 from .test_HeldResEdits import HeldResEditsTest, HeldTexEditorsTest
 from .test_IbSplitGroupResource import IbSplitGroupResourceTest, ShaderOperandsTest, SkinListTableFieldsTest
+from .test_VGTransformGroupResource import VGTransformGroupResourceTest
 from .test_SplitReaders import SplitReadersTest
 from .test_IniNamingTools import IniNamingToolsTest
 from .test_PythonParity import PythonParityTest
@@ -234,4 +236,6 @@ __all__ += ["ObjectLifetimeTest", "IniFileLifetimeTest", "GraphKeeperTest"]
 __all__ += ["GameDataTablesTest"]
 __all__ += ["WWMIFactsTest"]
 __all__ += ["IbSplitGroupResourceTest", "ShaderOperandsTest", "SkinListTableFieldsTest"]
+__all__ += ["VGTransformGroupResourceTest"]
 __all__ += ["SplitReadersTest"]
+__all__ += ["ZZMIListTest"]

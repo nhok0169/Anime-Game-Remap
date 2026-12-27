@@ -2040,7 +2040,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         // YelanTranquil -- each component's rows are filed under the COMPONENT's name. Read off frame dumps of
         // the Agents menu's outfit preview (Data/Mod Downloads/ZZZ/<Name>/3_2/<Name>Hash.json); ZZZ has no asset
         // repo here. The two outfits draw the SAME face (every Face row is filed under both), Blossom's hair
-        // uses Miyabi's hair textures, and one normal map (ebac056e) serves every main-shader object: a hash
+        // uses Miyabi's hair textures, and one normal map HASH (ebac056e) covers every main-shader object -- a
+        // streamed texture, hashed by size and format alone, so the hash is shared and the pictures are not: a hash
         // both characters claim identifies neither (GlobalIniClassifiers' unambiguous()). Objects A / B / C
         // are the ib's ranges in first-index order, as ZZMI's match_first_index sections name them.
         {{"3.2", "MiyabiBody", "draw_vb"}, "6201dd9e"},

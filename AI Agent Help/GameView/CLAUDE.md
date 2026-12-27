@@ -423,6 +423,16 @@ target's own registers itself, so a remapped mod does not depend on RabbitFX at 
 right, and also means a RabbitFX outage shows up on the mod's OWN character while the remap looks
 fine. Compare the two before blaming either.
 
+## A SHADER LEFT SELECTED IN HUNTING HIDES ITS DRAWS IN EVERY LATER DUMP (2026-12-26)
+
+Stepping to a shader to mark it (`numpad 4/5/6`, or `1/2/3` for pixel shaders) leaves it SELECTED, and `marking_mode = skip`
+hides what is selected whenever hunting is on. Turning hunting off or reloading keeps the selection. A frame dump needs
+hunting on, so the next dumps lacked the character's main draws while every comparison said "no difference".
+
+* After marking, press `key vk_add --vk` (`done_hunting`) while hunting is still on.
+* Grep each dump's `log.txt` for `SKIPPED DUE TO HUNTING` before using it: any hit makes the dump void.
+* Move what marking wrote out of `ShaderFixes` at once, before a reload loads it as a replacement.
+
 ## Observing a remap in game: see it yourself, before the maintainer does (the maintainer's rule, 2026-09-27)
 
 **Be diligent and look at the details.** Most of what the maintainer reported on Neuvillette -> NeuvilletteMelusent

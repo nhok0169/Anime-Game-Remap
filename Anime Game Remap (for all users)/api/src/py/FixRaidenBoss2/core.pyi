@@ -7166,8 +7166,8 @@ class DrawPasses(ModMappedAssets):
     The slot is the ``component`` (``component0``, ``component1``, ...) and the ``type`` names a pass and
     what is read of it: ``<pass>`` -- the vertex shaders the pass draws with, comma-separated; ``<pass>.ps`` -- its
     pixel shader; ``<pass>.tags`` -- the ``filter_index`` a fix tags each of those vertex shaders with, in the same
-    order; ``<pass>.draw = none`` -- a remap draws nothing on the pass; ``<pass>.gameShader = <row>`` -- a remap draws that pass of hers through a CustomShader with that ``GameShaders`` row, its constant buffers bound; ``<pass>.cull`` -- the faces that draw culls (``none``, ``back``, ``front``), where the target slot's differ from hers; ``<pass>.psTag`` -- the ``filter_index`` a fix tags the pass's pixel shader with, where two passes of one vertex shader need telling apart. The passes are ``main`` (``main2``, ... for a slot drawn more than once) and ``other`` (an outline, a
-    second pass) :raw-html:`<br />` :raw-html:`<br />`
+    order; ``<pass>.draw = none`` -- a remap draws nothing on the pass; ``<pass>.gameShader = <row>`` -- a remap draws that pass of hers through a CustomShader with that ``GameShaders`` row, its constant buffers bound; ``<pass>.cull`` -- the faces that draw culls (``none``, ``back``, ``front``), where the target slot's differ from hers; ``<pass>.psTag`` -- the ``filter_index`` a fix tags the pass's pixel shader with, where two passes of one vertex shader need telling apart. The passes are ``main`` (``main2``, ... for a slot drawn more than once), ``other`` (an outline, a
+    second pass) and ``fade`` (the main pass while an outfit fades in, ZZZ) :raw-html:`<br />` :raw-html:`<br />`
     
     A fix gates what it binds on its target slot's passes. A game update that changes a pass's shader is a new
     row at the new version; a fix asked for an older version still reads that version's rows
@@ -16180,11 +16180,15 @@ class IbSplitConfig:
     Parameters
     ----------
     ranges: List[Tuple[:class:`int`, :class:`int`]]
-        The channel's values, each an inclusive range, that TAKE a triangle
+        The channel's values, each an inclusive range, that TAKE a triangle :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``[]``
     
     texcoordLayout: List[Tuple[:class:`str`, :class:`str`]]
         The texcoord buffer's elements in order, each ``(semantic name, DXGI format name)``
-        (:meth:`VbFile.parseFormatName`), eg. GIMI's ``[("COLOR", "R8G8B8A8_UNORM"), ("TEXCOORD", "R32G32_FLOAT")]``
+        (:meth:`VbFile.parseFormatName`), eg. GIMI's ``[("COLOR", "R8G8B8A8_UNORM"), ("TEXCOORD", "R32G32_FLOAT")]`` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``[]``
     
     taken: :class:`bool`
         Whether the group writes the triangles the test TAKES (``True``) or the ones it leaves :raw-html:`<br />` :raw-html:`<br />`
@@ -16210,9 +16214,32 @@ class IbSplitConfig:
         The element of :attr:`texcoordLayout` holding the UVs, U first :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``"TEXCOORD"``
+    
+    groups: Set[:class:`int`]
+        The vertex groups that TAKE a triangle, when given (no texture is read then) :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``set()``
+    
+    blendType: :class:`str`
+        The :attr:`IniResource.type` of the member :attr:`groups` are looked up in: the mesh's `blend`_ :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``"blend"``
+    
+    minWeight: :class:`float`
+        The weight a corner's :attr:`groups` have to exceed together :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``0.001``
         
     """
-    def __init__(self, ranges: collections.abc.Sequence[tuple[typing.SupportsInt | typing.SupportsIndex, typing.SupportsInt | typing.SupportsIndex]], texcoordLayout: collections.abc.Sequence[tuple[str, str]], taken: bool = True, channel: typing.SupportsInt | typing.SupportsIndex = 3, texcoordType: str = 'texcoord', textureType: str = 'texture', uvElement: str = 'TEXCOORD') -> None:
+    def __init__(self, ranges: collections.abc.Sequence[tuple[typing.SupportsInt | typing.SupportsIndex, typing.SupportsInt | typing.SupportsIndex]] = [], texcoordLayout: collections.abc.Sequence[tuple[str, str]] = [], taken: bool = True, channel: typing.SupportsInt | typing.SupportsIndex = 3, texcoordType: str = 'texcoord', textureType: str = 'texture', uvElement: str = 'TEXCOORD', groups: collections.abc.Set[typing.SupportsInt | typing.SupportsIndex] = set(), blendType: str = 'blend', minWeight: typing.SupportsFloat | typing.SupportsIndex = 0.001) -> None:
+        ...
+    @property
+    def blendType(self) -> str:
+        """
+        :class:`str`: The :attr:`IniResource.type` of the member :attr:`groups` are looked up in: the mesh's `blend`_
+        """
+    @blendType.setter
+    def blendType(self, arg0: str) -> None:
         ...
     @property
     def channel(self) -> int:
@@ -16221,6 +16248,22 @@ class IbSplitConfig:
         """
     @channel.setter
     def channel(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+        ...
+    @property
+    def groups(self) -> set[int]:
+        """
+        Set[:class:`int`]: The vertex groups that TAKE a triangle, when given: one with any corner weighted to any of them, by more than :attr:`minWeight`, in the member of :attr:`blendType`. No texture is read then
+        """
+    @groups.setter
+    def groups(self, arg0: collections.abc.Set[typing.SupportsInt | typing.SupportsIndex]) -> None:
+        ...
+    @property
+    def minWeight(self) -> float:
+        """
+        :class:`float`: The weight a corner's :attr:`groups` have to exceed together
+        """
+    @minWeight.setter
+    def minWeight(self, arg0: typing.SupportsFloat | typing.SupportsIndex) -> None:
         ...
     @property
     def ranges(self) -> list[tuple[int, int]]:
@@ -16275,7 +16318,12 @@ class IbSplitGroupResource(IniGroupedResource, RemapIniResourceMixin):
     
     This class inherits from :class:`IniGroupedResource` and :class:`RemapIniResourceMixin`
     
-    A group that SPLITS an index buffer by a texture: a triangle is TAKEN when its centroid's UV lands on a texel whose
+    A group that SPLITS an index buffer, by a texture or by vertex groups. By vertex groups (:attr:`IbSplitConfig.groups`), a
+    triangle is TAKEN when any of its corners is weighted to one of them -- so a corner both halves share carries none of their
+    weight, and stays where it is in both. A part of a mesh on a bone its target's skeleton lacks is the case: Miyabi's hats and
+    masks ride her head, a bone only another draw of MiyabiBlossom has :raw-html:`<br />` :raw-html:`<br />`
+    
+    By a texture, a triangle is TAKEN when its centroid's UV lands on a texel whose
     :attr:`IbSplitConfig.channel` is in one of :attr:`IbSplitConfig.ranges`, and the group writes its index buffer member
     with only the taken triangles (:attr:`IbSplitConfig.taken`), or only the others, drawn -- the member the fix writes (one with an
     :attr:`IniFixResource.fixedPath`), read from its :attr:`IniResource.srcPath` and written at 32 bits an index whatever the
@@ -16290,8 +16338,8 @@ class IbSplitGroupResource(IniGroupedResource, RemapIniResourceMixin):
     
     The UVs are the first of :attr:`IbSplitConfig.uvElement` in the member of :attr:`IbSplitConfig.texcoordType`, and the texels
     those of the member of :attr:`IbSplitConfig.textureType` -- both inputs (:attr:`ResGroupCollect.inputResTypes`), collected in
-    the same state of the mod as the index buffer. A group whose texture or texcoord cannot be read, or whose triangle reaches past
-    the texcoord's vertices, leaves that triangle (or every triangle) to the rest
+    the same state of the mod as the index buffer. A group whose texture or texcoord (or `blend`_) cannot be read, or whose triangle reaches
+    past its vertices, leaves that triangle (or every triangle) to the rest
     
     Parameters
     ----------
@@ -20005,16 +20053,19 @@ class IniKeywords:
     BlendKeepTarget: typing.ClassVar[str] = 'ADD ZERO ONE'
     BlendState: typing.ClassVar[str] = 'blend'
     Buffer: typing.ClassVar[str] = 'Buffer'
+    ByteWidth: typing.ClassVar[str] = 'byte_width'
     CheckTextureOverride: typing.ClassVar[str] = 'CheckTextureOverride'
     CommandList: typing.ClassVar[str] = 'CommandList'
     Constants: typing.ClassVar[str] = 'Constants'
     Copy: typing.ClassVar[str] = 'copy'
     CopyDesc: typing.ClassVar[str] = 'copy_desc'
+    Cs: typing.ClassVar[str] = 'cs'
     Cull: typing.ClassVar[str] = 'cull'
     CustomShader: typing.ClassVar[str] = 'CustomShader'
     DepthFunc: typing.ClassVar[str] = 'depth_func'
     DepthStencilStateMerge: typing.ClassVar[str] = 'depth_stencil_state_merge'
     DepthWriteMask: typing.ClassVar[str] = 'depth_write_mask'
+    Dispatch: typing.ClassVar[str] = 'Dispatch'
     Draw: typing.ClassVar[str] = 'draw'
     DrawCommands: typing.ClassVar[list] = ['draw', 'drawauto', 'drawindexed', 'drawinstanced', 'drawindexedinstanced', 'drawinstancedindirect', 'drawindexedinstancedindirect']
     DrawIndexed: typing.ClassVar[str] = 'drawindexed'
@@ -20028,6 +20079,7 @@ class IniKeywords:
     FormatR32G32B32Float: typing.ClassVar[str] = 'DXGI_FORMAT_R32G32B32_FLOAT'
     FormatR32UInt: typing.ClassVar[str] = 'DXGI_FORMAT_R32_UINT'
     FormatR8UInt: typing.ClassVar[str] = 'DXGI_FORMAT_R8_UINT'
+    Front: typing.ClassVar[str] = 'front'
     GIMIColourTarget: typing.ClassVar[str] = '1'
     GIMIDiffuse: typing.ClassVar[str] = 'Resource\\GIMI\\Diffuse'
     GIMILightMap: typing.ClassVar[str] = 'Resource\\GIMI\\LightMap'
@@ -20044,7 +20096,7 @@ class IniKeywords:
     Mask: typing.ClassVar[str] = 'mask'
     MatchFirstIndex: typing.ClassVar[str] = 'match_first_index'
     MatchIndexCount: typing.ClassVar[str] = 'match_index_count'
-    MatchKeys: typing.ClassVar[set] = {'match_index_count', 'match_vertex_count', 'match_first_index', 'hash', 'match_type', 'match_priority'}
+    MatchKeys: typing.ClassVar[set] = {'match_vertex_count', 'match_index_count', 'match_priority', 'hash', 'match_type', 'match_first_index'}
     MatchPriority: typing.ClassVar[str] = 'match_priority'
     MatchType: typing.ClassVar[str] = 'match_type'
     MatchVertexCount: typing.ClassVar[str] = 'match_vertex_count'
@@ -23504,7 +23556,7 @@ class ModType:
         type: :class:`str`
             The pass and what is read of it: ``<pass>`` (its vertex shaders, comma-separated), ``<pass>.ps`` (its pixel
             shader), ``<pass>.tags`` (each vertex shader's ``filter_index``), ``<pass>.draw`` (``none``: a remap draws nothing
-            on the pass), ``<pass>.gameShader`` (a ``GameShaders`` row: on another character, that pass is drawn with it) or ``<pass>.psTag`` (its pixel shader's ``filter_index``, where two passes of one vertex shader need telling apart) -- eg. ``main``, ``other.ps``
+            on the pass), ``<pass>.cull`` (the faces the pass does not draw, eg. ``back``), ``<pass>.gameShader`` (a ``GameShaders`` row: on another character, that pass is drawn with it) or ``<pass>.psTag`` (its pixel shader's ``filter_index``, where two passes of one vertex shader need telling apart) -- eg. ``main``, ``other.ps``
         
         version: Optional[:class:`Version`]
             The game version wanted -- the slot's rows at the newest version at or below it that has any (its oldest when every
@@ -37204,6 +37256,170 @@ class VGSplitGroupResource(IniGroupedResource, RemapIniResourceMixin):
     @texcoordLineEdit.setter
     def texcoordLineEdit(self, arg1: typing.Any) -> None:
         ...
+class VGTransform:
+    """
+    
+    A rigid transform of a mesh's rest pose: a turn, then a move
+    
+    Parameters
+    ----------
+    rotation: List[List[:class:`float`]]
+        The turn, a 3 x 3 rotation matrix by rows :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: no turn
+    
+    translation: List[:class:`float`]
+        The move after the turn, in the units of the position buffer :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``[0, 0, 0]``
+    
+    pose: List[List[:class:`float`]]
+        The pose of the bone the group goes to, at one moment: a 3 x 4 matrix by rows, all groups' in one space. Only the poses of the
+        groups a vertex shares matter, and only against each other: with every pose the same, a shared vertex takes the weighted mean
+        of its transforms :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: the identity
+        
+    """
+    def __init__(self, rotation: typing.Annotated[collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(3)"]], "FixedSize(3)"] = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], translation: typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(3)"] = [0.0, 0.0, 0.0], pose: typing.Annotated[collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(4)"]], "FixedSize(3)"] = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]]) -> None:
+        ...
+    @property
+    def pose(self) -> typing.Annotated[list[typing.Annotated[list[float], "FixedSize(4)"]], "FixedSize(3)"]:
+        """
+        List[List[:class:`float`]]: The pose of the bone the group goes to, at one moment: a 3 x 4 matrix by rows, all groups' in one space
+        """
+    @pose.setter
+    def pose(self, arg0: typing.Annotated[collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(4)"]], "FixedSize(3)"]) -> None:
+        ...
+    @property
+    def rotation(self) -> typing.Annotated[list[typing.Annotated[list[float], "FixedSize(3)"]], "FixedSize(3)"]:
+        """
+        List[List[:class:`float`]]: The turn, a 3 x 3 rotation matrix by rows
+        """
+    @rotation.setter
+    def rotation(self, arg0: typing.Annotated[collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(3)"]], "FixedSize(3)"]) -> None:
+        ...
+    @property
+    def translation(self) -> typing.Annotated[list[float], "FixedSize(3)"]:
+        """
+        List[:class:`float`]: The move after the turn, in the units of the position buffer
+        """
+    @translation.setter
+    def translation(self, arg0: typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(3)"]) -> None:
+        ...
+class VGTransformConfig:
+    """
+    
+    How a :class:`VGTransformGroupResource` moves the vertices of a mesh
+    
+    Parameters
+    ----------
+    transforms: Dict[:class:`int`, :class:`VGTransform`]
+        Each vertex group's transform, by the group's index in the `blend`_ member :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``{}``
+    
+    positionType: :class:`str`
+        The :attr:`IniResource.type` of the member that is written: the mesh's position buffer :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``"position"``
+    
+    blendType: :class:`str`
+        The :attr:`IniResource.type` of the member the vertex groups are read from: the mesh's `blend`_ :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``"blend"``
+        
+    """
+    def __init__(self, transforms: collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, VGTransform] = {}, positionType: str = 'position', blendType: str = 'blend') -> None:
+        ...
+    @property
+    def blendType(self) -> str:
+        """
+        :class:`str`: The :attr:`IniResource.type` of the member the vertex groups are read from: the mesh's `blend`_
+        """
+    @blendType.setter
+    def blendType(self, arg0: str) -> None:
+        ...
+    @property
+    def positionType(self) -> str:
+        """
+        :class:`str`: The :attr:`IniResource.type` of the member that is written: the mesh's position buffer
+        """
+    @positionType.setter
+    def positionType(self, arg0: str) -> None:
+        ...
+    @property
+    def transforms(self) -> dict[int, VGTransform]:
+        """
+        Dict[:class:`int`, :class:`VGTransform`]: Each vertex group's transform, by the group's index in the `blend`_ member
+        """
+    @transforms.setter
+    def transforms(self, arg0: collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, VGTransform]) -> None:
+        ...
+class VGTransformGroupResource(IniGroupedResource, RemapIniResourceMixin):
+    """
+    
+    This class inherits from :class:`IniGroupedResource` and :class:`RemapIniResourceMixin`
+    
+    A group that moves the vertices of chosen vertex groups in a mesh's REST pose. It is for a part whose bone has no counterpart in
+    the target's skeleton that holds it in place: on a bone that turns with the part, but rests turned from it, the part is right
+    once its rest pose is turned by the same amount. Miyabi's elbow guard is the case: the bone of MiyabiBlossom at the same spot is
+    scaled to under half on one axis, and the forearm's rests turned 42 degrees from the guard :raw-html:`<br />` :raw-html:`<br />`
+    
+    Each vertex moves by its :attr:`VGTransformConfig.transforms`, each in proportion to the vertex's weight on that group, and its
+    normal and tangent turn with it, keeping their lengths. Every other vertex is written as it was :raw-html:`<br />` :raw-html:`<br />`
+    
+    A vertex several groups share is skinned by the mean of their bones' poses, so the mean of their transforms alone leaves it off
+    its place, by more the further those transforms differ. With the bones' :attr:`VGTransform.pose`, the vertex is put where, at that
+    moment, it lands on the mean of where each group on its own would carry it :raw-html:`<br />` :raw-html:`<br />`
+    
+    The position member (:attr:`VGTransformConfig.positionType`) is the one the fix writes, with an
+    :attr:`IniFixResource.fixedPath`. The `blend`_ member (:attr:`VGTransformConfig.blendType`) is an input
+    (:attr:`ResGroupCollect.inputResTypes`), collected in the same state of the mod: the `blend`_ BEFORE any vertex group remap. With
+    a `blend`_ that cannot be read, the positions are written as they were
+    
+    Parameters
+    ----------
+    name: :class:`str`
+        The name of the group
+    
+    config: :class:`VGTransformConfig`
+        How it moves the vertices
+    
+    isBuilt: :class:`bool`
+        Whether the group is ready to be fixed :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``True``
+        
+    """
+    @staticmethod
+    def transform(members: collections.abc.Sequence[IniResource], config: VGTransformConfig) -> int | None:
+        """
+        Writes the position member of 'members' moved by 'config' -- see :class:`VGTransformGroupResource`
+        
+        Parameters
+        ----------
+        members: List[:class:`IniResource`]
+            The group's members
+        
+        config: :class:`VGTransformConfig`
+            How it moves the vertices
+        
+        Returns
+        -------
+        Optional[:class:`int`]
+            How many vertices moved. ``None`` when the position buffer cannot be read, and nothing is written
+        """
+    def __init__(self, name: str, config: VGTransformConfig, isBuilt: bool = True) -> None:
+        ...
+    @property
+    def config(self) -> VGTransformConfig:
+        """
+        :class:`VGTransformConfig`: How it moves the vertices
+        """
+    @config.setter
+    def config(self, arg0: VGTransformConfig) -> None:
+        ...
 class VbFile(CppBufFile):
     """
     
@@ -40381,12 +40597,20 @@ class ZZMIList:
         """
         An object the source's game draws for its own outfit only, which the target never draws
         """
-        def __init__(self, name: str, ib: str, vertices: typing.SupportsInt | typing.SupportsIndex, indices: typing.SupportsInt | typing.SupportsIndex) -> None:
+        def __init__(self, name: str, ib: str, vertices: typing.SupportsInt | typing.SupportsIndex, indices: typing.SupportsInt | typing.SupportsIndex, buffers: collections.abc.Sequence[str] = []) -> None:
+            ...
+        @property
+        def buffers(self) -> list[str]:
+            """
+            List[:class:`str`]: the hashes of its vertex buffers (drawn, position, texcoord, blend): a mod skips it by any of them, or by its ib
+            """
+        @buffers.setter
+        def buffers(self, arg0: collections.abc.Sequence[str]) -> None:
             ...
         @property
         def ib(self) -> str:
             """
-            :class:`str`: the ib the game draws it with: the hash a mod skips it by
+            :class:`str`: the ib the game draws it with
             """
         @ib.setter
         def ib(self, arg0: str) -> None:
@@ -40466,6 +40690,84 @@ class ZZMIList:
             """
         @role.setter
         def role(self, arg0: str) -> None:
+            ...
+    class Head:
+        """
+        
+        The vertex groups of a component that its own target's skeleton lacks, and the component whose target's has them: the triangles on
+        them are skinned with that one's target, and drawn right after each draw of the rest
+            
+        """
+        def __init__(self, component: str = '', groups: collections.abc.Set[typing.SupportsInt | typing.SupportsIndex] = set()) -> None:
+            ...
+        @property
+        def component(self) -> str:
+            """
+            :class:`str`: the source component whose target draw has the bones
+            """
+        @component.setter
+        def component(self, arg0: str) -> None:
+            ...
+        @property
+        def groups(self) -> set[int]:
+            """
+            Set[:class:`int`]: the vertex groups
+            """
+        @groups.setter
+        def groups(self, arg0: collections.abc.Set[typing.SupportsInt | typing.SupportsIndex]) -> None:
+            ...
+    class Merged:
+        """
+        
+        A table the game animates in one pass: one of the source's :class:`ZZMIList.Frozen` copies, with the rows the game animates taken from
+        the table the target's draw has in the register. A compute shader the fix writes beside the ``.ini`` file merges the two; where the copy
+        is missing, the target's table is used whole
+        
+        .. note::
+            A compute shader because 3DMigoto copies no part of a buffer: a copy between buffers of two sizes is dropped
+            
+        """
+        def __init__(self, reg: str, drawPass: str, file: str, liveRows: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex], rows: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+        @property
+        def drawPass(self) -> str:
+            """
+            :class:`str`: the pass (a :class:`ZZMIList.Pass`'s ``drawPass``), eg. ``fade``
+            """
+        @drawPass.setter
+        def drawPass(self, arg0: str) -> None:
+            ...
+        @property
+        def file(self) -> str:
+            """
+            :class:`str`: the frozen copy, eg. ``LegsMainCb3``
+            """
+        @file.setter
+        def file(self, arg0: str) -> None:
+            ...
+        @property
+        def liveRows(self) -> list[int]:
+            """
+            List[:class:`int`]: the rows (four floats each) the game animates
+            """
+        @liveRows.setter
+        def liveRows(self, arg0: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> None:
+            ...
+        @property
+        def reg(self) -> str:
+            """
+            :class:`str`: the register, eg. ``ps-cb3``
+            """
+        @reg.setter
+        def reg(self, arg0: str) -> None:
+            ...
+        @property
+        def rows(self) -> int:
+            """
+            :class:`int`: how many rows the table has
+            """
+        @rows.setter
+        def rows(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
             ...
     class Pass:
         """
@@ -40554,7 +40856,7 @@ class ZZMIList:
         @property
         def cross(self) -> list[tuple[str, str]]:
             """
-            List[Tuple[:class:`str`, :class:`str`]]: (first, second): a first-component mesh the mod draws from the second's slot goes back to the first's
+            List[Tuple[:class:`str`, :class:`str`]]: (first, second): a first-component mesh the mod draws from the second's slot goes back to the first's, drawn after its own draws
             """
         @cross.setter
         def cross(self, arg0: collections.abc.Sequence[tuple[str, str]]) -> None:
@@ -40592,6 +40894,38 @@ class ZZMIList:
         def gameTextures(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[ZZMIList.GameTexture]]]) -> None:
             ...
         @property
+        def heads(self) -> list[tuple[str, ZZMIList.Head]]:
+            """
+            List[Tuple[:class:`str`, :class:`ZZMIList.Head`]]: the vertex groups a component's target lacks, and which component's target has them
+            """
+        @heads.setter
+        def heads(self, arg0: collections.abc.Sequence[tuple[str, ZZMIList.Head]]) -> None:
+            ...
+        @property
+        def insideFront(self) -> str:
+            """
+            :class:`str`: the winding (3dmigoto's ``front``) that makes the game's back faces front ones, for drawing the inside of cloth in those passes -- NO TABLE YET
+            """
+        @insideFront.setter
+        def insideFront(self, arg0: str) -> None:
+            ...
+        @property
+        def insideWorld(self) -> ZZMIList.World:
+            """
+            :class:`ZZMIList.World`: the table whose normal rows are negated for that draw, as the game turns the normal of a back face round -- NO TABLE YET
+            """
+        @insideWorld.setter
+        def insideWorld(self, arg0: ZZMIList.World) -> None:
+            ...
+        @property
+        def merged(self) -> list[tuple[str, list[ZZMIList.Merged]]]:
+            """
+            List[Tuple[:class:`str`, List[:class:`ZZMIList.Merged`]]]: each component's tables the game animates in one pass -- NO TABLE YET
+            """
+        @merged.setter
+        def merged(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[ZZMIList.Merged]]]) -> None:
+            ...
+        @property
         def passes(self) -> list[ZZMIList.Pass]:
             """
             List[:class:`ZZMIList.Pass`]: the passes extras and frozen registers are drawn in: their shaders are ``DrawPasses`` rows
@@ -40600,12 +40934,28 @@ class ZZMIList:
         def passes(self, arg0: collections.abc.Sequence[ZZMIList.Pass]) -> None:
             ...
         @property
-        def roleRegs(self) -> dict[str, str]:
+        def projectedPasses(self) -> list[str]:
             """
-            Dict[:class:`str`, :class:`str`]: each role's register on the main shader -- NO TABLE YET
+            List[:class:`str`]: the passes (their ``drawPass``) that tint a surface through ``TEXCOORD2``: a texcoord narrowed to 20 bytes keeps it for them
+            """
+        @projectedPasses.setter
+        def projectedPasses(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
+        @property
+        def restTransforms(self) -> dict[str, dict[int, VGTransform]]:
+            """
+            Dict[:class:`str`, Dict[:class:`int`, :class:`VGTransform`]]: a component's vertex groups whose rest pose is moved to fit the bone their ``VGRemapData`` row names
+            """
+        @restTransforms.setter
+        def restTransforms(self, arg0: collections.abc.Mapping[str, collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, VGTransform]]) -> None:
+            ...
+        @property
+        def roleRegs(self) -> dict[str, dict[str, str]]:
+            """
+            Dict[:class:`str`, Dict[:class:`str`, :class:`str`]]: each pass's register of each role it reads (``main`` lists every role) -- NO TABLE YET
             """
         @roleRegs.setter
-        def roleRegs(self, arg0: collections.abc.Mapping[str, str]) -> None:
+        def roleRegs(self, arg0: collections.abc.Mapping[str, collections.abc.Mapping[str, str]]) -> None:
             ...
         @property
         def routes(self) -> list[tuple[str, str]]:
@@ -40684,6 +41034,36 @@ class ZZMIList:
             """
         @role.setter
         def role(self, arg0: str) -> None:
+            ...
+    class World:
+        """
+        The table a draw's vertex shader reads its world matrices from, and the rows of it that turn the normals
+        """
+        def __init__(self, reg: str, rows: typing.SupportsInt | typing.SupportsIndex, normalRows: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> None:
+            ...
+        @property
+        def normalRows(self) -> list[int]:
+            """
+            List[:class:`int`]: the rows that turn the normals
+            """
+        @normalRows.setter
+        def normalRows(self, arg0: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> None:
+            ...
+        @property
+        def reg(self) -> str:
+            """
+            :class:`str`: the register, eg. ``vs-cb1``
+            """
+        @reg.setter
+        def reg(self, arg0: str) -> None:
+            ...
+        @property
+        def rows(self) -> int:
+            """
+            :class:`int`: how many rows (four floats each) the table has
+            """
+        @rows.setter
+        def rows(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
             ...
     BandTolerance: typing.ClassVar[int] = 8
     BlendStride: typing.ClassVar[int] = 32

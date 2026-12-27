@@ -41,7 +41,7 @@ namespace AGRemapCore {
      ``<pass>.cull`` -- the faces that draw culls (``none``, ``back``, ``front``), where the target slot's differ from hers;
      ``<pass>.psTag`` -- the ``filter_index`` a fix tags the pass's pixel shader with, where two passes of one vertex
      shader need telling apart. The passes are ``main`` (``main2``, ... for a slot drawn more
-     than once) and ``other`` (an outline, a second pass) :raw-html:`<br />` :raw-html:`<br />`
+     than once), ``other`` (an outline, a second pass) and ``fade`` (the main pass while an outfit fades in, ZZZ) :raw-html:`<br />` :raw-html:`<br />`
 
      A fix gates what it binds on its target slot's passes. A game update that changes a pass's shader is a new
      row at the new version; a fix asked for an older version still reads that version's rows

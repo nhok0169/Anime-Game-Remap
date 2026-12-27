@@ -635,6 +635,7 @@ namespace AGRemapCore {
              ``<pass>.<register>`` (the texture its draw binds there), ``<pass>.draw`` (``none``: a remap draws nothing on
              the pass), ``<pass>.remapDraw`` (``none``: a remap of this slot onto another character draws nothing on that
              character's ``<pass>`` -- a part the game draws on no such pass, eg. a see-through skirt with no outline),
+             ``<pass>.cull`` (the faces the pass does not draw, eg. ``back``),
              ``<pass>.gameShader`` (a ``GameShaders`` row: on another character, that pass is drawn with it) or ``<pass>.psTag`` (its pixel shader's ``filter_index``, where two passes of one vertex shader need telling apart) -- #getDrawPassNames, #getDrawPassShaders and
              #getDrawPassTags read the lists typed
 

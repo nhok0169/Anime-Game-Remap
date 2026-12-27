@@ -2181,6 +2181,11 @@ Then ask for the final check, with that evidence and the measured limitations in
    directions' in-game epochs and the code review epochs: how many items each flagged, how many were corrected before
    the next one started, and why any was not. Name every epoch that was wasted: one started with a flagged item still
    open, one that reported again what an earlier one had already flagged, or your own look counted as an epoch.
+   **And it must give an ETA of when the remap will finish (the maintainer, 2026-12-27)**, after so much time was wasted
+   and you are still not confident. Build it from the steps you ask to redo and what each took so far in this pair (a
+   build, an epoch in each direction, the fixes between two epochs, the sweeps, the review epochs): give the time for
+   each, the total as a range, and what could make it longer (the game being down, another agent's turn). If a later
+   reflection misses the ETA of the one before, say by how much and why before giving a new one.
 2. **Ask permission to redo parts of the pipeline**: name the steps, what each will settle, and what you expect it to
    change. Start from the step where the fault was MADE (usually the RemapDraft, 2 / 2a), not from the step that showed it.
 3. **On their yes, every epoch count resets**: both directions' in-game epochs and the code review epochs start again

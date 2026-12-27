@@ -98,7 +98,7 @@ agents (the Chisa remap should have taken 1-2 days and took weeks). Confident me
 direction found nothing on the very build you hand over, and no flagged item is open, unsure or only checked in files.
 **If you are not confident, do not hand over a list of faults**: write a REFLECTION (did you use every epoch
 effectively, correcting ALL the mistakes a game or review agent flagged before starting the next one; why it took so long, why it still
-failed, what is challenging you), then ask permission to redo parts of the pipeline. On their yes, ALL epoch counts
+failed, what is challenging you, and an ETA of when the remap will finish), then ask permission to redo parts of the pipeline. On their yes, ALL epoch counts
 reset. See Creating Remaps' "THE CONFIDENCE GATE".
 **Step 12: a read-only review agent judges both directions' fix -- the compiled list and its Python twin -- for the
 SIMPLICITY and TRANSPARENCY of a list of `BaseIniGraphEdit`s, measured against the 4.x API's

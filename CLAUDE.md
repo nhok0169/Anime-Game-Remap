@@ -9,6 +9,28 @@ under [`AI Agent Help/`](AI%20Agent%20Help/README.md), split by topic. **Read th
 relevant to your task before guessing at commands or conventions**; don't rediscover the
 build/test/doc pipelines from scratch when they're already written down.
 
+## Working on a remap? The epoch gate (the maintainer has had to repeat this to several agents)
+
+**A wasted epoch costs its own time plus the epoch that repeats it.** Do these steps at every epoch, in-game or code review;
+do not go by memory. After a context summary, read this block again and carry the ledger's paths in the summary.
+
+**Before an epoch starts:**
+1. Every item flagged so far has an outcome: FIXED and re-shot on this build, NOT THE REMAP'S (the original shows the
+   same), or a MEASURED limitation. One without an outcome: do not start.
+2. In-game: `Tools/Misc/Diagnostics/epochLedger.py make` has listed every mod, scene, FORM (an ultimate is its own scene)
+   and toggle. Every check that needs no game is done, and every original is seen whole on its own character.
+
+**While it runs:** a fresh agent does the looking or the reviewing. **Your own look is never an epoch**, however thorough.
+
+**After it:**
+1. In-game: `epochLedger.py check` says CLEAN or NOT CLEAN, not you. A view nobody saw is NOT CLEAN.
+2. Fix EVERY flagged item, small ones too, then go back to "Before". Never "left for the maintainer" or "glance at later".
+3. Never stop while the last epoch found something and epochs remain. At most 10 per direction, then the confidence gate.
+
+The full rules are Creating Remaps' "THE IN-GAME AUDIT", "THE CODE REVIEW EPOCHS" and "THE CONFIDENCE GATE".
+
+## Which guide to read
+
 | Topic | File | Read it when you're... |
 | --- | --- | --- |
 | Overview | [`AI Agent Help/Overview/CLAUDE.md`](AI%20Agent%20Help/Overview/CLAUDE.md) | new to the repo — project purpose, full directory layout, branch/PR norms. **Also opens with "Working a feature or bug request here" — read that before starting any task, whatever the subsystem** |
@@ -132,13 +154,9 @@ with new bugs in every round; do not start an 11th. **Spend the budget on MECHAN
 magnitude yourself between epochs (prototype options, a few variants, `Tools/Misc/Diagnostics/cardSeries.py`), and
 make the game agent report the same NUMBERS every epoch -- its eye called a cape slit fixed that its own metric next
 epoch measured at twice his. See Creating Remaps' "RUNNING THE EPOCHS: what twenty on Aether taught".
-**USE EVERY EPOCH TO THE FULLEST: FIX EVERY BUG THE GAME AGENT FLAGGED, OR THE EPOCH WAS WASTED (the maintainer,
-2026-12-23).** Before the next epoch, and before you stop, every flagged item, small ones too, is fixed and re-shot, or
-shown not to be the remap's, or, with every option exhausted, a measured limitation. Never "left for the maintainer to
-decide" or "glance at later". Do not stop while epochs are left and the last one found something: its fixes need a
-whole new epoch by a game agent, not your own spot checks. Jinhsi <-> JinhsiBlossom was reported done with four reverse
-epochs unused, three flagged spots unsettled and no toggle pressed. Keep the flagged-item list in Creating Remaps'
-"THE IN-GAME AUDIT", step 4.
+**USE EVERY EPOCH TO THE FULLEST (the maintainer, 2026-12-23, and again 2026-12-27): follow "The epoch gate" at the top of
+this file.** Jinhsi <-> JinhsiBlossom was reported done with four reverse epochs unused and three flagged spots unsettled;
+Hiyuki <-> HiyukiNoire counted three of its own looks as epochs and called the last one clean with a whole form unseen.
 **"CLEAN" MEANS THE EPOCH FOUND NOTHING -- AND A REMAP ADDS NO SHADER OR TEXTURE IT CAN DO WITHOUT (2026-10-17).**
 Filing an epoch's findings as limitations afterwards does not make that epoch clean; say which limitations are
 MEASURED to be out of reach and which only "cause not found", and hand the second kind over as open. Before starting

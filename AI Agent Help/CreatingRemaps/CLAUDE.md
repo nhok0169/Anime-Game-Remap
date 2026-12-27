@@ -2350,6 +2350,24 @@ the API fix on all the mods"): testing the compiled fix on every mod in game IS 
    value wanted in a scratch copy of both, and compare.
 5. **Repeat until an epoch finds nothing.** Only then can THE CONFIDENCE GATE (step 14) ask for the final check.
 
+**THE SHORT VERSION IS "The epoch gate" AT THE TOP OF THE ROOT `CLAUDE.md`; re-read it at every epoch.** Hiyuki <-> HiyukiNoire
+broke rules that were already written here (2026-12-27). They were read once, early on, and then diluted by dozens of
+context summaries. Only epochs 1 and 3 of its five were run by a game agent: 2, 4 and 5 were the remap agent's own
+looks, each covering what the last one had left over, and so were not epochs.
+
+**WRITE DOWN WHAT AN EPOCH OWES BEFORE IT STARTS, AND LET A CHECK SAY WHETHER IT WAS CLEAN (Hiyuki <-> HiyukiNoire,
+2026-12-27).** Epoch 5 of that pair "found nothing" and had never looked at her second (ultimate) form, whose textures
+were wrong: the list of what had been checked was made from what had been looked at. So:
+
+- `Tools/Misc/Diagnostics/epochLedger.py make` writes the views of every mod, scene and form, and every key toggle, from
+  the mods themselves. List the character's FORMS as scenes of their own (an ultimate, a transformation): read the mods'
+  `.ini`s for a second set of texture hashes before the first epoch.
+- Classify every toggle first: safe ones are looked at in game, the others checked from the files.
+- Everything the files can answer is done before the game is opened, and a magnitude is bracketed (several values in one
+  game turn), never one value a turn.
+- `epochLedger.py check` decides, not you: a view without a result, a view no game agent signed (`by`), a picture older than the build, or a flagged item
+  without an outcome is NOT CLEAN, and the next epoch does not start while an item has no outcome.
+
 **Tips the LynaePeppermint rounds paid for**, for the game agent and the remap agent alike:
 
 - **Find which draw a part belongs to by painting, not by reasoning**: put `o3.xyz = float3(1,0,0);` before the

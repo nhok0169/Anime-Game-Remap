@@ -2069,7 +2069,7 @@ yourself** and hand the maintainer one final check at the end (Overview habit 69
 | 11b | **IN-GAME AUDIT of `skin -> char`**, epochs until one finds nothing -- **at most 10**, then stop and go to step 14 | "THE IN-GAME AUDIT" below |
 | 12 | **CODE REVIEW EPOCHS of both directions' fix** (the compiled `<Source>List` / parser and fixer rows AND the Python list each is A/B'd against): a read-only review agent judges whether each is a SIMPLE, TRANSPARENT list of `BaseIniGraphEdit`s in the 4.x style, you fix what it finds (A/B, sweep, and a re-shoot in game of whatever the fix could move), and it runs another epoch, until one finds nothing -- **at most 10 epochs**, then stop and go to step 14 | "THE CODE REVIEW EPOCHS" below |
 | 13 | **Document it**: README tables and the Sphinx docs | "Closing out a remap" and `Tools/Misc/Diagnostics/checkModTypeTables.py` (not done until it prints `ALL FOUR AGREE WITH THE LIBRARY`), plus regenerated `core/xml` / `core.pyi` for any new class |
-| 14 | **THE CONFIDENCE GATE, before the maintainer's final check**: are you confident the remap is perfect and contains no mistakes? Yes, with the evidence: ask for the final check. No: write a REFLECTION, and ask permission to redo parts of the pipeline, with every epoch count reset | "THE CONFIDENCE GATE" below |
+| 14 | **THE CONFIDENCE GATE, before the maintainer's final check**: are you confident the remap is perfect and contains no mistakes? Yes, with the evidence: ask for the final check. No: write a REFLECTION (which also answers whether every epoch was used effectively, all its flagged mistakes corrected before the next), and ask permission to redo parts of the pipeline, with every epoch count reset | "THE CONFIDENCE GATE" below |
 
 What the order is for:
 
@@ -2176,6 +2176,11 @@ Then ask for the final check, with that evidence and the measured limitations in
 1. **Write a REFLECTION** and send it to the maintainer: why the remap took so long, why it still failed, and what is
    challenging you. Name causes, not events ("I judged standing poses only for seven epochs", not "epoch 8 found
    faults"), and say what you will do differently. Put the lessons in the pair's section of this file.
+   **It must also answer (the maintainer, 2026-12-26): did you use every epoch effectively, correcting ALL the mistakes
+   the game agent or the review agent flagged BEFORE starting the next epoch?** Go through the epochs one by one, both
+   directions' in-game epochs and the code review epochs: how many items each flagged, how many were corrected before
+   the next one started, and why any was not. Name every epoch that was wasted: one started with a flagged item still
+   open, one that reported again what an earlier one had already flagged, or your own look counted as an epoch.
 2. **Ask permission to redo parts of the pipeline**: name the steps, what each will settle, and what you expect it to
    change. Start from the step where the fault was MADE (usually the RemapDraft, 2 / 2a), not from the step that showed it.
 3. **On their yes, every epoch count resets**: both directions' in-game epochs and the code review epochs start again

@@ -96,7 +96,8 @@ same prototype / test / port / audits for `skin -> char` -> **step 12, CODE REVI
 check is a quick verification, never the place where mistakes are caught: the maintainer is tired and will not babysit
 agents (the Chisa remap should have taken 1-2 days and took weeks). Confident means the last in-game epoch of EACH
 direction found nothing on the very build you hand over, and no flagged item is open, unsure or only checked in files.
-**If you are not confident, do not hand over a list of faults**: write a REFLECTION (why it took so long, why it still
+**If you are not confident, do not hand over a list of faults**: write a REFLECTION (did you use every epoch
+effectively, correcting ALL the mistakes a game or review agent flagged before starting the next one; why it took so long, why it still
 failed, what is challenging you), then ask permission to redo parts of the pipeline. On their yes, ALL epoch counts
 reset. See Creating Remaps' "THE CONFIDENCE GATE".
 **Step 12: a read-only review agent judges both directions' fix -- the compiled list and its Python twin -- for the

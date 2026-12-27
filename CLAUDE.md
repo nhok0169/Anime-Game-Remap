@@ -84,19 +84,27 @@ MACHINE" first. For in-game remap work, also Creating Remaps' "AN EPOCH IS MANY 
 bottom of every capture for that, and an image from anywhere else is cropped the same way before it
 is kept or shown. See [Game View](AI%20Agent%20Help/GameView/CLAUDE.md).
 
-**A NEW `char <-> skin` REMAP HAS A FIXED PIPELINE (STEPS 1-13, NO 8 SINCE 2026-10-13), WRITTEN DOWN BY THE MAINTAINER
+**A NEW `char <-> skin` REMAP HAS A FIXED PIPELINE (STEPS 1-14, NO 8 SINCE 2026-10-13), WRITTEN DOWN BY THE MAINTAINER
 (2026-09-23).** In short: downloads -> RemapDraft -> mod data in the API (vertex group remap,
 hashes, indices, ...) -> identity mods of both -> prototype `char -> skin` from the library API, noting its gaps -> test it on
 a VARIETY of mods -> port it into the API, filling each gap with a new or extended module
 (`GraphGroupEdit`, `RegEdit`, `GraphEdit`, `IniResource`, `ResEdit`, tools), A/B'd identical to the prototype -> the
 audit -> the IN-GAME AUDIT by a game subagent, in epochs, which is where the port is tested on ALL the mods -> the
 same prototype / test / port / audits for `skin -> char` -> **step 12, CODE REVIEW EPOCHS (the maintainer, 2026-12-17)**
--> README and Sphinx docs.
+-> README and Sphinx docs -> **step 14, THE CONFIDENCE GATE (the maintainer, 2026-12-25)** -> the maintainer's final check.
+**Step 14: BEFORE YOU ASK FOR THE FINAL CHECK, BE CONFIDENT THAT THE REMAP IS PERFECT AND CONTAINS NO MISTAKES.** The final
+check is a quick verification, never the place where mistakes are caught: the maintainer is tired and will not babysit
+agents (the Chisa remap should have taken 1-2 days and took weeks). Confident means the last in-game epoch of EACH
+direction found nothing on the very build you hand over, and no flagged item is open, unsure or only checked in files.
+**If you are not confident, do not hand over a list of faults**: write a REFLECTION (did you use every epoch
+effectively, correcting ALL the mistakes a game or review agent flagged before starting the next one; why it took so long, why it still
+failed, what is challenging you), then ask permission to redo parts of the pipeline. On their yes, ALL epoch counts
+reset. See Creating Remaps' "THE CONFIDENCE GATE".
 **Step 12: a read-only review agent judges both directions' fix -- the compiled list and its Python twin -- for the
 SIMPLICITY and TRANSPARENCY of a list of `BaseIniGraphEdit`s, measured against the 4.x API's
 `data/IniFixBuilderData.py.txt` / `IniParseBuilderData.py.txt`, which is what the refactor is bringing back.** You fix
 what it finds (A/B, sweep, in-game re-shoot of anything that could move), and a new agent runs the next epoch, until
-one finds nothing -- at most 10, then hand the rest over. See Creating Remaps' "THE CODE REVIEW EPOCHS".
+one finds nothing -- at most 10, then step 14. See Creating Remaps' "THE CODE REVIEW EPOCHS".
 **DO THE FIRST THING RIGHT (2026-09-27).** A mistake early in the pipeline costs exponentially more
 later: Neuvillette's torn / folded / clipping coat was one wrong vertex group step, and cost two extra days of
 back-and-forth debugging that a correct RemapDraft would have avoided. **And observe in game diligently** --
@@ -118,12 +126,19 @@ the overworld if the skin is owned; it reports every issue, the remap agent fixe
 until one finds nothing. Only then does the maintainer look -- to approve, not to find bugs. See Creating Remaps'
 "THE IN-GAME AUDIT".
 **HARD LIMIT: 10 EPOCHS PER DIRECTION (the maintainer, 2026-10-16).** If the 10th epoch still is not clean, STOP:
-write up what is open and hand it to the maintainer, who checks it themselves. Lynae <-> LynaePeppermint ran for days
+write up what is open and go to step 14 (a reflection and a request to redo; a yes resets the count). Lynae <-> LynaePeppermint ran for days
 with new bugs in every round; do not start an 11th. **Spend the budget on MECHANISMS, not on one number per epoch
 (2026-10-26):** Aether <-> AetherHeaven used all twenty, most on drape magnitudes probed one value at a time. Bracket a
 magnitude yourself between epochs (prototype options, a few variants, `Tools/Misc/Diagnostics/cardSeries.py`), and
 make the game agent report the same NUMBERS every epoch -- its eye called a cape slit fixed that its own metric next
 epoch measured at twice his. See Creating Remaps' "RUNNING THE EPOCHS: what twenty on Aether taught".
+**USE EVERY EPOCH TO THE FULLEST: FIX EVERY BUG THE GAME AGENT FLAGGED, OR THE EPOCH WAS WASTED (the maintainer,
+2026-12-23).** Before the next epoch, and before you stop, every flagged item, small ones too, is fixed and re-shot, or
+shown not to be the remap's, or, with every option exhausted, a measured limitation. Never "left for the maintainer to
+decide" or "glance at later". Do not stop while epochs are left and the last one found something: its fixes need a
+whole new epoch by a game agent, not your own spot checks. Jinhsi <-> JinhsiBlossom was reported done with four reverse
+epochs unused, three flagged spots unsettled and no toggle pressed. Keep the flagged-item list in Creating Remaps'
+"THE IN-GAME AUDIT", step 4.
 **"CLEAN" MEANS THE EPOCH FOUND NOTHING -- AND A REMAP ADDS NO SHADER OR TEXTURE IT CAN DO WITHOUT (2026-10-17).**
 Filing an epoch's findings as limitations afterwards does not make that epoch clean; say which limitations are
 MEASURED to be out of reach and which only "cause not found", and hand the second kind over as open. Before starting

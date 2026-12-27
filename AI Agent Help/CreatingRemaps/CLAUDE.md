@@ -2040,13 +2040,13 @@ build tree.
 
 ## THE MAINTAINER'S REMAP PIPELINE, END TO END (2026-09-23)
 
-A new character pair, `char <-> skin`, goes through these steps (and their audits) in this order -- numbered 1 to 13,
+A new character pair, `char <-> skin`, goes through these steps (and their audits) in this order -- numbered 1 to 14,
 with no 8 since 2026-10-13: "test the API fix on all the mods" is the in-game audit's job now (7b, 11b), and the
 A/B against the prototype is part of the port step it checks (7, 11). Step 12 is the CODE REVIEW EPOCHS (the
-maintainer, 2026-12-17; until then it was unused too). The
+maintainer, 2026-12-17; until then it was unused too). Step 14 is THE CONFIDENCE GATE (the maintainer, 2026-12-25). The
 maintainer wrote them down so they stop having to re-teach them. Everything later in this file is
 detail for one step or another, and the table under each step says where. **You run every one of them
-yourself** and hand the maintainer one final check at the end (Overview habit 69).
+yourself** and hand the maintainer one final check at the end (Overview habit 69), which only step 14 may ask for.
 
 | # | step | where the detail is |
 | --- | --- | --- |
@@ -2060,15 +2060,16 @@ yourself** and hand the maintainer one final check at the end (Overview habit 69
 | 6 | **Test the prototype on a variety of mods** so it does not overfit | the identity mod first, then "CHOOSING TEST MODS". In game: [Game View](../GameView/CLAUDE.md)'s every-mod loop (`mods ... only <mod> --from <folder>`) |
 | 7 | **Add the `char -> skin` fix to the API**, filling each gap the prototype found by creating or editing modules (`GraphGroupEdit`, `RegEdit`, `GraphEdit`, `IniResource`, `ResEdit`, the tools modules, ...) | the template sections for the character's SHAPE (the `START HERE` table below). A new module ships with its whole surface: core + binding + tests + Sphinx. Grep the family for an existing class to EXTEND first (Overview habit 53). **The port is done when it A/Bs identical to the prototype on every mod** (`--ab`, `abWWMI.py`, `abCitlaliRev.py`-style), the corpus moves only this pair's mods, and the suites pass |
 | 7a | **AUDIT the compiled fix** the same way -- the port is new code, and a template option that exists in one template may not exist in the one this direction uses. **Fix what it finds in the prototype and the port, then re-run the A/B** | "THE AUDIT GATE" below |
-| 7b | **IN-GAME AUDIT of `char -> skin`**: a game subagent checks every mod, every toggle variant, every angle, original against remap, in the character studio (and the overworld when the skin is owned) -- one EPOCH -- reports every issue, you fix them, and it runs another epoch, until an epoch finds nothing -- **at most 10 epochs**, then stop and hand over | "THE IN-GAME AUDIT" below |
+| 7b | **IN-GAME AUDIT of `char -> skin`**: a game subagent checks every mod, every toggle variant, every angle, original against remap, in the character studio (and the overworld when the skin is owned) -- one EPOCH -- reports every issue, you fix them, and it runs another epoch, until an epoch finds nothing -- **at most 10 epochs**, then stop and go to step 14 | "THE IN-GAME AUDIT" below |
 | 9 | **Prototype `skin -> char`**, library first again | as step 5. It is its own prototype, not step 5 run backwards: the reverse direction of every pair so far needed a different template (split vs merge, `makeGIMIComponentFixer` vs `makeGIMIMergeFixer`) |
 | 9a | **AUDIT the reverse prototype** -- including everything the FORWARD direction of this pair needed | "THE AUDIT GATE" below |
 | 10 | **Test it on a variety of mods** | as step 6 |
 | 11 | **Add the `skin -> char` fix to the API**, filling its gaps | as step 7, A/B against the reverse prototype included |
 | 11a | **AUDIT the compiled reverse fix**, fix what it finds, re-run the A/B | "THE AUDIT GATE" below |
-| 11b | **IN-GAME AUDIT of `skin -> char`**, epochs until one finds nothing -- **at most 10**, then stop and hand over | "THE IN-GAME AUDIT" below |
-| 12 | **CODE REVIEW EPOCHS of both directions' fix** (the compiled `<Source>List` / parser and fixer rows AND the Python list each is A/B'd against): a read-only review agent judges whether each is a SIMPLE, TRANSPARENT list of `BaseIniGraphEdit`s in the 4.x style, you fix what it finds (A/B, sweep, and a re-shoot in game of whatever the fix could move), and it runs another epoch, until one finds nothing -- **at most 10 epochs**, then stop and hand the open items over | "THE CODE REVIEW EPOCHS" below |
+| 11b | **IN-GAME AUDIT of `skin -> char`**, epochs until one finds nothing -- **at most 10**, then stop and go to step 14 | "THE IN-GAME AUDIT" below |
+| 12 | **CODE REVIEW EPOCHS of both directions' fix** (the compiled `<Source>List` / parser and fixer rows AND the Python list each is A/B'd against): a read-only review agent judges whether each is a SIMPLE, TRANSPARENT list of `BaseIniGraphEdit`s in the 4.x style, you fix what it finds (A/B, sweep, and a re-shoot in game of whatever the fix could move), and it runs another epoch, until one finds nothing -- **at most 10 epochs**, then stop and go to step 14 | "THE CODE REVIEW EPOCHS" below |
 | 13 | **Document it**: README tables and the Sphinx docs | "Closing out a remap" and `Tools/Misc/Diagnostics/checkModTypeTables.py` (not done until it prints `ALL FOUR AGREE WITH THE LIBRARY`), plus regenerated `core/xml` / `core.pyi` for any new class |
+| 14 | **THE CONFIDENCE GATE, before the maintainer's final check**: are you confident the remap is perfect and contains no mistakes? Yes, with the evidence: ask for the final check. No: write a REFLECTION (which also answers whether every epoch was used effectively, all its flagged mistakes corrected before the next), and ask permission to redo parts of the pipeline, with every epoch count reset | "THE CONFIDENCE GATE" below |
 
 What the order is for:
 
@@ -2147,6 +2148,53 @@ somebody else's turn ([Game View](../GameView/CLAUDE.md)'s "YOU SHARE THE MACHIN
 
 <br>
 
+## THE CONFIDENCE GATE: step 14, before the maintainer's final check (the maintainer's rule, 2026-12-25)
+
+The maintainer: "The remap agent needs to be confident that their remap is perfect and contains no mistakes. The final
+check is only a quick verification check, not one to catch mistakes. I am very tired and I don't have the energy to
+babysit you agents." Their example of what not to do is the Chisa remap: 1-2 days of work that dragged on for weeks.
+
+So before you call a remap done, or ask for the final check, answer one question: **am I confident that this remap is
+perfect and contains no mistakes?**
+
+**YES only if every line here is true, each with its evidence:**
+
+- The LAST in-game epoch of EACH direction found nothing, and it ran on the build you are handing over. A fix made
+  after the last epoch, seen only in your own spot checks or only in the files, is a NO.
+- If `master` was merged in, or shared code changed, after that epoch: every mod of the pair comes out identical to the
+  build the epoch ran on, and every OTHER character's mod whose output moved was seen in game.
+- Every row of the flagged-item list is FIXED, NOT THE REMAP'S, or a LIMITATION that was measured, with every option
+  tried (`splitGroups`, the source's own game shader, a mesh push, ...). "Open", "unsure", "cause not found" and
+  "documented" without a measurement are a NO. Ask again whether something added to the library SINCE you wrote a
+  limitation would fix it now.
+- The code review epochs, the A/B, the sweep and the suites are clean on that build, and the docs match it.
+
+Then ask for the final check, with that evidence and the measured limitations in plain words.
+
+**NO: do not ask for the final check, and do not hand over a list of open faults for the maintainer to look at.**
+
+1. **Write a REFLECTION** and send it to the maintainer: why the remap took so long, why it still failed, and what is
+   challenging you. Name causes, not events ("I judged standing poses only for seven epochs", not "epoch 8 found
+   faults"), and say what you will do differently. Put the lessons in the pair's section of this file.
+   **It must also answer (the maintainer, 2026-12-26): did you use every epoch effectively, correcting ALL the mistakes
+   the game agent or the review agent flagged BEFORE starting the next epoch?** Go through the epochs one by one, both
+   directions' in-game epochs and the code review epochs: how many items each flagged, how many were corrected before
+   the next one started, and why any was not. Name every epoch that was wasted: one started with a flagged item still
+   open, one that reported again what an earlier one had already flagged, or your own look counted as an epoch.
+2. **Ask permission to redo parts of the pipeline**: name the steps, what each will settle, and what you expect it to
+   change. Start from the step where the fault was MADE (usually the RemapDraft, 2 / 2a), not from the step that showed it.
+3. **On their yes, every epoch count resets**: both directions' in-game epochs and the code review epochs start again
+   from 0 of 10. Without a yes, nothing is redone and no count resets.
+4. Go through the redone steps and everything after them, and come back to this gate.
+
+**Why it exists (Jinhsi <-> JinhsiBlossom, 2026-12-25).** The pair was reported done with a coat that flared, three
+faults "for the maintainer to look at", last fixes no epoch had seen, and a merged build never opened in the game.
+Asked "so you are confident your remap is perfect?", the honest answer was no. The coat's fix had been measured and
+filed as impossible for lack of a weight share; the library got one (`splitGroups`) days later, for the other
+direction, and nobody went back.
+
+<br>
+
 ## THE CODE REVIEW EPOCHS: step 12, a review agent until one finds nothing (the maintainer's rule, 2026-12-17)
 
 **What it is for.** The 2026 refactor exists to bring back the 4.x API's SIMPLICITY and TRANSPARENCY: a fix is a short
@@ -2187,8 +2235,8 @@ the maintainer can read and tweak. Step 12 is that check, for BOTH directions, a
 4. Run the next epoch with a NEW agent, briefed with the previous epochs' findings marked fixed or open, so it
    re-checks them rather than re-finding them.
 
-**Clean** means an epoch found nothing new to fix. **HARD LIMIT: 10 epochs**; past it, stop and hand the open findings
-to the maintainer, as with the in-game audit. A finding the maintainer must decide (an API shape, a rule two pairs
+**Clean** means an epoch found nothing new to fix. **HARD LIMIT: 10 epochs**; past it, stop and take the open findings
+to THE CONFIDENCE GATE (step 14), as with the in-game audit. A finding the maintainer must decide (an API shape, a rule two pairs
 answer differently) is written up for them, not fixed on a guess. Record each epoch in the pair's section of this file
 (what was found, what was fixed, what is open): the GI lists' six review epochs in
 [`RemapFixerShape.md`](../Design/RemapFixerShape.md) ("review epoch 1" onwards) are the precedent.
@@ -2199,7 +2247,8 @@ answer differently) is written up for them, not fixed on a guess. Record each ep
 
 **HARD LIMIT: 10 EPOCHS (the maintainer, 2026-10-16).** Count the epochs of a direction from its first; if the 10th
 does not come out clean, STOP -- do not start an 11th. Write up every open item (what it is, what was tried, what is
-left) and hand it to the maintainer, who will check it themselves. The limit exists because Lynae <-> LynaePeppermint
+left) and go to THE CONFIDENCE GATE (step 14, 2026-12-25): a reflection, and a request to redo parts of the pipeline,
+which resets the count if the maintainer says yes. Open items are no longer handed over for them to check. The limit exists because Lynae <-> LynaePeppermint
 took several days of epochs, each fixing the last round's items and turning up new ones.
 
 **What the maintainer's final check is, so you know what you are being measured against.** They go in game and
@@ -2281,11 +2330,20 @@ the API fix on all the mods"): testing the compiled fix on every mod in game IS 
    again by the next epoch, which then checks nothing new. An item is either fixed, or -- only after every option
    is exhausted -- a LIMITATION, and a limitation goes in two places: the next epoch's brief (so the game agent
    knows it and stops re-flagging it) and that remap's row in `Docs/src/remapGrading.rst` (so users see it).
+   **Keep the flagged items in one list, and do not start the next epoch or report the pair done while a row is
+   empty** (2026-12-23). "Otherwise, you just wasted an epoch" (the maintainer). One row per item: epoch, mod, view,
+   what was seen, then exactly one outcome: FIXED (commit, and the re-shot pair on the final build), NOT THE REMAP'S
+   (the original showing the same), or LIMITATION (what was tried and measured, and its `remapGrading.rst` row).
+   "Slightly different", "proposal for the maintainer" and "glance at it later" are not outcomes. Carry the list
+   through every context summary: small items are what a summary loses. On Jinhsi <-> JinhsiBlossom this rule was
+   already written here and still missed. Reverse epoch 6 of 10 found a missing thigh ring and a shattered dress; both
+   were fixed, then only spot-checked by the agent that fixed them, and the pair was reported done. Four epochs were
+   unused, and a dark point at a cuff, a red speck at the hip and tighter skirt slits were never settled.
    **Set toggle state deterministically**, never by key presses: an original and its `Restored` copy keep
    separate persisted variables, and pressing the same keys on both left them in different states (Lynae14's
    "topless original vs white top on the remap" was that, not a fault). Rewrite each `global persist $x` to the
    value wanted in a scratch copy of both, and compare.
-5. **Repeat until an epoch finds nothing.** Only then does the maintainer get the final check.
+5. **Repeat until an epoch finds nothing.** Only then can THE CONFIDENCE GATE (step 14) ask for the final check.
 
 **Tips the LynaePeppermint rounds paid for**, for the game agent and the remap agent alike:
 

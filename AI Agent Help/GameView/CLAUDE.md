@@ -16,7 +16,8 @@ result in the README and Sphinx. Stop early for only five things: the helper's U
 a game login, anything that spends or sends, a decision the guides say is the maintainer's, and the
 new download folders once step 1 of the remap pipeline has built them (commit them and stop, so the
 maintainer can merge them into GitHub's `master` -- see Creating Remaps' pipeline).
-Everything else, including a failed test, is yours to diagnose and retry. The final check is one
+Everything else, including a failed test, is yours to diagnose and retry. **Ask for the final check only once you are
+confident the remap is perfect (Creating Remaps' "THE CONFIDENCE GATE", step 14, 2026-12-25).** The final check is one
 message, with the evidence (kept screenshots, `pair`s of base vs remap per mod, the warnings that
 remain and why). Read the tool's README for the command reference. This file is how to use it well.
 

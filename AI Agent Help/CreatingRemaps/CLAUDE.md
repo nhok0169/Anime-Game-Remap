@@ -2186,8 +2186,8 @@ Then ask for the final check, with that evidence and the measured limitations in
    build, an epoch in each direction, the fixes between two epochs, the sweeps, the review epochs): give the time for
    each and the total.
    **The ETA is ONE date, and it is a promise you keep (the maintainer, 2026-12-29).** Not a range, and not "X, if the next
-   epoch is clean": the date already has to hold when epochs find faults, the game is down or another agent has the
-   turn. Plan it that way (Overview habit 151). A later reflection that missed the ETA of the one before says by how
+   epoch is clean": it already counts the epochs you expect to find faults and the usual waits. Nor is it the worst case:
+   planning on every epoch up to the limit is padding, not accuracy. Show the sum, buffer included (Overview habit 151). A later reflection that missed the ETA of the one before says by how
    much and what the plan left out, as a planning mistake of yours, before it gives a new one.
 2. **Ask permission to redo parts of the pipeline**: name the steps, what each will settle, and what you expect it to
    change. Start from the step where the fault was MADE (usually the RemapDraft, 2 / 2a), not from the step that showed it.

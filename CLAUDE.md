@@ -102,8 +102,10 @@ failed, what is challenging you, and an ETA of when the remap will finish), then
 reset. See Creating Remaps' "THE CONFIDENCE GATE".
 **AN ETA IS A PROMISE, SO MAKE IT ACCURATE AND KEEP IT (the maintainer, 2026-12-29).** Agent after agent gave a date and then
 moved it ("I can't finish by X, so X + 1 day if epoch Y has no errors"), which is bad planning: users who are given a launch
-date expect the launch. Give ONE date with no "if" in it, planned from what this pair's steps really took and with room for
-epochs that find faults, then work to it. This holds for every ETA you give, not only the confidence gate's. See Overview habit 151.
+date expect the launch. Give ONE date with no "if" in it, planned from what this pair's steps really took and the epochs you
+EXPECT to need, then work to it. **And do not pad it (the same day: agents were "abusing the ETA by being almost overly
+conservative")**: a date planned on the worst case is as inaccurate as one you miss. Show the sum behind it, with the buffer on
+its own line. This holds for every ETA you give, not only the confidence gate's. See Overview habit 151.
 **Step 12: a read-only review agent judges both directions' fix -- the compiled list and its Python twin -- for the
 SIMPLICITY and TRANSPARENCY of a list of `BaseIniGraphEdit`s, measured against the 4.x API's
 `data/IniFixBuilderData.py.txt` / `IniParseBuilderData.py.txt`, which is what the refactor is bringing back.** You fix

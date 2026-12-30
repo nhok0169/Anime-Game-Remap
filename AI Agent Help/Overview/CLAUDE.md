@@ -2464,9 +2464,15 @@ when you make some promise of some launch date, only to not being able to meet w
 
 - **Measure before you promise.** Take the time of each remaining step from this task's own history (commit times, the first
   and last file of an epoch's folder), waiting included, not from how long the step should take.
-- **Plan for what usually happens, not for the best case.** If six epochs in a row found something, the seventh probably
-  will. Budget the epochs you may still need, the fix, build and sweep after each, the review epochs and the in-game
-  epoch a review's fix brings back, plus time for the game being down, pauses and other agents' turns.
+- **Plan for what will probably happen: not the best case, and not the worst.** Look at what the last epochs found. If it is
+  shrinking, one more faulty epoch may be right; if each still finds real faults, count more. Budget the epochs you EXPECT,
+  the fix, build and sweep after each, the review epochs and the in-game epoch a review's fix brings back. Measured
+  times already hold the usual waits for a turn, so do not add those again.
+- **Do not pad (the maintainer, the same day): "now I see agents abusing the ETA by being almost overly conservative".** Their
+  dates counted every epoch up to the limit of 10, then more on top. A date you cannot miss says nothing about when
+  the work will be done. Keep one buffer, about a fifth of the total at most, on its own line, and never pad a step as well.
+- **Show the sum:** each step, its measured time, how many you expect and why, the buffer, the date. The maintainer can then
+  see whether it is padded. Work done early is handed over early, never held until the date.
 - **Give one date, with no condition.** "January 5 if the next epoch is clean" is a best case, not an ETA. If you cannot
   give a date you would keep, say what you must measure first and measure it.
 - **Work to it.** After each step compare the time left with the work left. When you fall behind, change how you work that
@@ -2475,7 +2481,8 @@ when you make some promise of some launch date, only to not being able to meet w
   so as soon as you know, not on the day: what your plan left out, and one new date planned with the same care. Moving a
   date is a failure to explain, never a routine update.
 - **What it looks like when it goes wrong:** Carlotta <-> CarlottaSummer said January 4, 2027, then January 5, each "if the next
-  epoch finds nothing", after none of its epochs so far had found nothing.
+  epoch finds nothing", after none of its epochs so far had found nothing. Its next date dropped the "if" and was padded
+  instead: it counted all four epochs left before the limit.
 
 ## "MAKE THIS FASTER": the recipe, and what it has cost to skip a step (2026-09-20)
 

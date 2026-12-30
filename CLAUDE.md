@@ -100,6 +100,10 @@ direction found nothing on the very build you hand over, and no flagged item is 
 effectively, correcting ALL the mistakes a game or review agent flagged before starting the next one; why it took so long, why it still
 failed, what is challenging you, and an ETA of when the remap will finish), then ask permission to redo parts of the pipeline. On their yes, ALL epoch counts
 reset. See Creating Remaps' "THE CONFIDENCE GATE".
+**AN ETA IS A PROMISE, SO MAKE IT ACCURATE AND KEEP IT (the maintainer, 2026-12-29).** Agent after agent gave a date and then
+moved it ("I can't finish by X, so X + 1 day if epoch Y has no errors"), which is bad planning: users who are given a launch
+date expect the launch. Give ONE date with no "if" in it, planned from what this pair's steps really took and with room for
+epochs that find faults, then work to it. This holds for every ETA you give, not only the confidence gate's. See Overview habit 151.
 **Step 12: a read-only review agent judges both directions' fix -- the compiled list and its Python twin -- for the
 SIMPLICITY and TRANSPARENCY of a list of `BaseIniGraphEdit`s, measured against the 4.x API's
 `data/IniFixBuilderData.py.txt` / `IniParseBuilderData.py.txt`, which is what the refactor is bringing back.** You fix
@@ -448,7 +452,7 @@ summary counters do not mean the same thing**, so compare hashed artifacts, neve
 counts.
 
 **Whatever your task is, read [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s "Working a
-feature or bug request here: the habits that pay" first.** It is over a hundred short habits (150 as of 2026-12-22), none of
+feature or bug request here: the habits that pay" first.** It is over a hundred short habits (151 as of 2026-12-29), none of
 them about the domain, all of them about how *this* codebase fails --- and the failure mode it opens with
 is the one that has cost the most time by far: **code that runs, logs success, and does nothing.**
 "The run was clean" is never evidence here. It also covers the two test trees (grep both, or you

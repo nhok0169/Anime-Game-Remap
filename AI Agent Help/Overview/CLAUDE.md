@@ -2457,6 +2457,26 @@ run read half of it and skipped the `.ini`. It now writes beside the destination
 several fixes can run at once. Before calling such a difference noise, run the ONE failing case several times in
 parallel, then write the race as a loop of its own: it failed 1 read in 5 there, and showed two mistakes in the first fix.
 
+**151. AN ETA IS A PROMISE: MAKE IT AS ACCURATE AS YOU CAN, THEN KEEP IT (the maintainer, 2026-12-29).** "Many agents claim
+that they can finish by X deadline only to make excuses ... From a project management POV, this is a sign of bad
+planning/budgeting from the agent. If you make an ETA deadline, you should stick with it. Imagine how users will react
+when you make some promise of some launch date, only to not being able to meet with the promise."
+
+- **Measure before you promise.** Take the time of each remaining step from this task's own history (commit times, the first
+  and last file of an epoch's folder), waiting included, not from how long the step should take.
+- **Plan for what usually happens, not for the best case.** If six epochs in a row found something, the seventh probably
+  will. Budget the epochs you may still need, the fix, build and sweep after each, the review epochs and the in-game
+  epoch a review's fix brings back, plus time for the game being down, pauses and other agents' turns.
+- **Give one date, with no condition.** "January 5 if the next epoch is clean" is a best case, not an ETA. If you cannot
+  give a date you would keep, say what you must measure first and measure it.
+- **Work to it.** After each step compare the time left with the work left. When you fall behind, change how you work that
+  day (prepare the next step while one runs, batch fixes and checks).
+- **Never keep a date by skipping a check, or by calling a remap done when it is not.** If the date really cannot be met, say
+  so as soon as you know, not on the day: what your plan left out, and one new date planned with the same care. Moving a
+  date is a failure to explain, never a routine update.
+- **What it looks like when it goes wrong:** Carlotta <-> CarlottaSummer said January 4, 2027, then January 5, each "if the next
+  epoch finds nothing", after none of its epochs so far had found nothing.
+
 ## "MAKE THIS FASTER": the recipe, and what it has cost to skip a step (2026-09-20)
 
 Four separate speed-ups landed in one day --- startup, the texture decode, the gamma pass, the mod
